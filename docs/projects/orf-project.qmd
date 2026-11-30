@@ -5,7 +5,7 @@ _This chapter is a programming project where you will find open  reading frames 
 
 In this project, you will analyze DNA to identify the open reading frames (ORFs) and the proteins they encode. 
 
-Begin by downloading the project. Open your instructing machines folder in VS Code. Then open a terminal (`Terminal > New Terminal` from the top menu) and run this command:
+Begin by downloading the project. Open your instructing-machines folder in VS Code. Then open a terminal (`Terminal > New Terminal` from the top menu) and run this command:
 
 ```txt
 pixi run get orfproject
@@ -29,9 +29,9 @@ To test the functions as you complete each one, you use `pytest` to run the proj
 pytest test_orfproject.py
 ```
 
-The `orfproject` folder contains a `e_coli_O157_H157_str_Sakai.fasta` file, which contains the full genome of the *Escherichia coli* O157:H7 Sakai strain (yes the full genome).
+The `orfproject` folder contains an `e_coli_O157_H157_str_Sakai.fasta` file, which contains the full genome of the *Escherichia coli* O157:H7 Sakai strain (yes, the full genome).
 
-Four your convenience, the file `orfproject.py` already contains three global *constants* (variables that must never be changed by the code). One is a dictionary `codon_map`, which maps codons to letters that represent amino acids. The other two are a string, `start_codon`, and a list, `stop_codons`. You can refer to these three variables in your code, but obviously, never change them.
+For your convenience, the file `orfproject.py` already contains three global *constants* (variables that must never be changed by the code). One is a dictionary `codon_map`, which maps codons to letters that represent amino acids. The other two are a string, `start_codon`, and a list, `stop_codons`. You can refer to these three variables in your code, but obviously, never change them.
 
 The project has three parts.
 
@@ -83,9 +83,9 @@ Now, instead of just printing `i`, try and make it print the three bases followi
 triplet = seq[i:i+3]
 ```
 
-I.e. if your sequence is `'TATGCATGATG'` it should first print `'TAT'` then `'ATG'` then `'TGC'` and so on.
+I.e., if your sequence is `'TATGCATGATG'` it should first print `'TAT'` then `'ATG'` then `'TGC'` and so on.
 
-When you have this working you should change the code so that triplets are only printed if they are start codons. You can use an if-statement that tests if each triplet is equal to `start_codon`.
+Once you have this working, change the code so that triplets are printed only if they are start codons. You can use an if statement to test whether each triplet is equal to `start_codon`.
 
 Then try and make your function print `i` only when `i` is the first base of a start codon.
 
@@ -99,7 +99,7 @@ Finally, modify the function so all the relevant values of `i` are collected in 
 
 ### Finding the next occurrence of some codon in an ORF
 
-Now that you can find where the ORFs begin in our sequence you must also be able to identify where each of these end. As you know, an ORF ends at any of three different stop codons in the same reading frame as the start codon. So, starting at the start codon of the ORF, we need to be able to find the next occurrence of some specific codon. I.e. you should look at all codons after the start codon and find the first occurrence of some specified codon. If the function does not find that codon in the string it should return `None`.
+Now that you can find where the ORFs begin in our sequence, you must also be able to identify where each of these ends. As you know, an ORF ends at any of three different stop codons in the same reading frame as the start codon. So, starting at the ORF's start codon, we need to find the next occurrence of a specific codon. I.e., you should look at all codons after the start codon and find the first occurrence of some specified codon. If the function does not find that codon in the string, it should return `None`.
 
 *Write a function*, `find_next_codon`, that takes three arguments:
 
@@ -109,7 +109,7 @@ Now that you can find where the ORFs begin in our sequence you must also be able
 
 The function must return:
 
-* An integer, which is the index of the first base in the next in-frame occurrence of the codon. If the function does not find that codon in the string it should return `None`.
+* An integer, which is the index of the first base in the next in-frame occurrence of the codon. If the function does not find that codon in the string, it should return `None`.
 
 Example usage:
 
@@ -123,9 +123,9 @@ should return
 10
 ```
 
-Your function should contain a for-loop that iterates over all the relevant starts of codons. Remember that no valid codon can start at the last two positions in the sequence. E.g. if the second argument is 7 and the length of the sequence is 20 then the relevant indexes are 7, 10, 13, 16.
+Your function should contain a for-loop that iterates over all relevant codon start positions. Remember that no valid codon can start at the last two positions in the sequence. E.g. if the second argument is 7 and the length of the sequence is 20, then the relevant indexes are 7, 10, 13, 16.
 
-Start by writing a function just with a for-loop that lets you print these indexes produced by `range`. Figure out how to make the `range` function iterate over the appropriate numbers.
+Start by writing a function with a for-loop that prints these indexes produced by `range`. Figure out how to make the `range` function iterate over the appropriate numbers.
 
 ```python
 def find_next_codon(seq, start, codon):
@@ -133,9 +133,9 @@ def find_next_codon(seq, start, codon):
         print(idx)
 ```
 
-When you have that working, use the slicing technique to instead print the codons that start at each index.
+When that works, use slicing to print the codons that start at each index.
 
-Finally, add an if-statement that tests if each codon is equal to `codon`. When this is true, the function should return the value of `idx`.
+Finally, add an if statement that tests whether each codon is equal to `codon`. When this is true, the function should return `idx`.
 
 ::: {.content-hidden unless-profile="ta"}
 ```python
@@ -154,7 +154,7 @@ Now that you can find the next occurrence of any codon, you are well set up to w
 
 The function must return:
 
-* An integer, which is the index of the first base in the next in-frame stop codon. If there is no in-frame stop codon in the sequence the function should return `None`.
+* An integer, which is the index of the first base in the next in-frame stop codon. If there is no in-frame stop codon in the sequence, the function should return `None`.
 
 Example usage:
 
@@ -171,10 +171,10 @@ should return
 Here is some inspiration:
 
 1. You should define a list to hold the indexes for the in-frame stop codons we find.
-2. Then we loop over the three possible stop codons to find the next in-frame occurrence of each one from the start index. You can use `find_next_codon` for this. Remember that it returns `None` if it does not find any. If it does find a position you can add it to your list.
+2. Then we loop over the three possible stop codons to find the next in-frame occurrence of each one from the start index. You can use `find_next_codon` for this. Remember that it returns `None` if it does not find any. If it finds a position, add it to your list.
 4. At the end, you should test if you have any indexes in your list.
 5. If you do, you should return the smallest index in the list. I.e  the ones closest to the start codon.
-6. If you did not find any stop codons the function must return `None` to indicate this.
+6. If you did not find any stop codons, the function must return `None` to indicate this.
 
 
 ::: {.content-hidden unless-profile="ta"}
@@ -193,7 +193,7 @@ Now you can write a function that uses `find_start_positions` and `find_next_sto
 
 The function should return:
 
-* A list, which contains lists with two integers. The list returned must contain a list for each ORF in the sequence argument. These lists each contain two integers. The first integer represents the start of the ORF, the second represents the end. The function should handle both uppercase and lowercase sequences.
+* A list, which contains lists with two integers. The returned list must contain one list for each ORF in the sequence argument. These lists each contain two integers. The first integer represents the start of the ORF; the second represents the end. The function should handle both uppercase and lowercase sequences.
 
 Example usage:
 
@@ -207,22 +207,22 @@ should return
 [[3, 9], [13, 19]]
 ```
 
-Start by using `find_start_positions` to get a list of all the start positions in sequence:
+Start by using `find_start_positions` to get a list of all the start positions in the sequence:
 
 ```python
 def find_orfs(seq):
     start_positions = find_start_positions(seq)
 ```
 
-When you have that working, add a for-loop that iterates over the start positions. Inside the for-loop, you can then get the next in-frame stop codon for each start position by calling `find_next_stop_codon`. Try to print the start and end indexes you find to make sure the code does what you think.
+Once that works, add a for-loop that iterates over the start positions. Inside the for-loop, you can then get the next in-frame stop codon for each start position by calling `find_next_stop_codon`. Try printing the start and end indexes you find to make sure the code does what you expect.
 
-Finally, you need to add a `[start, stop]` list for each ORF to the big list that the function returns. To append a list to a list you do write something like this:
+Finally, add a `[start, stop]` list for each ORF to the big list the function returns. To append a list to a list, you do write something like this:
 
 ```python
 orf_coordinate_list.append([start, stop])
 ```
 
-Test your function. Chances are that some of the end positions you get are None. This is because some of the start codons were not followed by an in-frame stop codon. Add an if-statement to your function that controls that only start-stop pairs with a valid stop coordinate are added to the list of results.
+Test your function. Chances are that some of the end positions you get are None. This is because some of the start codons were not followed by an in-frame stop codon. Add an if statement to your function that ensures only start-stop pairs with a valid stop coordinate are added to the results list.
 
 ::: {.content-hidden unless-profile="ta"}
 ```python
@@ -255,7 +255,7 @@ def read_genome(file_name):
     return genome
 ```
 
-Now for the grand finale: Using `read_genome`, `find_orfs` and `translate_orf` you can write a function that finds all protein sequences produced by open reading frames in the genome.
+Now for the grand finale: Using `read_genome`, `find_orfs` and `translate_orf`, you can write a function that finds all protein sequences produced by open reading frames in the genome.
 
 *Write a function*, `find_candidate_proteins`, that takes one argument:
 
@@ -283,13 +283,13 @@ should return
  'MLYPISAMPNVFLPNF*', 'MPNVFLPNF*', 'MSCMALVC*', 'MALVC*']
 ```
 
-The function should call `find_orfs` to get the list of start-end pairs. For each index pair, you must then slice the ORF out of the sequence (remember that the end index represents the first base in the stop codon), translate the ORF to protein, and add it to a list of proteins that the function can return.
+The function should call `find_orfs` to get the list of start-end pairs. For each index pair, slice the ORF out of the sequence (remember that the end index represents the first base in the stop codon), translate the ORF to protein, and add it to a list of proteins the function can return.
 
 ::: {.callout-note appearance="simple" collapse=true}
 
 # Hint
 
-To check your result note that all returned sequences should start with a start codon `'M'`, end with a stop codon `'*'` and contain no stop codons in the middle.
+To check your result, note that all returned sequences should start with a start codon `'M'`, end with a stop codon `'*'` and contain no stop codons in the middle.
 
 :::
 
@@ -303,6 +303,6 @@ To check your result note that all returned sequences should start with a start 
 
 This is where this project ends, but *you* can continue if you like. Given a long list of candidate proteins of all sizes, what would you do to narrow down your prediction to a smaller set of very likely genes? If you have some ideas, then try them out.
 
-* Maybe you can rank them by length? What is the expected minimum length of proteins?
-* Maybe you can look for a Shine-Delgarno motif upstream of the start codon? You know how to do that from the lectures.
-* You can also try to BLAST them against the proteins in Genbank. The true ones should have some homologs in other species.
+* Maybe you can rank them by length? What is the expected minimum protein length?
+* Maybe you can look for a Shine-Dalgarno motif upstream of the start codon? You know how to do that from the lectures.
+* You can also try to BLAST them against the proteins in GenBank. The true ones should have some homologs in other species.
