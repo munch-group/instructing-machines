@@ -1,10 +1,10 @@
 # Project: HIV sub-groups {#sec-hiv-project}
 
-*This chapter is a programming project where you will put your new programming skills to use analyzing an HIV DNA sequences.*
+*This chapter is a programming project where you will put your new programming skills to use analyzing HIV DNA sequences.*
 
-You have now been introduced to all the programming rules you will see in this course. You now know all the building blocks required to write *any* program -- and I do mean *any*. The reason why computer geeks are good at what they do is not that they know some incomprehensible secrets. It is because they practiced, a lot. With practice, the simple rules you know now will let you write anything from first-person shooter games over jumbo jet autopilots to scripts for simple problems in bioinformatics. In the last three chapters, we will train your ability to solve bioinformatics problems by putting together all the things you have learned. 
+You have now been introduced to all the programming rules you will see in this course. You now know all the building blocks required to write *any* program, and I do mean *any*. The reason why computer geeks are good at what they do is not that they know some incomprehensible secrets. It is because they practiced, a lot. With practice, the simple rules you know now will let you write anything from first-person shooter games over jumbo jet autopilots to scripts for simple problems in bioinformatics. In the last three chapters, we will train your ability to solve bioinformatics problems by putting together everything you have learned. 
 
-The programming project in this chapter deals with DNA sequences from HIV viruses. There are two types of HIV: HIV-1, which is by far the most common, and HIV-2, which is mostly found in West Africa. HIV-1 vira are divided into groups M, N, O, and P. The most important group M (for major) is one primarily responsible for the global epidemic. Group M is further divided into subtypes A, B, C, D, F, G, J, K, and CRFs. In this project we will look at sequences from the subtypes A, B, C, and D. You have multiple database sequences for each of these four subtypes and you have one *unknown* sequence from a patient that you need to assign to either subtype A, B, C or D. To do this you will have to write a program that *predicts* the subtype of the unknown sequence. How cool is that?
+The programming project in this chapter deals with DNA sequences from HIV viruses. There are two types of HIV: HIV-1, which is by far the most common, and HIV-2, which is mostly found in West Africa. HIV-1 viruses are divided into groups M, N, O, and P. The most important group, M (for major), is primarily responsible for the global epidemic. Group M is further divided into subtypes A, B, C, D, F, G, J, K, and CRFs. In this project we will look at sequences from the subtypes A, B, C, and D. You have multiple database sequences for each of these four subtypes, and you have one *unknown* sequence from a patient that you need to assign to either subtype A, B, C or D. To do this you will have to write a program that *predicts* the subtype of the unknown sequence. How cool is that?
 
 Begin by downloading the project. Open your instructing machines folder in VS Code. Then open a terminal (`Terminal > New Terminal` from the top menu) and run this command:
 
@@ -30,7 +30,7 @@ To test the functions as you complete each one, you use `pytest` to run the proj
 pytest test_hivproject.py
 ```
 
-Either way you get a folder called `hivproject` with these files in it:
+Either way, you get a folder called `hivproject` with these files in it:
 
 - `hivproject.py` is an empty file where you must write your code.
 - `test_hivproject.py` is the test program that lets you test the code you write in `hivproject.py`.
@@ -40,13 +40,13 @@ Either way you get a folder called `hivproject` with these files in it:
 - `subtypeC.txt` contains a database of HIV sequences of subtype C
 - `subtypeD.txt` contains a database of HIV sequences of subtype D
 
-Now open each file in *VScode* and have a look at what is in the data files. (Do *not* change them in any way and do not save them after viewing. If VScode asks you if you want to save it before closing, say *no*.) How many sequences are there in each file?
+Now open each file in VS Code and have a look at what is in the data files. (Do *not* change them in any way and do not save them after viewing. If VScode asks you if you want to save it before closing, say *no*.) How many sequences are there in each file?
 
 The project is divided into the following parts:
 
 - Compute the similarity of two sequences
 - Read the HIV sequences into your program.
-- Assess the similarity of your unknown HIV sequence to each of the HIV sequences with known subtype.
+- Assess the similarity of your unknown HIV sequence to each of the HIV sequences with a known subtype.
 - Find the maximum similarity of your unknown sequence to sequences from each subtype.
 - Identify the HIV subtype of your sequence as the subtype of that sequence that your sequence is most similar to.
 
@@ -54,7 +54,7 @@ Make sure you read the entire exercise and understand what you are supposed to d
 
 ## Compute the similarity of two sequences
 
-We need to compare our unknown HIV sequence to all the HIV sequences of known subtypes. That way we can identify the sequence of a known subtype that is most similar to your unknown sequence. We will then assume that our unknown sequence has the same subtype as this sequence. To accomplish this we first need to write some code that compares two sequences so we can compare our HIV sequence to each of the other HIV sequences. 
+We need to compare our unknown HIV sequence to all the HIV sequences of known subtypes. That way, we can identify the known subtype sequence that is most similar to your unknown sequence. We will then assume that our unknown sequence has the same subtype as this sequence. To accomplish this, we first need to write some code that compares two sequences so we can compare our HIV sequence to each of the other HIV sequences. 
 
 ### Compare two sequences
 
@@ -70,7 +70,7 @@ The function must return:
 Example usage:
 
 ```python
-sequence_similarity('AGTC' 'AGTT')
+sequence_similarity('AGTC', 'AGTT')
 ```
 
 should return `0.75`.
@@ -82,7 +82,7 @@ def sequence_similarity(seq1, seq2):
     # your code here...
 ```
 
-Remember that `range(len(seq1))` generates the numbers you can use to index the string `seq1`. You can use those numbers as indexes to look up positions in both strings. You will need a for-loop in your function and a variable that keeps track of how many similarities you have seen as you iterate through the sequences. 
+Remember that `range(len(seq1))` generates the numbers you can use to index the string `seq1`. You can use those numbers as indexes to look up positions in both strings. You will need a for-loop in your function and a variable to track how many similarities you have seen as you iterate through the sequences. 
 
 ::: {.content-hidden unless-profile="ta"}
 ```python
@@ -97,7 +97,7 @@ def sequence_similarity(seq1, seq2):
 
 ### Compare aligned sequences
 
-All sequences, including the unknown sequence, are from the same multiple alignment. This ensures that sequence positions match up across all sequences but also means that a lot of gap characters (`'-'`) are inserted. To compute similarities between such sequences you need to make function much like `seqeuence_similarity` that does not consider sequence positions where both bases are a gap (`'-'`) characters. In other words, you must not only count the number of characters that are the same, you also need to count how many alignment columns that are `"-"` for both sequences. E.g. the following mini alignment has five such columns and four columns where the bases are the same. So in the following alignment, the similarity is 0.8 (4/5):
+All sequences, including the unknown sequence, are from the same multiple alignment. This ensures that sequence positions match up across all sequences but also means that a lot of gap characters (`'-'`) are inserted. To compute similarities between such sequences, you need a function like `sequence_similarity` that does not consider positions where both sequences have gap characters (`'-'`). In other words, you must not only count the number of characters that are the same, but also count how many alignment columns have `"-"` for both sequences. E.g., the following mini alignment has five such columns and four columns where the bases are the same. So in the following alignment, the similarity is 0.8 (4/5):
 
     A-CT-A
     A-CTTA
@@ -121,7 +121,7 @@ should return `0.8`.
 
 # Hint
 
-Use an if-statement to test if the two characters at some index are equal to `'-'` in both sequences. You can use an expression like this:
+Use an if-statement to test whether the two characters at a given index are both `'-'` in the sequences. You can use an expression like this:
 
 ```python
 seq1[i] == '-' and seq2[i] == '-'
@@ -147,7 +147,7 @@ def alignment_similarity(seq1, seq2):
 
 ## Read the HIV sequences into your program
 
-To use your `alignment_similarity` function to assess similarity between your unknown sequence and the sequences of known subtype, you need to read the sequences into your program. Here is a function that will read the sequences from one of the files you downloaded into a list:
+To use your `alignment_similarity` function to assess similarity between your unknown sequence and the sequences of known subtypes, you need to read the sequences into your program. Here is a function that will read the sequences from one of the files you downloaded into a list:
 
 ```python
 def read_data(file_name):
@@ -166,9 +166,9 @@ You can use that function to read the unknown sequence into your program:
 unknown_list = read_data('unknown_type.txt')
 ```
 
-In this case, the list only contains the one unknown HIV sequence in unknown_type.txt.
+In this case, the list contains only the unknown HIV sequence in unknown_type.txt.
 
-You also need to load the typed HIV sequences into your program. Here is a function that returns a dictionary in which the keys are subtypes (`'A'`, `'B'`, `'C'` and `'D'`) and each value is a lists of sequences with that subtype:
+You also need to load the typed HIV sequences into your program. Here is a function that returns a dictionary in which the keys are subtypes (`'A'`, `'B'`, `'C'` and `'D'`) and each value is a list of sequences with that subtype:
 
 ```python
 def load_typed_sequences():
@@ -184,16 +184,16 @@ If you use the function like this:
 typed_data = load_typed_sequences()
 ```
 
-then you can access the list of sequences of subtype A like this: `typed_data['A']`.
+then you can access the list of subtype A sequences like this: `typed_data['A']`.
 
 ## Compare your HIV sequence to HIV sequences of known subtype
 
-To type you HIV sequence you must compare your sequence to all the database sequences to see which group has the best matching sequence.
+To type your HIV sequence, you must compare it to all the database sequences to see which group has the best match.
 
 *Write a function* `get_similarities` that takes two arguments:
 
 1. A string, which is your unknown HIV sequence.
-2. A list of strings, each of which is an HIV sequence of known type.
+2. A list of strings, each of which is an HIV sequence of a known type.
 
 The function must return:
 
@@ -213,7 +213,7 @@ should return:
  0.8498330281159108] 
 ```
 
-The function should use the function `alignment_similarity` to compare your unknown sequence (`unknown_list[0]`) to each of the sequences of some subtype. Start out like this:
+The function should use `alignment_similarity` to compare your unknown sequence (`unknown_list[0]`) to each sequence in a given subtype. Start out like this:
 
 ```python
 def get_similarities(unknown, typed_sequences):
@@ -227,7 +227,7 @@ In your function you need to define a list that you can *append* the similaritie
 similarities = []
 ```
 
-This is the list of results that your function must return. To compute the similarity between you unknown sequence and each of the sequences of known subtype, you can use your `alignment_similarity` function inside a for-loop.
+This is the list of results that your function must return. To compute the similarity between your unknown sequence and each sequence in the known subtype, you can use your `alignment_similarity` function inside a for-loop.
 
 ::: {.content-hidden unless-profile="ta"}
 ```python
@@ -241,7 +241,7 @@ def get_similarities(unknown, typed_sequences):
 
 ## Compute maximum similarity to each subtype
 
-To predict the subtype of the unknown HIV sequence you need to compare the unknown sequence to all the sequences of each of the different subtypes. The subtype of the sequence with the highest similarity to your unknown sequence is then our predicted subtype (or our best guess). 
+To predict the subtype of the unknown HIV sequence, you need to compare the unknown sequence to all sequences from each subtype. The subtype of the sequence with the highest similarity to your unknown sequence is then our predicted subtype (or our best guess). 
 
 *Write a function* `get_max_similarities` that takes two arguments:
 
@@ -250,7 +250,7 @@ To predict the subtype of the unknown HIV sequence you need to compare the unkno
 
 The function must return:
 
-* A dictionary, in which keys are strings representing each subtype (`'A'`, `'B'`, `'C'`, and `'D'`) and values are floats representing the maximum similarity between the unknown sequence and the sequences of a subtype. The dictionary *could* look like this (it does not, you need to compute the similarities yourself.):
+* A dictionary, in which keys are strings representing each subtype (`'A'`, `'B'`, `'C'`, and `'D'`) and values are floats representing the maximum similarity between the unknown sequence and the sequences of a subtype. The dictionary *could* look like this (it does not; you need to compute the similarities yourself):
 
 ```python
 {'A': 0.89, 'B': 0.95, 'C': 0.82, 'D': 0.99}
@@ -305,7 +305,7 @@ The function must return:
 
 * A string of length one (either `'A'`, `'B'`, `'C'`, or `'D'`) representing the predicted subtype of your unknown HIV sequence.
 
-The function should use `get_max_similarities` to compute the dictionary of max similarities and then extract from that dictionary the key with the highest value (similarity). So the function must return `'A'` if the unknown sequence is most similar to a sequence of subtype A, `'B'` if the unknown sequence is most similar to a sequence of subtype B and so on.
+The function should use `get_max_similarities` to compute the dictionary of max similarities, then extract the key with the highest value (similarity). So, the function must return `'A'` if the unknown sequence is most similar to a sequence of subtype A, `'B'` if it is most similar to a sequence of subtype B, and so on.
 
 
 ::: {.content-hidden unless-profile="ta"}
