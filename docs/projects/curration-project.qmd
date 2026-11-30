@@ -6,11 +6,11 @@
 
 ## Download the exam package
 
-This assignment proceeds like the programming projects you completed during the course. You start by downloading the exam assignment from the Blackboard course home page. Once you have downloaded the package you must turn off internet on your computer. Internet is ***not*** allowed during the exam.
+This assignment proceeds like the programming projects you completed during the course. You start by downloading the exam assignment from the Blackboard course home page. Once you have downloaded the package, you must turn off the internet on your computer. Internet is ***not*** allowed during the exam.
 
 <!-- At the bottom of the course front page you can see the exam assignment just below project1, projct2 and project3. Download the file `exam.zip` and unpack it on your computer. The package contains two files: `exam.py` and `test_exam.py`. These two files are the equivalent to `project3.py` and `test_project3.py` from programming project 3. You write your code in `exam.py` and you can test your code using `test_exam.py`. -->
 
-Begin by downloading the project. Open your instructing machines folder in VS Code. Then open a terminal (`Terminal > New Terminal` from the top menu) and run this command:
+Begin by downloading the project. Open your instructing-machines folder in VS Code. Then open a terminal (`Terminal > New Terminal` from the top menu) and run this command:
 
 ```txt
 pixi run get currationproject
@@ -36,28 +36,28 @@ pytest test_currationproject.py
 
 <!-- Note that functions, which do not pass *ALL* tests, are considered failed.  -->
 
-## How to hand in your assingment
+## How to hand in your assignment
 
-At the end of the exam you will be allowed to go online and upload your solution under “Exam Assignment” on Blackboard (The same place you donwloaded `exam.zip` from). If you are done before the end of the exam you can raise your hand and you will be allowed to go online and upload your solution under supervision.
+At the end of the exam you will be allowed to go online and upload your solution under “Exam Assignment” on Blackboard (The same place you downloaded `exam.zip` from). If you are done before the end of the exam, you can raise your hand, and you will be allowed to go online and upload your solution under supervision.
 
 ## How to solve this assignment
 
 In each problem below you are asked to write one function with a given name. You must name this function **exactly** as specified. Functions that are not correctly named are considered completely failed. Functions that do not work **exactly** as specified are considered completely failed. You can use the `test_exam.py` script to test your functions and to make sure they are named correctly, but the correct implementation of each function is entirely your own responsibility.
 
-The final file with code, which you hand in, should only contain definitions of these functions. No code for testing the functions should be included in the final file. You should also know that comments are not considered in the evaluation. 
+The final file with code that you hand in should contain only definitions of these functions. Do not include any code for testing the functions in the final file. You should also know that comments are not considered in the evaluation. 
 
 In the assignment, Python code will look like this:
 
 ```python
 print("hello world")
 ```
-and whenever we refer to Python code inside a sentence it will be styled like `this`.
+and whenever we refer to Python code inside a sentence, it will be styled like `this`.
 
 ## Introduction
 
-In this exam assignment you will work with DNA sequences. For the purpose of this exam assignment we will assume that DNA sequences are always upper case. In some of the problems you will also work with strings of quality scores associated with the DNA sequences. In these cases, each DNA sequence has a string of quality scores of the same length as the DNA sequence. Each digit in the string of quality scores corresponds to a base in the DNA sequence and represents how certain we are that this base has been corrrectly called by the sequencing machine. Quality scores can take the values 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. E.g. if a DNA sequence is `'ATG'` and the associated string of quality scores is `'735'`, then the quality score of the first base, `'A'`, is `7`.
+In this exam assignment you will work with DNA sequences. For the purpose of this exam assignment, we will assume that DNA sequences are always uppercase. In some problems, you will also work with strings of quality scores associated with the DNA sequences. In these cases, each DNA sequence has a string of quality scores of the same length as the DNA sequence. Each digit in the quality-score string corresponds to a base in the DNA sequence and represents how certain we are that the sequencing machine correctly called that base. Quality scores can take the values 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. E.g. if a DNA sequence is `'ATG'` and the associated string of quality scores is `'735'`, then the quality score of the first base, `'A'`, is `7`.
 
-Note that your functions should work as specified in each problem no matter what these DNA sequences and quality scores are. However, to provide examples of input data I will give you two DNA sequences and a string of qualities for bases in each of these DNA strings.
+Note that your functions should work as specified in each problem, regardless of what these DNA sequences and quality scores are. However, to provide examples of input data, I will give you two DNA sequences and a string of qualities for bases in each of these DNA strings.
 
 The two example DNA sequences are:
 
@@ -73,7 +73,7 @@ ex_q1 = '707915609164612603160290247832979'
 ex_q2 = '059565606246285080270942561713910'
 ```
 
-In some of the problems below I will provide an example of what each function should return when the example sequences (`ex_s1` and `ex_s2`) and/or quality strings (`ex_q1`, `ex_q2`) are used as arguments. To use the examples provided you must of course define these variables (exactly) as shown above.
+In some of the problems below I will provide an example of what each function should return when the example sequences (`ex_s1` and `ex_s2`) and/or quality strings (`ex_q1`, `ex_q2`) are used as arguments. To use the examples provided, you must of course define these variables (exactly) as shown above.
 
 The actual assignment starts on the next page. Happy coding.
 
@@ -81,7 +81,7 @@ The actual assignment starts on the next page. Happy coding.
 
 ## Problem 1
 
-We want to compute how long a DNA sequence is.
+We want to compute the length of a DNA sequence.
 
 *Write a function*, `find_length`, which takes one argument:
 
@@ -89,14 +89,14 @@ We want to compute how long a DNA sequence is.
 
 The function must return:
 
-* An integer, which is the length of the string provided as argument to the function.
+* An integer, which is the length of the string provided as an argument to the function.
 
-Example usage: If the function is called like this `find_length("AGTC")` it should return `4`.
+Example usage: If the function is called like this: `find_length("AGTC"),` it should return `4`.
 
 
 ## Problem 2
 
-We want to compare the length of two sequenes to test if they have the same length. 
+We want to compare the length of two sequences to test if they have the same length. 
 
 *Write a function*, `compare_length`, which takes two arguments:
 
@@ -107,13 +107,13 @@ The function must return:
 
 * `True` if the two sequences have equal length, and `False` otherwise.
 
-Example usage: If the function is called like this `compare_length("TGA", "TGAC")` it should return `False`.
+Example usage: If the function is called like this `compare_length("TGA", "TGAC")`, it should return `False`.
 
 <div style="page-break-after: always;"></div>
 
 ## Problem 3
 
-We want to be able to count how many of each base that a DNA sequence contains.
+We want to count how many of each base a DNA sequence contains.
 
 *Write a function*, `count_bases`, which takes one argument:
 
@@ -139,7 +139,7 @@ it should return (not necessarily with key-value pairs in the same order):
 
 ## Problem 4
 
-We want to be able to count the number of differences between two DNA sequences.
+We want to count the number of differences between two DNA sequences.
 
 *Write a function*, `count_differences`, which takes two arguments:
 
@@ -172,11 +172,11 @@ The function must return:
 
 * An string, which is the reverse of the DNA sequence provided as argument.
 
-Example usage: If the function is called like this `reverse_seq("ACTG)` it should return `'GTCA'`.
+Example usage: If the function is called like this `reverse_seq("ACTG)`, it should return `'GTCA'`.
 
 ## Problem 6
 
-We want to obtain the reverse complement of a DNA sequence. I.e. the resulting DNA sequence should not only be in the reverse order, but each base must also be translated into its complementary base (A to T, T to A, C to G and G to C).
+We want to obtain the reverse complement of a DNA sequence. I.e., the resulting DNA sequence should not only be in the reverse order, but each base must also be translated into its complementary base (A to T, T to A, C to G and G to C).
 
 *Write a function*, `reverse_complement_seq`, which takes one argument:
 
@@ -184,7 +184,7 @@ We want to obtain the reverse complement of a DNA sequence. I.e. the resulting D
 
 The function must return:
 
-* An string, which is the reverse complement of the DNA sequence provided as argument.
+* A string, which is the reverse complement of the DNA sequence provided as argument.
 
 Example usage: If the function is called like this `reverse_complement_seq("ACTG")` it should return `CAGT`.
 
@@ -200,7 +200,7 @@ In DNA a "CpG" site is a C followed by a G: I.e. the string "CG". We want to fin
 
 The function must return:
 
-* A list of integers, which represent the positions of all CpG sites in the the DNA sequence. Each integer in the list must represent the string index of the 'C' base of the 'CG' pair.
+* A list of integers, which represent the positions of all CpG sites in the DNA sequence. Each integer in the list must represent the string index of the 'C' base of the 'CG' pair.
 
 Example usage: If the function is called like this 
 
@@ -212,7 +212,7 @@ it should return `[0, 4, 8]`.
 
 ## Problem 8
 
-We want to be able to find the CpG sites that appear at the *same* positions in *two* sequences of same length. 
+We want to be able to find the CpG sites that appear at the *same* positions in *two* sequences of the same length. 
 
 *Write a function*, `find_orthologous_cpg_sites`, which takes two arguments:
 
@@ -272,15 +272,15 @@ Example usage: If the function is called like this `average_quality('12')` it sh
 
 ## Problem 11
 
-We suspect that the quality of adjacent bases may not be independent. To address this we want to compute the average difference between adjacent quality scores in a string of qualities. E.g. in the string `'125'` there are two adjacent pairs: `'12'` and `'25'`. The difference is `1` in the first case and `3` in the other, so the average difference is `2.0` in this case.
+We suspect that the quality of adjacent bases may not be independent. To address this we want to compute the average difference between adjacent quality scores in a string of qualities. E.g. in the string `'125'` there are two adjacent pairs: `'12'` and `'25'`. The difference is `1` in the first case and `3` in the other, so the average difference is `2.0`.
 
 *Write a function*, `average_quality_difference`, which takes one argument:
 
-1. A string, which is a string of quality scores of for a DNA sequence.
+1. A string, which is a string of quality scores for a DNA sequence.
 
 The function must return:
 
-* An float, which is the average difference between adjacent qualities in the string. If the string is shorter than 2 the function must return `None`.
+* A float, which is the average difference between adjacent qualities in the string. If the string is shorter than 2, the function must return `None`.
 
 Example usage: If the function is called like this:
 
@@ -299,7 +299,7 @@ We want to find the average sequencing quality of each type of base (A, T, C and
 *Write a function*, `average_quality_by_base`, which takes two arguments:
 
 1. A string, which is a DNA sequence
-2. A string, which is a string of quality scores of same length as the DNA sequence.
+2. A string, which is a string of quality scores of the same length as the DNA sequence.
 
 The function must return:
 
@@ -307,7 +307,7 @@ The function must return:
 
 Example usage: If the function is called like this:
 
-```pyhton
+```python
 average_quality_by_base(ex_s1, ex_q1)
 ```
 
@@ -322,16 +322,16 @@ it should return (not necessarily with key-value pairs in the same order):
 
 ## Problem 13
 
-We want to compute the average sequencing quality of bases that are part of CpG sites. I.e. all bases that are part of a "CG" pair.
+We want to compute the average sequencing quality of bases that are part of CpG sites. I.e., all bases that are part of a "CG" pair.
 
 *Write a function*, `average_quality_for_cpg_sites`, which takes two arguments:
 
 1. A string, which is a DNA sequence.
-2. A string, which is a string of quality scores of same length as the DNA sequence.
+2. A string, which is a string of quality scores of the same length as the DNA sequence.
 
 The function must return:
 
-* A float, representing is the average quality of bases that are part of a "CG" pair.
+* A float, representing the average quality of bases that are part of a "CG" pair.
 
 Example usage: If the function is called like this
 
@@ -343,17 +343,17 @@ it should return `4.0`.
 
 ## Problem 14
 
-We want to mask a DNA sequence so the bases with a sequencing quality below some cutoff are replaced by `'N'` characters.
+We want to mask a DNA sequence so bases with sequencing quality below a cutoff are replaced with `'N'` characters.
 
 *Write a function*, `mask_low_quality_bases`, which takes three arguments:
 
 1. A string, which is a DNA sequence.
-2. A string, which is a string of quality scores of same length as the DNA sequence.
+2. A string, which is a string of quality scores of the same length as the DNA sequence.
 3. An integer, which is the lowest acceptable quality score for a base.
 
 The function must return:
 
-* A string that is the DNA string provided as argument, in which all bases with quality score lower than that specified by the third argument are replaced by `'N'`.
+* A string that is the DNA string provided as an argument, in which all bases with quality scores lower than that specified by the third argument are replaced by `'N'`.
 
 Example usage: If the function is called like this 
 
@@ -372,11 +372,11 @@ Given two strings of qualities of equal length, we want to find the lowest quali
 *Write a function*, `lowest_qualities_at_position`, which takes two arguments:
 
 1. A string, which is a string of quality scores.
-2. A string, which is a string of quality scores of same length as the other string of quality scores.
+2. A string, which is a string of quality scores of the same length as the other string of quality scores.
 
 The function must return:
 
-* An list of integers representing the lowest quality at each position along the two quality strings provided as function arguments.
+* A list of integers representing the lowest quality at each position along the two quality strings provided as function arguments.
 
 Example usage: If the function is called like this 
 
@@ -390,7 +390,7 @@ it should return `[1, 2, 2, 1]`.
 
 ## Problem 16
 
-When comparing two homologous DNA sequences of equal length we suspect that differences could be due to sequencing errors rather than mutations. To address this problem we want to find out if the lowest quality base at positions where the DNA sequences differ (heterozygous positions) is lower than where the DNA sequences are the same (homozygous positions). 
+When comparing two homologous DNA sequences of equal length, we suspect that differences could be due to sequencing errors rather than mutations. To address this problem we want to find out if the lowest quality base at positions where the DNA sequences differ (heterozygous positions) is lower than that at positions where the DNA sequences are the same (homozygous positions). 
 
 *Write a function*, `average_lowest_quality_at_homo_and_hetero`, which takes four arguments:
 
@@ -415,17 +415,17 @@ it should return `[2.0, 1.0]`.
 
 ## Problem 17
 
-We want to count the number of occcurences of each base in a DNA sequence at the sequence positions associated with a specified quality score. 
+We want to count the number of occurrences of each base in a DNA sequence at the sequence positions associated with a specified quality score. 
 
 *Write a function*, `count_bases_with_a_quality`, which takes three arguments:
 
 1. A string, which is a DNA sequence.
-2. A string, which is a string of quality scores of same length as the DNA sequence.
+2. A string, which is a string of quality scores of the same length as the DNA sequence.
 3. An integer, which is the quality score for sites we want to count.
 
 The function must return:
 
-* A dictionary, in which keys are strings representing each base, and values are the integers representing the number of occurences of the base. When some base is not observed its count must be 0.
+* A dictionary, in which keys are strings representing each base, and values are the integers representing the number of occurrences of the base. When some base is not observed, its count must be 0.
 
 Example usage: If the function is called like this 
 
@@ -433,7 +433,7 @@ Example usage: If the function is called like this
 count_bases_with_a_quality(ex_s1, ex_q1, 9)
 ```
 
-is should return (not necessarily with key-value pairs in the same order):
+it should return (not necessarily with key-value pairs in the same order):
 
 ```python
 {'T': 2, 'C': 2, 'A': 0, 'G': 1}
@@ -443,12 +443,12 @@ is should return (not necessarily with key-value pairs in the same order):
 
 ## Problem 18
 
-We suspect there is a relation between quality at a site and which base that is called at that site. To address this we need to count the number of occcurences of different bases at sites with each quality score.
+We suspect there is a relation between quality at a site and which base is called at that site. To address this, we need to count the number of occurrences of different bases at sites with each quality score.
 
 *Write a function*, `count_bases_by_quality`, which takes two arguments:
 
 1. A string, which is a DNA sequence.
-2. A string, which is a string of quality scores of same length as the DNA sequence.
+2. A string, which is a string of quality scores of the same length as the DNA sequence.
 
 The function must return:
 
@@ -460,13 +460,13 @@ Example usage: If the function is called like this
 count_bases_by_quality(ex_s1, ex_q1)
 ```
 
-and if the dictionary to be returned is called `d` then `d[9]` should be `{'T': 2, 'C': 2, 'A': 0, 'G': 1}` (though not necessarily with key-value pairs in the same order).
+and if the dictionary to be returned is called `d`, then `d[9]` should be `{'T': 2, 'C': 2, 'A': 0, 'G': 1}` (though not necessarily with key-value pairs in the same order).
 
 <div style="page-break-after: always;"></div>
 
 ## Problem 19
 
-Replacing low-quality bases with `'N'` produces a DNA sequence with lots of Ns in it. We want to extract all the sub-sequences that do not have N characters in them.
+Replacing low-quality bases with `'N'` produces a DNA sequence with lots of Ns. We want to extract all subsequences that do not contain N characters.
 
 *Write a function*, `get_unmasked_sequence`, which takes one argument:
 
@@ -474,7 +474,7 @@ Replacing low-quality bases with `'N'` produces a DNA sequence with lots of Ns i
 
 The function must return:
 
-* A list of strings, which are the sub-sequences without `'N'` characters that are found in the DNA sequence. If there are no sub-sequences without `'N'` characters the function must return an empty list. If the function argument does not contain `'N'` characters the function must return the function argument. 
+* A list of strings, which are the sub-sequences without `'N'` characters that are found in the DNA sequence. If there are no subsequences without 'N' characters, the function must return an empty list. If the input does not contain 'N' characters, the function must return the input. 
 
 Example usage: If the function is called like this 
 
@@ -492,7 +492,7 @@ it should return:
 
 ## Problem 20
 
-If we want to compare two sequences in an analysis we want sequence positions with low quality in *either* sequence to be replaced with `'N'` in *both* sequences. This way the two resulting sequences will have `'N'` characters in the same positions.
+If we want to compare two sequences in an analysis, we want sequence positions with low quality in *either* sequence to be replaced with `'N'` in *both* sequences. This way the two resulting sequences will have `'N'` characters in the same positions.
 
 *Write a function*, `mask_sequence_pair`, which takes five arguments:
 
