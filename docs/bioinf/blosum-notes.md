@@ -4,7 +4,7 @@
 
 ## How the matrix is made
 
-Goal: a score for every aligned residue pair (a, b), 20 × 20, symmetric → 210 distinct values. Positive if the pair occurs in real homologs more often than by chance, negative if less. Match/mismatch scoring cannot do this: I↔V (both hydrophobic, similar size) is common in evolution; W↔G is not.
+Goal: a score for every aligned residue pair (a, b), 20 × 20, symmetric → 210 distinct values. Positive if the pair occurs in real homologs more often than by chance; negative if less often. Match/mismatch scoring cannot do this: I↔V (both hydrophobic, similar size) is common in evolution; W↔G is not.
 
 Data ([Henikoff and Henikoff, 1992](https://doi.org/10.1073/pnas.89.22.10915)):
 
@@ -170,7 +170,7 @@ M K S A F V A R
 
 - Dayhoff et al. 1978 (Atlas of Protein Sequence and Structure, vol. 5 suppl. 3).
 - Built from close sequences (≥ 85 % identical), global alignments, phylogenetic trees → counts of accepted point mutations.
-- PAM1 = 1 accepted substitution per 100 residues. PAMn = PAM1 matrix raised to the power n (Markov chain), then log-odds.
+- PAM1 = 1 accepted substitution per 100 residues. PAMn = the PAM1 matrix raised to the power n (Markov chain), then converted to log-odds.
 - Distant matrices are extrapolated from close data. BLOSUM is counted directly at each distance.
 - Number runs the other way: high PAM = distant, high BLOSUM = close.
 - Rough equivalences: PAM250 ≈ BLOSUM45, PAM160 ≈ BLOSUM62, PAM120 ≈ BLOSUM80.
