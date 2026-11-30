@@ -76,7 +76,7 @@ Start by making a list of lists (a matrix) with the right shape, filled with `No
 
 The function must return:
 
-* A list of lists. The number of sub-lists must be equal to the first integer argument. Each sublist must contain a number of `None` values equal to the second integer argument.
+* A list of lists. The number of sublists must equal the first integer argument. Each sublist must contain a number of `None` values equal to the second integer argument.
 
 Example usage:
 
@@ -161,7 +161,7 @@ dp_matrix = empty_matrix(len(seq1)+1, len(seq2)+1)
 
 ### Hint 2
 
-When you have a matrix filled with None values, all you need to do is replace the right `None` values with *multiples* of the gap score. For example, the third element in the first sub-list is `dp_matrix[2][0]`, which you would assign as `2` times the gap score. Similarly, `dp_matrix[3][0]` should be `3` times the gap score. So you need to figure out which elements to replace and which index pairs you need to access. Then, use `range` to generate those indices and for-loops to loop over them. 
+When you have a matrix filled with `None` values, you just need to replace the right `None` values with *multiples* of the gap score. For example, the third element in the first sub-list is `dp_matrix[2][0]`, which you would assign as `2` times the gap score. Similarly, `dp_matrix[3][0]` should be `3` times the gap score. So you need to figure out which elements to replace and which index pairs you need to access. Then, use `range` to generate those indices and for-loops to loop over them. 
 :::
 
 ::: {.content-hidden unless-profile="ta"}
@@ -181,7 +181,7 @@ def prepare_dp_matrix(nrows, ncols, gap_score):
 
 ### Prepare the traceback matrix
 
-When we fill in the dynamic programming matrix, each score is computed from one of the three cells surrounding it left to top. To do the traceback at the end, we must record which one we used. I.e., if the traceback needs to go "up", "left", or to the "diagonal" cell. The traceback matrix has the same shape as the dynamic programming matrix and should end up with each cell filled with U for "up", L for "left", or "D" for diagonal. You need to prepare this matrix by filling the same rows as you did when preparing the dynamic programming matrix (except for the top-left one) like this:
+When we fill in the dynamic programming matrix, each score is computed from one of the three cells to the left and above it. To do the traceback at the end, we must record which one we used. I.e., if the traceback needs to go "up", "left", or to the "diagonal" cell. The traceback matrix has the same shape as the dynamic programming matrix and should end up with each cell filled with U for "up", L for "left", or "D" for diagonal. You need to prepare this matrix by filling the same rows as you did when preparing the dynamic programming matrix (except for the top-left one) like this:
 
 
               A    T
@@ -198,7 +198,7 @@ When we fill in the dynamic programming matrix, each score is computed from one 
 
 The function must return:
 
-* A list of lists. The number of sub-lists must be equal to the first integer argument. In the first sub-list, all but the first value must be `'L'`. The first values of the remaining sub-lists must all be `'U'`. All remaining elements of sub-lists must be `None`.
+* A list of lists. The number of sub-lists must be equal to the first integer argument. In the first sub-list, all values except the first must be `'L'`. The first values of the remaining sub-lists must all be `'U'`. All remaining elements of sub-lists must be `None`.
 
 Example usage:
 
