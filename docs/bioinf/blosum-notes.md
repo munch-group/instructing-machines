@@ -4,7 +4,7 @@
 
 ## How the matrix is made
 
-Goal: a score for every aligned residue pair (a, b), 20 × 20, symmetric → 210 distinct values. Positive if the pair occurs in real homologs more often than by chance, negative if less. Match/mismatch scoring cannot do this: I↔V (both hydrophobic, similar size) is common in evolution, W↔G is not.
+Goal: a score for every aligned residue pair (a, b), 20 × 20, symmetric → 210 distinct values. Positive if the pair occurs in real homologs more often than by chance, negative if less. Match/mismatch scoring cannot do this: I↔V (both hydrophobic, similar size) is common in evolution; W↔G is not.
 
 Data ([Henikoff and Henikoff, 1992](https://doi.org/10.1073/pnas.89.22.10915)):
 
@@ -51,7 +51,7 @@ Log-odds score:
 
 $$s_{ij} = \log_2 \frac{q_{ij}}{e_{ij}} \quad \text{(bits)}$$
 
-Published matrix entry: scaled and rounded to integer,
+Published matrix entry: scaled and rounded to an integer,
 
 $$S_{ij} = \mathrm{round}\left(\tfrac{1}{\lambda} \, s_{ij}\right)$$
 
@@ -75,7 +75,7 @@ $$S_{ij} = \mathrm{round}\left(\tfrac{1}{\lambda} \, s_{ij}\right)$$
   $H = \sum_{i \le j} q_{ij} \, s_{ij}$
 - Expected score of a random pair:
   $E = \sum_{i \le j} e_{ij} \, s_{ij}$
-- E must be < 0 for local alignment, otherwise random sequences give arbitrarily long high-scoring alignments ([Karlin and Altschul, 1990](https://doi.org/10.1073/pnas.87.6.2264)).
+- E must be < 0 for local alignment; otherwise random sequences give arbitrarily long high-scoring alignments ([Karlin and Altschul, 1990](https://doi.org/10.1073/pnas.87.6.2264)).
 - BLOSUM62: H = 0.6979, E = −0.5209 (Henikoff and Henikoff 1992, Table 1).
 - Higher BLOSUM number → higher H → more information per position → shorter alignments are detectable, but only for close homologs.
 
@@ -134,7 +134,7 @@ for column in zip(*block):
         f[tuple(sorted((a, b)))] += 1
 
 total = sum(f.values())
-q = {pair: count / total for pair, count in f.items()}
+q = {pair: count/total for pair, count in f.items()}
 
 residues = sorted(set("".join(block)))
 p = {}
@@ -170,7 +170,7 @@ M K S A F V A R
 
 - Dayhoff et al. 1978 (Atlas of Protein Sequence and Structure, vol. 5 suppl. 3).
 - Built from close sequences (≥ 85 % identical), global alignments, phylogenetic trees → counts of accepted point mutations.
-- PAM1 = 1 accepted substitution per 100 residues. PAMn = PAM1 matrix raised to power n (Markov chain), then log-odds.
+- PAM1 = 1 accepted substitution per 100 residues. PAMn = PAM1 matrix raised to the power n (Markov chain), then log-odds.
 - Distant matrices are extrapolated from close data. BLOSUM is counted directly at each distance.
 - Number runs the other way: high PAM = distant, high BLOSUM = close.
 - Rough equivalences: PAM250 ≈ BLOSUM45, PAM160 ≈ BLOSUM62, PAM120 ≈ BLOSUM80.
@@ -185,4 +185,4 @@ M K S A F V A R
 
 - The BLOSUM62 everyone uses was computed by buggy clustering code; the corrected matrix (RBLOSUM62) searches slightly worse ([Styczynski et al., 2008](https://doi.org/10.1038/nbt0308-274)).
 - BLOSUM62 ungapped Karlin–Altschul parameters: λ ≈ 0.318 (nats per score unit), K ≈ 0.134 (used in `blast.ipynb`). Ideal half-bit λ would be ln 2 / 2 ≈ 0.347; the difference comes from rounding.
-- Matrices assume positions independent and the same matrix at every site; neither is true (buried vs exposed sites differ).
+- Matrices assume positions are independent and the same matrix at every site; neither is true (buried vs exposed sites differ).
