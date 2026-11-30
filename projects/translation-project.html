@@ -731,10 +731,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><em>This chapter is about translating DNA into protein. If bacteria can do it, so can you.</em></p>
-<p>In this project you will write the code needed to translate an open reading frame (ORF) on a DNA sequence into into the corresponding sequence of amino acids.</p>
+<p>In this project you will write the code needed to translate an open reading frame (ORF) on a DNA sequence into the corresponding sequence of amino acids.</p>
 <section id="project-files" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="project-files">Project files</h2>
-<p>Begin by downloading the project. Open your instructing machines folder in VS Code. Then open a terminal (<code>Terminal &gt; New Terminal</code> from the top menu) and run this command:</p>
+<p>Begin by downloading the project. Open your instructing-machines folder in VS Code. Then open a terminal (<code>Terminal &gt; New Terminal</code> from the top menu) and run this command:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode txt code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pixi run get translationproject</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>That puts the <code>translationproject</code> project folder straight into the <code>projects</code> folder inside your course folder, beside your notebooks.</p>
 <p>If that fails, you can always click “Download project” in the top right corner of the page. This downloads a zip file to your Downloads folder that you need to then unpack and move into the <code>projects</code> folder of your student folder yourself.</p>
@@ -742,54 +742,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode txt code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>python translationproject.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To test the functions as you complete each one, you use <code>pytest</code> to run the project test suite in <code>test_translationproject.py</code> using this command:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode txt code-with-copy"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pytest test_translationproject.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In this project you will need a data structure that pairs each codon to the amino acid it encodes. This is an obvious use of a dictionary and at the top of <code>translationproject.py</code> I have defined such a dictionary you can use. Defining it outside the functions means that it is visible inside all your functions (unless you define <em>another</em> variable called <code>CODON_MAP</code> inside a function). Defining variables globally to your program sometimes make sense if some value can be considered a <em>constant</em> in your program and is <em>never</em> changed.</p>
+<p>In this project you will need a data structure that pairs each codon to the amino acid it encodes. This is an obvious use of a dictionary, and at the top of <code>translationproject.py</code> I have defined such a dictionary you can use. Defining it outside the functions means that it is visible inside all your functions (unless you define <em>another</em> variable called <code>CODON_MAP</code> inside a function). Defining variables globally sometimes makes sense if a value can be considered a <em>constant</em> in your program and is <em>never</em> changed.</p>
 <blockquote class="blockquote">
-<p>It is normally not good programming style to access variables outside functions in this way because it may have all kinds of unexpected side effects across function calls. So make it a rule for yourself that code <em>inside</em> a function should never to access variables <em>outside</em> the function. The reason we define <code>CODON_MAP</code> globally in this project is to help you understand that when Python cannot find a variable inside a function, it looks outside the function to find it. In this project functions will find <code>CODON_MAP</code> in this way. However, as I already said, you should <em>never</em> do this yourself. The chance that you make an unexpected mistake is overwhelming.</p>
+<p>It is normally not good programming style to access variables outside functions in this way because it may have all kinds of unexpected side effects across function calls. So make it a rule for yourself that code <em>inside</em> a function should never access variables <em>outside</em> the function. We define <code>CODON_MAP</code> globally in this project to show that when Python cannot find a variable inside a function, it looks outside the function to find it. In this project functions will find <code>CODON_MAP</code> in this way. However, as I already said, you should <em>never</em> do this yourself. The chance that you make an unexpected mistake is overwhelming.</p>
 </blockquote>
 </section>
 <section id="translating-a-single-codon" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="translating-a-single-codon">Translating a single codon</h2>
-<p>Write a function, <code>translate_codon</code> that takes one argument:</p>
+<p>Write a function, <code>translate_codon</code>, that takes one argument:</p>
 <ol type="1">
 <li>A string, which is a codon.</li>
 </ol>
 <p>The function should return:</p>
 <ul>
-<li>A string of length one (one character). If the string argument is a valid codon then this letter should the be an amino acid letter specified by the <code>CODON_MAP</code> dictionary. Note that stop codons are represented by a star (<code>'*'</code>). If the string argument is <em>not</em> a valid codon, the function must return <code>'?'</code>.</li>
+<li>A string of length one (one character). If the string argument is a valid codon, this letter should be the amino acid specified by the <code>CODON_MAP</code> dictionary. Note that stop codons are represented by a star (<code>'*'</code>). If the string argument is <em>not</em> a valid codon, the function must return <code>'?'</code>.</li>
 </ul>
 <p>Example usage:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>translate_codon(<span class="st">'ACG'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>should return</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">'T'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Before you start coding you should always outline for yourself intuitively what you need to do to complete the task at hand. In this case want to translate, or map, between a three letter string, codon, and the corresponding one letter string for the amino acid that the codon corresponds to. Notice that the keys in the <code>CODON_MAP</code> dictionary are in upper case, so you must make sure that the keys <em>you</em> use are also in upper case. You can translate codon into an upper case version of itself using the upper() method.</p>
+<p>Before you start coding, always outline for yourself what you need to do to complete the task at hand. In this case, you want to translate, or map, between a three-letter string (a codon) and the corresponding one-letter string for the amino acid that codon represents. Notice that the keys in the <code>CODON_MAP</code> dictionary are in uppercase, so make sure the keys <em>you</em> use are also uppercase. You can translate a codon into an upper case version of itself using the upper() method.</p>
 <p>Try this out first:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>codon <span class="op">=</span> <span class="st">'TTG'</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>amino_acid <span class="op">=</span> CODON_MAP[codon]</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(amino_acid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Now write the function so it uses the string parameter as a key to look up the corresponding amino acid letter and returns this letter. Before you go on, make a function that does only that.</p>
-<p>Before you are completely done you need to make your function handle the situation when the argument to the function is not a key in the <code>CODON_MAP</code> dictionary. Use an if-else construct to handle the two cases. The boolean expression must test if the function argument is a key in <code>CODON_MAP</code>. Remember that you can use the <code>in</code> operator to do this.</p>
+<p>Before you are completely done, you need to make your function handle the situation when the argument to the function is not a key in the <code>CODON_MAP</code> dictionary. Use an if-else construct to handle the two cases. The boolean expression must test if the function argument is a key in <code>CODON_MAP</code>. Remember that you can use the <code>in</code> operator to do this.</p>
 </section>
 <section id="splitting-an-open-reading-frame-into-codons" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="splitting-an-open-reading-frame-into-codons">Splitting an open reading frame into codons</h2>
-<p>To translate an entire open reading frame into the corresponding amino acid sequence, you need to split the ORF sequence into codons. When we have done that we can translate each codon using the function <code>translate_codon</code> you just wrote.</p>
+<p>To translate an entire open reading frame into the corresponding amino acid sequence, you need to split the ORF sequence into codons. Once you have done that, you can translate each codon using the function <code>translate_codon</code> you just wrote.</p>
 <p><em>Write a function</em>, <code>split_codons</code>, that takes one argument:</p>
 <ol type="1">
 <li>A string, which is an ORF sequence</li>
 </ol>
 <p>The function must return:</p>
 <ul>
-<li>A list of strings. Each string must have length 3 and must represent the-non overlapping triplets in the same sequence as they appear in the string given as argument.</li>
+<li>A list of strings. Each string must have length 3 and must represent the non-overlapping triplets in the same sequence as they appear in the string given as argument.</li>
 </ul>
 <p>Example usage:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>split_codons(<span class="st">'ATGTATGCCTGA'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>should return</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>[<span class="st">'ATG'</span>, <span class="st">'TAT'</span>, <span class="st">'GCC'</span>, <span class="st">'TGA'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Divide the problem into simpler tasks like above. You need to loop over the sequence to perform operations on it. Start by writing a function that prints each character:</p>
+<p>Break the problem into simpler tasks, as above. You need to loop over the sequence to perform operations on it. Start by writing a function that prints each character:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> split_codons(orf):</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(orf)):</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(orf[i])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Now try to figure out how you can modify the function to make it move over the sequence in jumps of three. Look at the <a href="https://docs.python.org/3/library/stdtypes.html#range">documentation</a> for the <code>range</code> function to see how you can make it iterate over numbers with increments of three like this: 0, 3, 6, 9, 12, … . Modify your function so that it now prints every third character.</p>
-<p>What you want is obviously not every third character. You want three characters. I.e. every third character <em>and</em> the two characters that come right after. You can use the index in the for loop to get the corresponding codon using slicing. Modify your function so that it prints each codon.</p>
+<p>What you want is obviously not every third character. You want three characters. I.e., every third character <em>and</em> the two characters that come right after. You can use the index in the for loop to get the corresponding codon using slicing. Modify your function so that it prints each codon.</p>
 <p>Now all that remains is to put each codon on a list that you can return from the function. You can define a list before your for-loop so you have a list to add codons to.</p>
 </section>
 <section id="translating-an-open-reading-frame" class="level2 unnumbered">
