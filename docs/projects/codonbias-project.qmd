@@ -1,8 +1,8 @@
 # Project: Codon usage {#sec-codonbias-project}
 
-Codon usage bias refers to differences in the frequency of occurrence of synonymous codons in coding DNA. There are 64 different codons (61 codons encoding for amino acids plus 3 stop codons) but only 20 different translated amino acids. The overabundance in the number of codons allows many amino acids to be encoded by more than one codon. Because of such redundancy, it is said that the genetic code is degenerate. Different organisms often show particular preferences for one of the several codons that encode the same amino acid, that is, a greater frequency of one will be found than expected by chance. How such preferences arise is a much-debated area of molecular evolution.
+Codon usage bias refers to differences in the frequency of occurrence of synonymous codons in coding DNA. There are 64 different codons (61 codons encoding amino acids plus 3 stop codons) but only 20 different translated amino acids. This overabundance of codons allows many amino acids to be encoded by more than one codon. Because of this redundancy, the genetic code is said to be degenerate. Different organisms often show particular preferences for one of the several codons that encode the same amino acid; that is, one will be found more frequently than expected by chance. How such preferences arise is a much-debated area of molecular evolution.
 
-Given an open reading frame (ORF), you must compute the codon usage. Your goal is to create a data structure where you can look up an amino acid and the frequencies of codons in that encode that amino acid the ORF. Here is a made-up example:
+Given an open reading frame (ORF), you must compute the codon usage. Your goal is to create a data structure that lets you look up an amino acid and the frequencies of codons in that ORF that encode it. Here is a made-up example:
 
 ```python
 {'A': {'GCA': 0.0, 'GCC': 0.0, 'GCT': 1.0, 'GCG': 0.0}, 
@@ -27,7 +27,7 @@ Given an open reading frame (ORF), you must compute the codon usage. Your goal i
  'Y': {'TAT': 1.0, 'TAC': 0.0}}
 ```
 
-That data structure is a dictionary with keys corresponding to amino acids (i.e. single letter strings designating an amino acid such as `'R'` for arginine). The value associated with *each* amino acid key is also a dictionary, and the keys of *this* dictionary should be the different codons that encode the amino acid. The value associated with each codon key should be a number, representing the frequency with which that codon is used to encode that amino acid. The final data structure should only include amino acids that are found in the ORF.
+That data structure is a dictionary with keys corresponding to amino acids (i.e. single-letter strings designating an amino acid such as `'R'` for arginine). The value associated with *each* amino acid key is also a dictionary, and the keys of *this* dictionary should be the different codons that encode the amino acid. The value associated with each codon key should be a number, representing the frequency with which that codon is used to encode that amino acid. The final data structure should include only amino acids found in the ORF.
 
 Begin by downloading the project. Open your instructing machines folder in VS Code. Then open a terminal (`Terminal > New Terminal` from the top menu) and run this command:
 
@@ -53,11 +53,11 @@ To test the functions as you complete each one, you use `pytest` to run the proj
 pytest test_codonbiasproject.py
 ```
 
-Now open each file in *VScode* and have a look at what is in `sample_orfs.txt`. (Do *not* change it in any way and do not save it after viewing. If VScode asks you if you want to save it before closing, say *no*.) How many sequences are there in each file?
+Now open each file in VS Code and have a look at what is in `sample_orfs.txt`. (Do *not* change it in any way and do not save it after viewing. If VS Code asks you if you want to save it before closing, say *no*.) How many sequences are there in each file?
 
-As in the translation project, you will need a data structure that pairs each codon to the amino acid it encodes. This is an obvious use of a dictionary and at the top of `codonbiasproject.py` I have defined such a dictionary you can use. Defining it outside the functions means that it is visible inside all your functions (unless you define *another* variable called `codon_map` inside a function). Defining variables globally like this sometimes make sense if some value can be considered a *constant* in your program and is *never* changed.
+As in the translation project, you will need a data structure that pairs each codon to the amino acid it encodes. This is an obvious use of a dictionary, and at the top of `codonbiasproject.py` I have defined such a dictionary you can use. Defining it outside the functions means that it is visible inside all your functions (unless you define *another* variable called `codon_map` inside a function). Defining variables globally like this sometimes makes sense if some value can be considered a *constant* in your program and is *never* changed.
 
-> It is normally very bad programming style to access variables outside functions in this way because it may have all kinds of unexpected side effects across function calls. So make it a rule for yourself that code *inside* a function should never to access variables *outside* the function. The reason we define `codon_map` globally in this project is to help you understand that when Python cannot find a variable inside a function, it looks outside the function to find it. In this project, functions will find `codon_map` in this way. However, as I already said, you should *never* do this yourself. The chance that you make an unexpected mistake is overwhelming. 
+> It is normally very bad programming style to access variables outside functions in this way because it may have all kinds of unexpected side effects across function calls. So make it a rule for yourself that code *inside* a function should never access variables *outside* the function. We define `codon_map` globally in this project to help you understand that when Python cannot find a variable inside a function, it looks outside the function to find it. In this project, functions will find `codon_map` in this way. However, as I already said, you should *never* do this yourself. The chance that you make an unexpected mistake is overwhelming. 
 
 The project is split into four parts: 
 
@@ -89,7 +89,7 @@ test_orf = orf_list[0]
 
 ### Split the ORF into codons
 
-You need a function that splits the ORF into codons. This one you have already implemented in the exercise about translating DNA -- and if, not here it is in my version to get you started.
+You need a function that splits the ORF into codons. You already implemented this in the exercise about translating DNA—and if not, here is my version to get you started.
 
 ```python
 def split_codons(orf):
@@ -102,7 +102,7 @@ def split_codons(orf):
 Before you go on, make sure you understand/remember how this function works and what it returns.
 
 ### Count codons in an ORF
-Now you need to count the number of times each codon occurs in the ORF.
+Now you need to count how many times each codon occurs in the ORF.
 
 *Write a function*, `count_codons`, that take one argument:
 
@@ -136,7 +136,7 @@ should return:
 
    -- though not necessarily with key-value pairs in that order.
 
-In the function, you should use the `split_codons` function to split the ORF into a list of codons. Then create an empty dictionary that you can populate with counts. You want *all* the possible codons to be in your dictionary. That way, the codons you do *not* find in your ORF will have a count of `0`. In this case, such absence is also valuable information. To achieve this you must start by filling the dictionary with a key for each codon and give each a count of `0`. You can do that by iterating over the keys in the dictionary that maps codons to amino acids. Then you must iterate over all the codons in the list of codons produced by the `split_codons` function and add counts to the dictionary as you go.
+In the function, you should use the `split_codons` function to split the ORF into a list of codons. Then create an empty dictionary to populate with counts. You want *all* possible codons in your dictionary. That way, the codons you do *not* find in your ORF will have a count of `0`. In this case, such absence is also valuable information. To achieve this you must start by filling the dictionary with a key for each codon and give each a count of `0`. You can do that by iterating over the keys in the dictionary that maps codons to amino acids. Then you must iterate over all the codons in the list of codons produced by the `split_codons` function and add counts to the dictionary as you go.
 
 
 ::: {.content-hidden unless-profile="ta"}
@@ -155,11 +155,11 @@ def count_codons(orf):
 
 ## Group codon counts by amino acid
 
-Having counted how many times each codon appears in the ORF, you need to group the counted codons by the amino acid they encode. 
+Now that you've counted how many times each codon appears in the ORF, group the codons by the amino acid they encode. 
 
 *Write a function*, `group_counts_by_amino_acid`, which takes one argument:
 
-1. A dictionary, as that returned by `count_codons`.
+1. A dictionary, as returned by `count_codons`.
 
 The function must return:
 
@@ -205,7 +205,7 @@ So if we pretend the resulting dictionary of dictionaries is called `d`, then `d
 d['S']['TCA'] 
 ```
 
-In the above example, this count is `2`. So the task is really just to distribute counts given as the first argument into groups for each amino acid. Depending on what you call your variables it could look something like this:
+In the above example, this count is `2`. So the task is to distribute the counts given as the first argument into groups for each amino acid. Depending on what you call your variables, it could look something like this:
 
 ```python
 grouped_counts[acid][codon] = codon_counts[codon]
@@ -229,7 +229,7 @@ def group_counts_by_amino_acid(codon_counts):
 
 ## Turn counts into frequencies
 
-Now you know how many times each codon represents a certain amino acid, but we would like to know with which *frequency* a certain codon represents an amino acid. So you need to normalize the counts so they become frequencies. You do that by dividing each codon count by the total number of codons encoding the same amino acid. We split the solution to this problem in two. We first write a helper function that turns codon counts for *one* amino acid into frequencies.
+Now you know how many times each codon represents a certain amino acid, but we would like to know the *frequency* with which a certain codon represents an amino acid. So you need to normalize the counts into frequencies. You do that by dividing each codon count by the total number of codons encoding the same amino acid. We split the solution into two parts. We first write a helper function that turns codon counts for *one* amino acid into frequencies.
 
 *Write a function*, `normalize_counts`, which takes one argument:
 
@@ -237,7 +237,7 @@ Now you know how many times each codon represents a certain amino acid, but we w
 
 The function must return:
 
-* A dictionary, where keys are strings representing codons and values are floats representing the frequency at which each codon appear. That is, the count of that codon divided by the total of all codon counts in the dictionary. The frequencies for codons that encode the same amino acid must of sum to one. That means that in cases where the total count is zero, the function must return `None`.
+* A dictionary, where keys are strings representing codons and values are floats representing the frequency at which each codon appears. That is, the count of that codon divided by the total of all codon counts in the dictionary. The frequencies for codons that encode the same amino acid must sum to one. That means that if the total count is zero, the function must return `None`.
 
 Example usage:
 
@@ -266,11 +266,11 @@ def normalize_counts(counts):
 ```
 :::
 
-Now you have solved part of the task, what remains is to now use that function to normalize the codon counts of *each* amino acid in your grouped counts:
+Now you have solved part of the task; what remains is to now use that function to normalize the codon counts of *each* amino acid in your grouped counts:
 
 *Write a function*, `normalize_grouped_counts`, which takes one argument:
 
-1. A dictionary of dictionaries, as that returned by `group_counts_by_amino_acid`.
+1. A dictionary of dictionaries, as returned by `group_counts_by_amino_acid`.
 
 The function must return:
 
