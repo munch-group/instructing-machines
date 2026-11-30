@@ -1283,21 +1283,23 @@ main.content > h2 {
 //   color: rgba(0, 0, 0, 0.2);
 // }
 
-.prompt blockquote {
+.nice-quote blockquote {
   position: relative;
   font-style: italic;
   // padding: 1rem; //10px 20px 10px 50px;
   padding-left: 0.8rem;
   padding-right: 0.8rem;
   // margin: 1.0em 10px;
-  margin-top: 1.0em;
+  // margin-top: 1.0em;
+  margin-top: 0.2em;
+  margin-bottom: 0.9em;
   margin-right: 20px;
   margin-left: 20px;
   border-left: none; //4px solid $primary; /* Optional: adds a vertical accent line */
 }
 
 /* Large opening quotation mark */
-.prompt blockquote::before {
+.nice-quote blockquote::before {
   content: "\201C"; /* Unicode for left double quote */
   font-family: Georgia, serif;
   font-size: 3rem; /* Makes the quote large */
@@ -1308,13 +1310,13 @@ main.content > h2 {
   line-height: 1;
 }
 
-.prompt blockquote::after {
+.nice-quote blockquote::after {
   content: "\201D"; /* Unicode for right double quote */
   font-family: Georgia, serif;
   font-size: 3rem;
   position: absolute;
-  right: 1rem;
-  bottom: -1.0rem; /* Negative value offsets it downward */
+  right: -0.2rem;
+  bottom: -1.5rem; /* Negative value offsets it downward */
   color: #748090;
   line-height: 1;
 }
