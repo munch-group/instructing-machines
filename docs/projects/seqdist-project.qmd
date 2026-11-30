@@ -1,8 +1,8 @@
 # Project: Sequence trees {#sec-seqdist-project}
 
-*This chapter is about clustering sequence based on the evolutionary distance between them.*
+*This chapter is about clustering sequences based on the evolutionary distance between them.*
 
-Begin by downloading the project. Open your instructing machines folder in VS Code. Then open a terminal (`Terminal > New Terminal` from the top menu) and run this command:
+Begin by downloading the project. Open your instructing-machines folder in VS Code. Then open a terminal (`Terminal > New Terminal` from the top menu) and run this command:
 
 ```txt
 pixi run get seqdistproject
@@ -29,7 +29,7 @@ pytest test_seqdistproject.py
 
 ## Measuring sequence distance
 
-Clustering is based on the distances between all pairs of sequences. So before you can build your tree you must compute those distances and fill them into a table like that in the book. Here we break that task into three parts:
+Clustering is based on the distances between all pairs of sequences. So before you can build your tree, you must compute those distances and fill them into a table like the one in the book. Here we break that task into three parts:
 
 1. Compare two sequences
 2. Make the Jukes-Cantor correction
@@ -73,17 +73,17 @@ def sequence_difference(seq1, seq2):
 
 ### Make the Jukes-Cantor correction
 
-To take into account that some substitutions may fall on top of others you must do the Jukes-Cantor correction you read about in the book. The formula is like this:
+To take into account that some substitutions may fall on top of others, you must do the Jukes-Cantor correction you read about in the book. The formula is like this:
 
 $$ K = -\frac{3}{4} \ln(1 - \frac{4}{3}*D) $$
 
-Where $D$ is the proportion of differences as returned by `seqeunce_diff` and $K$ is the Jukes-Cantor corrected distance. In the top of `seqdistproject.py` it already says: 
+Where $D$ is the proportion of differences returned by `sequence_diff`, and $K$ is the Jukes-Cantor-corrected distance. At the top of `seqdistproject.py` it already says: 
 
 ```python
 from math import log
 ```
 
-That line makes the `log` (logarithm) builtin function from the `math` python library available to your program. Try to find its Python documentation to see how you use it.
+That line makes the `log` (logarithm) built-in function from the `math` Python library available to your program. Try to find its Python documentation to see how you use it.
 
 *Write a function*, `jukes_cantor`, which takes one argument:
 
@@ -91,7 +91,7 @@ That line makes the `log` (logarithm) builtin function from the `math` python li
 
 The function must return:
 
-* A float, which represents the Jukes-Cantor corrected distance corresponding the proportion of differences given as argument.
+* A float, which represents the Jukes-Cantor corrected distance corresponding to the proportion of differences given as argument.
 
 Example usage:
 
@@ -138,7 +138,7 @@ can be expressed as a list of lists like this:
  [0.2, 0.1, 0.3, 0.1, 0.1, 0.0]]
 ```
 
-Notice how the diagonal is all zeros because these distances represent the distance of a sequence to itself. Also, notice that the part above the diagonal is a mirror the part below the diagonal (in bold). This is all a bit redundant, especially in this project where you will have to reduce the matrix as you group (or cluster) sequences together. We want something nice and lean where we only have the numbers we need -- and that is the *lower triangular matrix*:
+Notice how the diagonal is all zeros because these distances represent the distance of a sequence to itself. Also, notice that the part above the diagonal is a mirror of the part below the diagonal (in bold). This is all a bit redundant, especially in this project where you will have to reduce the matrix as you group (or cluster) sequences together. We want something nice and lean where we only have the numbers we need -- and that is the *lower triangular matrix*:
 
     
     0.1
@@ -147,7 +147,7 @@ Notice how the diagonal is all zeros because these distances represent the dista
     0.1 0.1 0.2 0.2
     0.2 0.1 0.3 0.1 0.1
 
-In Python this is still just a list of lists, only, each sublist now has the same length as its index in the big list (E.g. `[0.3, 0.2]` has index `2` in the list and has length `2`):
+In Python this is still just a list of lists, only each sublist now has the same length as its index in the big list (E.g. `[0.3, 0.2]` has index `2` in the list and has length `2`):
 
 ```python
 matrix = [[],
@@ -158,11 +158,11 @@ matrix = [[],
 		      [0.2, 0.1, 0.3, 0.1, 0.1]]
 ```
 
-Here I am just writing it nicely. If you where to print that list of lists it would look like this:
+Here I am just writing it nicely. If you were to print that list of lists, it would look like this:
 
 	[[], [0.1], [0.3, 0.2], [0.3, 0.4, 0.4], [0.1, 0.1, 0.2, 0.2], [0.2, 0.1, 0.3, 0.1, 0.1]]
 
-Say your sequences had names: A, B, C, D, E, and F, then the above data structure represents distances between each pair like this:
+Say your sequences had names: A, B, C, D, E, and F; then the above data structure represents distances between each pair like this:
 
 	
 	A 
@@ -173,7 +173,7 @@ Say your sequences had names: A, B, C, D, E, and F, then the above data structur
 	F 0.2 0.1 0.3 0.1 0.1
 	   A   B   C   D   E   F
 
-There is only one drawback with this reduced representation of the full square matrix: In the full matrix you can get the distance between the sequences with indexes `i` and `j` as *both* `matrix[i][j]` and `matrix[j][i]` because the part above and below the diagonal are the same. Using the lower triangular matrix, you must always use the *largest* index first. Using the smaller one first will give you an `IndexError`. So if you want the distance between sequences with index `2` and `4`, you must use the bigger index first (as the row index): `matrix[4][2]`.
+There is only one drawback with this reduced representation of the full square matrix: In the full matrix you can get the distance between the sequences with indexes `i` and `j` as *both* `matrix[i][j]` and `matrix[j][i]` because the parts above and below the diagonal are the same. When using the lower triangular matrix, you must always use the *larger* index first. Using the smaller one first will give you an `IndexError`. So if you want the distance between sequences with indices `2` and `4`, you must use the bigger index first (as the row index): `matrix[4][2]`.
 
 ## Generate a distance matrix
 
@@ -183,7 +183,7 @@ There is only one drawback with this reduced representation of the full square m
 
 The function must return:
 
-* A list of lists of floats, which represent the lower triangular matrix of Jukes-Cantor distances between DNA sequences given as argument.  
+* A list of lists of floats, which represent the lower triangular matrix of Jukes-Cantor distances between DNA sequences given as arguments.  
 
 Example usage:
 
@@ -195,7 +195,7 @@ sequences = ['TAAAAAAAAAAA',
 lower_trian_matrix(sequences)
 ```
 
-here `lower_trian_matrix` should return:
+where `lower_trian_matrix` should return:
 
 ```python
 [[], 
@@ -204,9 +204,9 @@ here `lower_trian_matrix` should return:
  [0.6081976621622466, 0.8239592165010822, 0.18848582121067953]]
 ```
 
-You should use `sequence_difference` to compute the proportion of differences between each pair of sequences and `jukes_cantor` to produce the corrected distance to fill into the matrix.
+Use `sequence_difference` to compute the proportion of differences between each pair of sequences, and `jukes_cantor` to produce the corrected distance to fill the matrix.
 
-Start by figuring out what pairs of indexes you need and then figure out how you can make two nested for-loops generate them. Remember that the length of each sublist is equal to its index in the big list.
+Start by figuring out which pairs of indices you need, then figure out how to make two nested for-loops generate them. Remember that the length of each sublist equals its index in the big list.
 
 ::: {.content-hidden unless-profile="ta"}
 ```python
@@ -224,17 +224,17 @@ def lower_trian_matrix(seq_list):
 
 ## Clustering
 
-Now that you have the distance matrix you are ready for the actual clustering. There are three steps to that:
+Now that you have the distance matrix, you are ready for the actual clustering. There are three steps to that:
 
 1. Find the pair you want to join
 2. Compute the distances between the joined pair and all other elements (linkage)
 3. Keep going until you only have one left
 
-Depending on how you choose which pair to join and how you compute the new distances for the joined pair determines what kind of clustering you do. Here we will try a centroid-like linkage called WPGMA. It does not work as well as UPGMA but is a bit easier to implement (you can look up WPGMA on wikipedia).
+How you choose which pair to join and how you compute the new distances for the joined pair determine what kind of clustering you do. Here we will try a centroid-like linkage called WPGMA. It does not work as well as UPGMA but is a bit easier to implement (you can look up WPGMA on Wikipedia).
 
 ### Find the pair to join
 
-Here you want to be able to find the pair with the smallest distance. To do that we identify the cell in the matrix with the smallest value:
+Here, you want to find the pair with the smallest distance. To do that, we identify the cell in the matrix with the smallest value:
 
 *Write a function*, `find_lowest_cell`, which takes one argument:
 
@@ -242,7 +242,7 @@ Here you want to be able to find the pair with the smallest distance. To do that
 
 The function must return:
 
-* A list of two integers, which represent the row and column index of the cell with the smallest value in the matrix.
+* A list of two integers, which represent the row and column indices of the cell with the smallest value in the matrix.
 
 Remember that the row index is always smaller than the column index. The two indexes tell you which two elements to join next.
 
@@ -276,7 +276,7 @@ def find_lowest_cell(table):
 
 ### Decide on a linkage method
 
-You also need a function that computes a new distance from two original ones using the the centroid-like linkage we have decided to use.
+You also need a function that computes a new distance from two original ones using the centroid-like linkage we have decided to use.
 
 *Write a function*, `link`, that takes two arguments:
 
@@ -309,7 +309,7 @@ def link(x, y):
 
 ## Perform the clustering
 
-The three functions that do the actual clustering are complicated but you should be able to follow what they do. The first one updates the table to reflect that you join a pair. The second updates the list of sequence names (labels) to reflect that you joined a pair. The last one uses the two other functions to cluster pair until there is only one cluster left.
+The three functions that do the actual clustering are complicated, but you should be able to follow what they do. The first one updates the table to reflect that you join a pair. The second updates the list of sequence names (labels) to reflect that you joined a pair. The last one uses the other two functions to cluster pairs until only one cluster remains.
 
 Your task is to carefully type the code for each function and to understand what every line of code does.
 
@@ -338,7 +338,7 @@ Here is the function:
 ```python
 def update_labels(labels, i, j):
 
-    # turn the label at first index into a combination of both labels
+    # turn the label at the first index into a combination of both labels
     labels[j] = "({},{})".format(labels[j], labels[i])
 
     # Remove the (now redundant) label in the first index
@@ -354,7 +354,7 @@ The function `update_table` takes three arguments:
 2. An integer representing the index of one of the elements to join.
 3. An integer representing the index of the other element to join.
 
-The way this function is implemented, it is assumed that the second argument is always larger than the third argument. I.e. the second argument is a row index and the third argument is a column index.
+As implemented, this function assumes that the second argument is always larger than the third argument. I.e., the second argument is a row index and the third argument is a column index.
 
 The function does not return anything, but it updates the matrix to reflect that a pair has been joined. If your  matrix looks like this *before* you call the function:
 
@@ -393,7 +393,7 @@ def update_table(table, a, b):
     del table[a] 
 ```
 
-The colors refer to cell colors on the slide you I showed you at the lecture.
+The colors refer to cell colors on the slide I showed you at the lecture.
 
 
 ### Do the clustering
