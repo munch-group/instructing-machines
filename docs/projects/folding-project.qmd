@@ -2,9 +2,9 @@
 
 # Project: Primer analysis {#sec-folding-project}
 
-Say you have a short sequence that you want to use as a PCR primer. To evaluate if it a suitable primer, you need to know the melting temperature of the sequence. You also need to make sure that it will not fold up on itself so that it cannot bind to the DNA sequence you want to amplify.
+Say you have a short sequence that you want to use as a PCR primer. To evaluate whether it is a suitable primer, you need to know the sequence's melting temperature. You also need to make sure it will not fold on itself so it can bind to the DNA sequence you want to amplify.
 
-Begin by downloading the project. Open your instructing machines folder in VS Code. Then open a terminal (`Terminal > New Terminal` from the top menu) and run this command:
+Begin by downloading the project. Open your instructing-machines folder in VS Code. Then open a terminal (`Terminal > New Terminal` from the top menu) and run this command:
 
 ```txt
 pixi run get foldingproject
@@ -38,7 +38,7 @@ Before you can compute the melting temperature, you need to determine how many t
 
 The function must return:
 
-* A dictionary, which in which keys are strings that represent bases and values are integers that represent the number of occurrences of each base. If a base is not found in the sequence, its count must be zero.
+* A dictionary, whose keys are strings that represent bases and whose values are integers that represent the number of occurrences of each base. If a base is not found in the sequence, its count must be zero.
 
 Example usage: If the function is called like this:
 
@@ -70,17 +70,17 @@ def count_bases(seq):
 
 ## Compute the melting temperature
 
-Knowing the base composition in your sequence, you can now calculate the melting temperature the double-stranded DNA that forms when your primer pairs up with the sequence to amplify. If the primer has less than 14 bases the formula for calculating melting temperature is:
+Knowing the base composition in your sequence, you can now calculate the melting temperature of the double-stranded DNA that forms when your primer pairs up with the sequence to amplify. If the primer has fewer than 14 bases, the formula for calculating melting temperature is:
 
 $$ Temp = (A + T) * 2 + (G + C) * 4 $$ 
 
-and if the primer has 14 bases or more it is calculated like this:
+and if the primer has 14 bases or more, it is calculated like this:
 
 $$ Temp = 64.9 + 41 * (G + C - 16.4) / (A + T + G + C) $$ 
 
  The A, T, C, and G in the formulas represent the numbers of A, T, C and G in the DNA primer.
 
-You must write a function that applies these two formulas appropriately by taking the length of the primer into account.
+You must write a function that applies these two formulas appropriately, taking the primer length into account.
 
 *Write a function*, `melting_temp`, which takes one argument:
 
@@ -119,7 +119,7 @@ def melting_temp(s):
 
 ## Reverse complement the sequence
 
-It is possible that one part of the primer forms base pairs with another part of the primer to form a hairpin structure. To figure out if this can happen to your primer, you need to be able to find the reverse complement of DNA sequence. The reverse complement of a DNA sequence is one where the sequence of bases is first reversed, and then each base is replaced with its Watson-Crick complementary base.
+It is possible that one part of the primer forms base pairs with another part of the primer, forming a hairpin structure. To figure out if this can happen to your primer, you need to be able to find the reverse complement of the DNA sequence. The reverse complement of a DNA sequence is one where the sequence of bases is first reversed, and then each base is replaced with its Watson-Crick complementary base.
 
 *Write a function*, `reverse_complement`, which takes one argument:
 
@@ -161,7 +161,7 @@ def reverse_complement(s):
 
 ## Check for hairpins
 
-You would like to be able to determine if your primer can fold to form a hairpin with some specified minimum number of consecutive base pairs. We assume that hairpin loops are always at least four bases long and that base pairs in the hairpin can only be Watson-Crick base pairs. Here is an example of a hairpin with five base pairs and a loop of four bases (four Cs):
+You would like to determine whether your primer can fold into a hairpin with a specified minimum number of consecutive base pairs. We assume that hairpin loops are always at least four bases long and that base pairs in the hairpin can only be Watson-Crick base pairs. Here is an example of a hairpin with five base pairs and a loop of four bases (four Cs):
 
 ```
         C C
@@ -173,7 +173,7 @@ You would like to be able to determine if your primer can fold to form a hairpin
        A - T
 ```
 
-To test if a sequence can form a hairpin with at least four consecutive base pairs, you need to test if the sequence contains any subsequence of length four whose reverse complement is identical to another non-overlapping subsequence. To take into account that the hairpin loop is at least four bases long, any such two subsequences must be separated by at least four bases.
+To test whether a sequence can form a hairpin with at least four consecutive base pairs, check whether the sequence contains any subsequence of length four whose reverse complement matches another non-overlapping subsequence. To account for the hairpin loop being at least four bases long, any such two subsequences must be separated by at least four bases.
 
 *Write a function*, `has_hairpin`, which takes two arguments:
 
