@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2ae92d9efaeb2e0bcc951bdea978fb71.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-97bc8af57405f4524af30d31d1045740.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-493b77fdea46b7cb1eacccb5ee0b38a7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -866,7 +866,7 @@ Figure&nbsp;55.4: The X-drop rule, here with X = 20. The extension score climbs 
 </div>
 </div>
 <p>The result is a <em>high-scoring segment pair</em>, or HSP. For our small query and subject, extending the hit at the start of the diagonal gives an HSP with a score of 34 that covers the whole query:</p>
-<div id="9d00fbf2" class="cell" data-execution_count="6">
+<div id="bff422c6" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-stdout">
 <pre><code>TGCATGCCAGTTACGGATCAAG
 ||||||| ||||||| ||||||
@@ -984,7 +984,7 @@ Figure&nbsp;55.7: E-value against score for a 300-letter protein query, with BLO
 </div>
 </div>
 <p>As an example, the two short proteins MSHWEKLNGCAPRTYIDVQKFGEMLW and TTGAPNSHWEKINGCAPKTFIDLRSAQPLE share a stretch that the toy BLAST finds and extends into this HSP:</p>
-<div id="f7df4837" class="cell" data-execution_count="10">
+<div id="e41a10c0" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-stdout">
 <pre><code>SHWEKLNGCAPRTYIDVQ
 SHWEKINGCAPKTFIDLR</code></pre>
@@ -996,22 +996,12 @@ SHWEKINGCAPKTFIDLR</code></pre>
 <h4 data-number="55.0.0.1" class="anchored" data-anchor-id="exercise"><strong>Exercise 55-1</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-explainer" class="small">AI: Explainer</a></p>
 <p>Ask the assistant what the E-value of a BLAST hit means, and whether an E-value of 0.01 means there is a 1% chance that the hit is a coincidence. Then work it out yourself from the formula: what happens to the E-value of the same alignment if the database were ten times smaller, and what does that tell you about whether the E-value can be a property of the hit alone? Decide whether the assistant’s explanation holds up, and note in your logbook what it got right and what it got wrong.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Show the answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Show the answer
+</summary>
 <p>With a database ten times smaller, <span class="math inline">\(n\)</span> is ten times smaller, so <span class="math inline">\(E\)</span> is ten times smaller too: 0.001 instead of 0.01, for the same two sequences aligned in the same way. The E-value is therefore a property of the hit <em>and</em> the search. It says how many alignments at least this good you would expect from random sequences in a search of this size. For small values, that is close to the probability of getting at least one such alignment by chance anywhere in the search (<span class="math inline">\(1 - e^{-E}\)</span>, which is 0.00995 for <span class="math inline">\(E = 0.01\)</span>). That is not the same as the probability that this particular hit is a coincidence, which also depends on how many real relatives the database holds. An explanation that says “a 1% chance this hit is random” and stops there has skipped the part about the size of the search.</p>
-</div>
-</div>
-</div>
+</details>
 </section>
 </section>
 </section>
@@ -1040,22 +1030,12 @@ Figure&nbsp;55.8: Hits of the protein query at T = 11 in a stretch of the databa
 <p>A protein search with word size 3 has produced these hits, written as (position in query, position in subject):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode txt code-with-copy"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>(5, 25)   (14, 34)   (30, 10)   (60, 80)   (61, 81)   (70, 50)   (102, 122)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Find the diagonal of each hit. Then, for each diagonal, sort its hits by query position and look at each pair of neighbors. Which pairs trigger an extension with <span class="math inline">\(A = 40\)</span>? Remember that the two hits must not overlap. For each pair that does not trigger one, say which condition it fails.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Show the answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Show the answer
+</summary>
 <p>Five hits lie on diagonal 20 (query positions 5, 14, 60, 61 and 102) and two on diagonal −20 (query positions 30 and 70). On diagonal 20, the hits at 5 and 14 are 9 apart, which is at least 3 and at most 40, so they trigger an extension. The hits at 14 and 60 are 46 apart, too far. The hits at 60 and 61 are only 1 apart, so their words overlap, and they count as one clue. The hits at 61 and 102 are 41 apart, just too far. On diagonal −20, the hits at 30 and 70 are exactly 40 apart, which is allowed. So 2 extensions start, from the hits (14, 34) and (70, 50).</p>
-</div>
-</div>
-</div>
+</details>
 <p>The original BLAST found only ungapped alignments. If a related sequence had an insertion, BLAST would report two separate HSPs, one on each side, each with a weaker score and a worse E-value than the whole alignment deserved.</p>
 <p>The 1997 BLAST adds gaps, but without paying for a full Smith-Waterman alignment. When an ungapped extension reaches a score high enough to be interesting, BLAST picks a point in the middle of the best part of that HSP and starts a gapped alignment from there, spreading outward in both directions. It fills the alignment table like Smith-Waterman, with one difference: it uses the X-drop idea again and stops filling cells whose score has dropped too far below the best seen so far. In practice, it only fills in a narrow band around the diagonal, which is a tiny part of the full table. Only a handful of HSPs per search ever get that far, so the gapped step costs little.</p>
 <p>Gapped alignments come at a statistical cost. The formula for the E-value was proven only for ungapped alignments, but it fits gapped ones too, with different values of <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(K\)</span>. Those values were found by aligning large numbers of random sequences and measuring the results, and BLAST keeps a table of them for each combination of substitution matrix and gap scores. For BLOSUM62 with an affine gap score of 11 to open and 1 to extend, the default for <code>blastp</code>, <span class="math inline">\(\lambda\)</span> is 0.267 and <span class="math inline">\(K\)</span> is 0.041, as the search in <a href="#sec-biopython-blast">the Biopython BLAST section</a> reports. That is why you can choose only from a fixed menu of gap scores on the BLAST website. The same paper also introduced PSI-BLAST, which you will meet among the variants below.</p>
@@ -1134,47 +1114,27 @@ Figure&nbsp;55.8: Hits of the protein query at T = 11 in a stretch of the databa
 <li>You have a protein from a fruit fly and want to find the genes in a newly sequenced, not yet annotated, mosquito genome that code for something similar.</li>
 <li>You have a PCR product and want to check that it matches the human gene you meant to amplify.</li>
 </ul>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Show the answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Show the answer
+</summary>
 <p>Mouse to other mammals: <code>blastn</code>, or <code>discontiguous megablast</code>. At 85% identity, a related gene still has plenty of unbroken stretches of 11 bases, like the 78% identical relatives in <a href="#fig-blast-tradeoff" class="quarto-xref">Figure&nbsp;<span>55.6</span></a>, which were found at every word size. Stretches of 28 identical bases are rarer, so <code>megablast</code> may miss parts of the gene.</p>
 <p>Mouse to fish: compare proteins instead. Translate the gene and use <code>blastp</code> against fish proteins, or <code>tblastn</code> against fish genomes. At low DNA identity, exact DNA words rarely hit (the 55% identical relatives in the figure), while the protein is far better conserved. <code>discontiguous megablast</code> is the nucleotide option if you must stay with DNA.</p>
 <p>Unknown bacterial DNA: <code>blastx</code>, which translates your DNA in all six frames and searches the protein database.</p>
 <p>Fly protein against an unannotated mosquito genome: <code>tblastn</code>, which translates the genome in all six frames. No annotated mosquito proteins exist to search with <code>blastp</code> yet.</p>
 <p>PCR product against the human gene: <code>blastn</code> with <code>megablast</code>. You expect a nearly identical match, and long words make it fast.</p>
-</div>
-</div>
-</div>
+</details>
 </section>
 <section id="exercise-3" class="level4" data-number="55.0.0.4">
 <h4 data-number="55.0.0.4" class="anchored" data-anchor-id="exercise-3"><strong>Exercise 55-4</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Go to the BLAST website, choose Protein BLAST, and search with the human FOXP2 protein from <a href="../python/biopython.html#sec-biopython-features">the Biopython chapter</a> against the <code>swissprot</code> database. You can paste its accession, <code>NP_683698.2</code>, into the query box. Before you press the button, predict what the list of hits will look like: which proteins will be at the top, and will there be other proteins than FOXP2 further down? When the results come in, look at the E-value, percent identity, and bit score of the hits. Where in the list does the percent identity suddenly drop, and what kind of proteins come after that point? Why are most of the E-values reported as 0?</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Show the answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Show the answer
+</summary>
 <p>The top of the list is FOXP2 from other species: other primates, mouse, rat, and further down, a frog. These are orthologs, the same gene in different species, and they are more than 90% identical to the human protein. Then the identity drops to around 60%, and the hits are FOXP1, FOXP4, and FOXP3. These are paralogs: other members of the same gene family in the same and other species, which arose by gene duplication long before the species split. The E-values are reported as 0 because they are too small to print: with bit scores in the hundreds, the number of alignments this good you would expect among random sequences is so tiny that BLAST rounds it to 0. The first hit, human FOXP2 itself, is not 100% identical, because our protein is isoform IV, made from transcript variant 4, and the Swiss-Prot entry is the canonical isoform. The alignment has gaps where one isoform has a stretch of amino acids the other lacks. <a href="#sec-biopython-blast">The next section</a> shows the same search done from Python.</p>
-</div>
-</div>
-</div>
+</details>
 </section>
 </section>
 </section>
@@ -1197,7 +1157,7 @@ Figure&nbsp;55.8: Hits of the protein query at T = 11 in a stretch of the databa
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(hit.target.<span class="bu">id</span>, hsp.annotations[<span class="st">"evalue"</span>], <span class="bu">round</span>(identity, <span class="dv">1</span>),</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>          hit.target.description[:<span class="dv">40</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For the FOXP2 search from the exercise above, saved in the course’s <code>data/foxp2_blastp.xml</code>, that prints:</p>
-<div id="6fa02557" class="cell" data-execution_count="13">
+<div id="646db456" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-stdout">
 <pre><code>sp|O15409.2|   0           97.7  Forkhead box protein P2 (Homo sapiens)
 sp|Q8HZ00.1|   0           97.3  Forkhead box protein P2 (Pan paniscus)

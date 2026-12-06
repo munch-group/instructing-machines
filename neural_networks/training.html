@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2ae92d9efaeb2e0bcc951bdea978fb71.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-97bc8af57405f4524af30d31d1045740.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-493b77fdea46b7cb1eacccb5ee0b38a7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -840,7 +840,7 @@ w_{\text{new}} = w - \eta \times \text{slope}
 \]</span></p>
 <p>where <span class="math inline">\(\eta\)</span> (the Greek letter eta) is the <em>learning rate</em>, a small number that sets the size of each step. The minus sign makes the step go downhill: a negative slope makes <span class="math inline">\(w\)</span> bigger, and a positive slope makes it smaller. Because the step is proportional to the slope, the steps automatically get shorter as the ground flattens near the bottom.</p>
 <p>With <span class="math inline">\(\eta = 0.05\)</span> and a start at <span class="math inline">\(w = 1\)</span>, the first step gives <span class="math inline">\(w = 1 - 0.05 \times (-16) = 1.8\)</span>. At <span class="math inline">\(w = 1.8\)</span> the slope is <span class="math inline">\(8 \times 1.8 - 24 = -9.6\)</span>, and the next step gives <span class="math inline">\(w = 1.8 + 0.48 = 2.28\)</span>. You can see the steps as dots in <a href="#fig-loss-curve" class="quarto-xref">Figure&nbsp;<span>59.2</span></a>. Here is the same thing as a small Python program. Before you run it, predict roughly where <span class="math inline">\(w\)</span> ends up after fifteen steps.</p>
-<div id="8d06a524" class="cell" data-execution_count="2">
+<div id="201ebf00" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">2</span>               <span class="co"># the input of our single training example</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> <span class="dv">6</span>          <span class="co"># the output we want for it</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> <span class="dv">1</span>               <span class="co"># a starting guess for the weight</span></span>
@@ -1076,183 +1076,83 @@ Figure&nbsp;59.5: The forward and backward pass through the tiny network. The gr
 <h4 data-number="59.0.0.1" class="anchored" data-anchor-id="exercise"><strong>Exercise 59-1</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Continue gradient descent for the one-neuron network by hand, with <span class="math inline">\(x = 2\)</span>, <span class="math inline">\(t = 6\)</span> and <span class="math inline">\(\eta = 0.05\)</span>. You have reached <span class="math inline">\(w = 2.28\)</span>. Work out each answer on paper before you open it.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>What is the slope at <span class="math inline">\(w = 2.28\)</span>?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>What is the slope at <span class="math inline">\(w = 2.28\)</span>?</p>
+</summary>
 <p><span class="math inline">\(8 \times 2.28 - 24 = -5.76\)</span>. It is still negative, so the next step increases <span class="math inline">\(w\)</span>, but it is less steep than before because you are closer to the bottom.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>What is the next value of <span class="math inline">\(w\)</span>?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>What is the next value of <span class="math inline">\(w\)</span>?</p>
+</summary>
 <p><span class="math inline">\(2.28 - 0.05 \times (-5.76) = 2.28 + 0.288 = 2.568\)</span>. This should match step 3 in the program output above.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How far is <span class="math inline">\(w\)</span> from 3 now, compared with one step ago?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>How far is <span class="math inline">\(w\)</span> from 3 now, compared with one step ago?</p>
+</summary>
 <p>It was <span class="math inline">\(3 - 2.28 = 0.72\)</span> and is now <span class="math inline">\(3 - 2.568 = 0.432\)</span>, which is <span class="math inline">\(0.6\)</span> times as far. Every step with this learning rate leaves <span class="math inline">\(0.6\)</span> of the remaining distance.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-1" class="level4" data-number="59.0.0.2">
 <h4 data-number="59.0.0.2" class="anchored" data-anchor-id="exercise-1"><strong>Exercise 59-2</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Type the training program from <a href="#sec-train-descent">Walking downhill: gradient descent</a> into a file or a notebook cell (do not copy and paste it) and run it to check that you get the same output. Then change the learning rate. For each change, predict what will happen to <span class="math inline">\(w\)</span> before you run the program.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set the learning rate to <span class="math inline">\(0.01\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Set the learning rate to <span class="math inline">\(0.01\)</span>. What happens?</p>
+</summary>
 <p>The weight still moves toward 3, but much more slowly: each step leaves <span class="math inline">\(0.92\)</span> of the remaining distance, so after ten steps <span class="math inline">\(w\)</span> has only reached about <span class="math inline">\(2.13\)</span>. A small learning rate is safe but slow.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set the learning rate to <span class="math inline">\(0.25\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set the learning rate to <span class="math inline">\(0.25\)</span>. What happens?</p>
+</summary>
 <p>The weight jumps from 1 to 5, then back to 1, then to 5 again, forever, and the loss stays at 16. Each step goes exactly as far past the bottom as the previous one. The step is so long that it jumps across the valley to the same height on the other side.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set the learning rate to <span class="math inline">\(0.3\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set the learning rate to <span class="math inline">\(0.3\)</span>. What happens?</p>
+</summary>
 <p>It gets worse with every step. The weight goes from 1 to 5.8, then to <span class="math inline">\(-0.92\)</span>, and on to ever larger values on alternate sides of 3, and the loss grows quickly instead of shrinking. Each step overshoots so far that it lands higher up the other side of the valley. When the loss of a real network suddenly grows during training, a learning rate that is too large is the first thing to suspect.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-2" class="level4" data-number="59.0.0.3">
 <h4 data-number="59.0.0.3" class="anchored" data-anchor-id="exercise-2"><strong>Exercise 59-3</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Do the forward and backward pass for the two-neuron chain from <a href="#sec-train-backprop">Backpropagation</a> by hand, but now with <span class="math inline">\(x = 2\)</span>, <span class="math inline">\(w_1 = 1\)</span>, <span class="math inline">\(w_2 = 3\)</span> and target <span class="math inline">\(t = 5\)</span>.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>What are <span class="math inline">\(h\)</span>, <span class="math inline">\(y\)</span> and the loss?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>What are <span class="math inline">\(h\)</span>, <span class="math inline">\(y\)</span> and the loss?</p>
+</summary>
 <p><span class="math inline">\(h = 1 \times 2 = 2\)</span>, <span class="math inline">\(y = 3 \times 2 = 6\)</span>, and the loss is <span class="math inline">\((6 - 5)^2 = 1\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>What are the slopes for <span class="math inline">\(y\)</span>, <span class="math inline">\(w_2\)</span>, <span class="math inline">\(h\)</span> and <span class="math inline">\(w_1\)</span>?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>What are the slopes for <span class="math inline">\(y\)</span>, <span class="math inline">\(w_2\)</span>, <span class="math inline">\(h\)</span> and <span class="math inline">\(w_1\)</span>?</p>
+</summary>
 <p>For <span class="math inline">\(y\)</span>: <span class="math inline">\(2 \times (6 - 5) = 2\)</span>. For <span class="math inline">\(w_2\)</span>: <span class="math inline">\(2 \times h = 2 \times 2 = 4\)</span>. For <span class="math inline">\(h\)</span>: <span class="math inline">\(2 \times w_2 = 2 \times 3 = 6\)</span>. For <span class="math inline">\(w_1\)</span>: <span class="math inline">\(6 \times x = 6 \times 2 = 12\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Which way will gradient descent move each weight, and which will move most?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+Which way will gradient descent move each weight, and which will move most?
+</summary>
 <p>Both slopes are positive, so both weights will decrease, which makes sense because the output is too high. The slope for <span class="math inline">\(w_1\)</span> is three times steeper than the slope for <span class="math inline">\(w_2\)</span>, so <span class="math inline">\(w_1\)</span> will change most.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Check your slope for <span class="math inline">\(w_1\)</span> by nudging, in Python.
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Check your slope for <span class="math inline">\(w_1\)</span> by nudging, in Python.</p>
+</summary>
 <p>Compute the loss with <span class="math inline">\(w_1 = 1\)</span> and with <span class="math inline">\(w_1 = 1.01\)</span>, keeping everything else the same, and divide the difference by <span class="math inline">\(0.01\)</span>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>x, w2, t <span class="op">=</span> <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>loss_before <span class="op">=</span> (w2 <span class="op">*</span> (<span class="dv">1</span> <span class="op">*</span> x) <span class="op">-</span> t) <span class="op">**</span> <span class="dv">2</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>loss_after <span class="op">=</span> (w2 <span class="op">*</span> (<span class="fl">1.01</span> <span class="op">*</span> x) <span class="op">-</span> t) <span class="op">**</span> <span class="dv">2</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((loss_after <span class="op">-</span> loss_before) <span class="op">/</span> <span class="fl">0.01</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This prints a number close to 12 (about 12.36; the nudge is small but not infinitely small, so the result is not exact).</p>
-</div>
-</div>
-</div>
+</details>
 
 
 </section>

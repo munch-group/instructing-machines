@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2ae92d9efaeb2e0bcc951bdea978fb71.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-97bc8af57405f4524af30d31d1045740.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-493b77fdea46b7cb1eacccb5ee0b38a7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -968,19 +968,11 @@ Figure&nbsp;53.11: Computing two cells. Each of the three neighbors contributes 
 <h4 data-number="53.0.0.1" class="anchored" data-anchor-id="exercise"><strong>Exercise 53-1</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Draw the table on paper, fill in the first row and column as in <a href="#fig-pa-init" class="quarto-xref">Figure&nbsp;<span>53.10</span></a>, and then fill in the remaining cells yourself, row by row. For each cell, write down the three candidate scores before you pick the largest. The bottom-right cell should end up holding 4, the score we found above. If it does not, find the first cell where your table differs from the answer and redo that cell.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Show the filled table
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="87dd9230" class="cell" data-execution_count="13">
+<details>
+<summary>
+Show the filled table
+</summary>
+<div id="03d2b9a5" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -989,9 +981,7 @@ Figure&nbsp;53.11: Computing two cells. Each of the three neighbors contributes 
 </div>
 </div>
 </div>
-</div>
-</div>
-</div>
+</details>
 </section>
 </section>
 <section id="sec-pa-traceback" class="level2 unnumbered">
@@ -1042,19 +1032,11 @@ Figure&nbsp;53.13: Traceback. Starting from the bottom-right corner, each arrow 
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> alignment <span class="kw">in</span> alignments:</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(alignment)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Before you run it, write down the score and the alignments you expect it to print.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Show the answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="87533c80" class="cell" data-execution_count="16">
+<details>
+<summary>
+Show the answer
+</summary>
+<div id="804118a7" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -1064,7 +1046,7 @@ Figure&nbsp;53.13: Traceback. Starting from the bottom-right corner, each arrow 
 </div>
 </div>
 <p>The best score is 1, and three alignments reach it:</p>
-<div id="ea91f6f5" class="cell" data-execution_count="17">
+<div id="4982794e" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-stdout">
 <pre><code>gggct
 gaggg
@@ -1077,27 +1059,17 @@ gaggg-
 </code></pre>
 </div>
 </div>
-</div>
-</div>
-</div>
+</details>
 </section>
 <section id="exercise-2" class="level4" data-number="53.0.0.3">
 <h4 data-number="53.0.0.3" class="anchored" data-anchor-id="exercise-2"><strong>Exercise 53-3</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-explainer" class="small">AI: Explainer</a></p>
 <p>Fill in the table for <code>GATTC</code> (down the side) and <code>GTAC</code> (along the top) yourself, with the same scores as in the previous exercise, and find the optimal alignment. Then give the assistant the two sequences and the scores, and ask it to fill in the same table, one row at a time, and to report the optimal score and alignment. Compare its table with yours, cell by cell. Where the two disagree, redo that cell by hand from its three neighbors to decide who is right, and then run <code>PairwiseAligner</code> on the two sequences to settle the score. Did the assistant make arithmetic slips, pick the wrong maximum, or report an alignment whose score does not add up to the number in its corner cell? Write what you found in your logbook.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Show the answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="48cbc3c2" class="cell" data-execution_count="18">
+<details>
+<summary>
+Show the answer
+</summary>
+<div id="8813b58f" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -1111,14 +1083,12 @@ gaggg-
 g-tac</code></pre>
 </div>
 </div>
-</div>
-</div>
-</div>
+</details>
 </section>
 </section>
 <section id="sec-pa-matrices" class="level2 unnumbered page-columns page-full">
 <h2 class="unnumbered anchored" data-anchor-id="sec-pa-matrices">Score matrices in practice</h2>
-<div id="9cd93fd3" class="cell page-columns page-full" data-execution_count="19">
+<div id="0e6e6166" class="cell page-columns page-full" data-execution_count="19">
 
 <div class="no-row-height column-margin column-container"><div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1135,7 +1105,7 @@ g-tac</code></pre>
 <h2 class="unnumbered anchored" data-anchor-id="sec-pa-local">Local alignment</h2>
 <p>Global alignment, which Needleman-Wunsch does, aligns the two sequences end to end. That is what you want when the sequences are related along their whole length, like the same gene in two closely related species. Often they are not. Two proteins may share a single domain and be unrelated outside it, or you may want to find where a short sequence matches inside a much longer one. A global alignment then has to align the unrelated parts too, filling them with mismatches and gaps that mean nothing.</p>
 <p>Here are two sequences that share a stretch of about 20 bases inside unrelated flanks. The stretch starts two bases into the first sequence and ten bases into the second. Within the stretch, one base differs and one base is missing from the second sequence. Scored with 2 for identical bases, −1 for different bases, and −2 for a gap, the best global alignment scores 19, and 10 different global alignments share that score. Here is one of them:</p>
-<div id="b94f4e52" class="cell" data-execution_count="20">
+<div id="2a34fd98" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-stdout">
 <pre><code>gtatggcgtacc-tgaagtcagcgatagttaggc-
 |  |||  |||| ||   | | | | ||| || | 
@@ -1143,7 +1113,7 @@ g--tggtataccatg-gcttaccta-agtcagcct</code></pre>
 </div>
 </div>
 <p>What we want is the best alignment between a part of one sequence and a part of the other. That is a local alignment, and the best one here scores 33:</p>
-<div id="bc3ec81c" class="cell" data-execution_count="21">
+<div id="ef505bce" class="cell" data-execution_count="21">
 <div class="cell-output cell-output-stdout">
 <pre><code>atggcgtacctgaagtcagc
 ||||| ||||| ||||||||
@@ -1197,40 +1167,22 @@ Figure&nbsp;53.15: Traceback paths for global (left) and local (right) alignment
 <h4 data-number="53.0.0.4" class="anchored" data-anchor-id="exercise-3"><strong>Exercise 53-4</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Assume the four bases are equally common, so <span class="math inline">\(q_a = 1/4\)</span> for all <span class="math inline">\(a\)</span>. There are 16 pairs of bases, 4 identical and 12 different. Compute the average score of a random pair of bases, first for the score matrix from the start of this chapter (2 for identical, 0 for different), then for the one from the <code>GGGCT</code> exercise (2 for identical, −1 for different), and finally for EDNAFULL. Which of them can be used for local alignment?</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Show the answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Show the answer
+</summary>
 <p>The first matrix gives <span class="math inline">\((4 \times 2 + 12 \times 0) / 16 = 0.5\)</span>. That is positive, so we cannot use it. The second gives <span class="math inline">\((4 \times 2 + 12 \times (-1)) / 16 = -0.25\)</span> and EDNAFULL gives <span class="math inline">\((4 \times 5 + 12 \times (-4)) / 16 = -1.75\)</span>. Both are negative and usable.</p>
-</div>
-</div>
-</div>
+</details>
 </section>
 <section id="exercise-4" class="level4" data-number="53.0.0.5">
 <h4 data-number="53.0.0.5" class="anchored" data-anchor-id="exercise-4"><strong>Exercise 53-5</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Find the best local alignment of <code>GGGCT</code> and <code>GAGGG</code> by hand, with the same scores as in the global exercise. Fill in the table with zeros in the first row and column and the 0 floor in every cell. Then find the highest score in the table and trace back from there until you meet a 0. Compare the result with the global alignments you found before. Check your score by running the <code>PairwiseAligner</code> from the global exercise again with <code>aligner.mode = "local"</code>, after you have written down what you expect it to print.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Show the answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="be217bdc" class="cell" data-execution_count="24">
+<details>
+<summary>
+Show the answer
+</summary>
+<div id="dd14fe4b" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -1244,9 +1196,7 @@ ggg</code></pre>
 </div>
 </div>
 <p>The best local alignment is <code>GGG</code> against <code>GGG</code>, with a score of 6. The global alignments had to include the <code>A</code> in <code>GAGGG</code> and the <code>CT</code> in <code>GGGCT</code>, which cost 5 points.</p>
-</div>
-</div>
-</div>
+</details>
 </section>
 </section>
 <section id="sec-pa-gaps" class="level2 unnumbered">
@@ -1274,21 +1224,13 @@ Figure&nbsp;53.16: Gaps at the beginning of an alignment are steps along the fir
 <h4 data-number="53.0.0.6" class="anchored" data-anchor-id="exercise-5"><strong>Exercise 53-6</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>You want to change Needleman-Wunsch so that gaps at the ends of the alignment score 0 instead of the usual gap score. Using <a href="#fig-pa-end-gaps" class="quarto-xref">Figure&nbsp;<span>53.16</span></a>, find the two places in the algorithm that must change. Then decide what the alignment of <code>GGGCT</code> and <code>GAGGG</code> would look like if end gaps were free. You do not need to fill in a new table for this; think about which bases would have to be left hanging at the ends.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Show the answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Show the answer
+</summary>
 <p>The first place is the first row and column, which get 0 instead of multiples of the gap score. The second place is the last row and column: a step to the left within the last row, or a step up within the last column, adds a gap at the end of the alignment, so it should use the end-gap score of 0 instead of the gap score.</p>
 <p>With free end gaps, <code>GGGCT</code> and <code>GAGGG</code> can overlap like this, with three pairs of matching <code>G</code>s and only the overhanging bases against gaps:</p>
-<div id="ff0f238a" class="cell" data-execution_count="26">
+<div id="aa5aa54e" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -1298,9 +1240,7 @@ Figure&nbsp;53.16: Gaps at the beginning of an alignment are steps along the fir
 </div>
 </div>
 <p>That scores <span class="math inline">\(3 \times 2 = 6\)</span>, against the best score of 1 when end gaps cost −2 each.</p>
-</div>
-</div>
-</div>
+</details>
 </section>
 </section>
 <section id="sec-pa-affine" class="level3 unnumbered">
@@ -1318,22 +1258,12 @@ Figure&nbsp;53.16: Gaps at the beginning of an alignment are steps along the fir
 <h4 data-number="53.0.0.7" class="anchored" data-anchor-id="exercise-6"><strong>Exercise 53-7</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>With a linear gap score and <span class="math inline">\(d = 10\)</span>, what does a gap of length 11 cost? With an affine gap score, <span class="math inline">\(d = 10\)</span> and <span class="math inline">\(e = 1\)</span>, what does the same gap cost? And what do two separate gaps of length 1 cost with the affine score?</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Show the answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Show the answer
+</summary>
 <p>Linear: <span class="math inline">\(-10 \times 11 = -110\)</span>. Affine: <span class="math inline">\(-10 - 10 \times 1 = -20\)</span>. Two separate gaps of length 1 cost <span class="math inline">\(-10\)</span> each, so <span class="math inline">\(-20\)</span> in total: the same as the single gap of length 11.</p>
-</div>
-</div>
-</div>
+</details>
 <p>An affine gap score seems to break the algorithm. To score a step up into a cell, we now need to know whether the best alignment ending in the cell above already ended in a gap (and we extend it) or not (and we open a new one). The fix is to keep three scores in every cell instead of one: the best score of an alignment that ends with a pair of bases, the best that ends with a base from the left sequence against a gap, and the best that ends with a gap against a base from the top sequence. Each of the three is computed from the three scores in one neighbor. A diagonal step adds the score of the base pair to the best of the three. A step down from the cell above extends the gap if that alignment already ended in the same kind of gap, and opens a new gap otherwise. The step from the left works the same way.</p>
 <p><a href="#fig-pa-three-scores" class="quarto-xref">Figure&nbsp;<span>53.17</span></a> shows this for a single cell. The upper left number in each cell is the pair score, the upper right is the gap-in-the-top-sequence score, which only a step down can extend, and the lower left is the gap-in-the-left-sequence score, which only a step to the right can extend. With a linear gap score (left), keeping three numbers changes nothing: the largest of the new cell’s three scores is the 4 we would have computed anyway. With an affine score (right), the numbers differ, and keeping all three is what lets the algorithm tell opening from extending (<a href="https://doi.org/10.1016/0022-2836(82)90398-9">Gotoh, 1982</a>).</p>
 <div id="cell-fig-pa-three-scores" class="cell" data-execution_count="27">

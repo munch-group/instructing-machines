@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2ae92d9efaeb2e0bcc951bdea978fb71.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-97bc8af57405f4524af30d31d1045740.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-493b77fdea46b7cb1eacccb5ee0b38a7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -890,86 +890,36 @@ Figure&nbsp;44.4: <strong>Step</strong>: The original perceptron; rarely in netw
 <p><em>Two out of three ain’t bad</em></p>
 <p>Should you go to the festival? Three things matter: the weather is good, you have company, and the festival is accessible by public transport. Each counts equally (<span class="math inline">\(w_1 = w_2 = w_3 = 2\)</span>) and the threshold is <span class="math inline">\(\theta = 3\)</span>. Right now the weather is bad, but you have company, and it is accessible: <span class="math inline">\(x = (0,\, 1,\, 1)\)</span>. The output is 1. Check that you can explain why.</p>
 <div class="pcp" data-set="x1=0, x2=1, x3=1, w1=2, w2=2, w3=2, th=3" data-inputs="Weather, Company, Accessible" data-output="Go to the festival"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Why is the output 1
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Why is the output 1
+</summary>
 <p>The weighted sum is <span class="math inline">\(2 \times 0 + 2 \times 1 + 2 \times 1 = 4\)</span>, which is at least the threshold 3.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Your company cancels: set <span class="math inline">\(x_2 = 0\)</span>. Do you still go?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Your company cancels: set <span class="math inline">\(x_2 = 0\)</span>. Do you still go?</p>
+</summary>
 <p>No.&nbsp;The sum is <span class="math inline">\(2\)</span>, below the threshold of 3. One good reason is not enough.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>The weather turns good: set <span class="math inline">\(x_1 = 1\)</span>. Do you go now?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>The weather turns good: set <span class="math inline">\(x_1 = 1\)</span>. Do you go now?</p>
+</summary>
 <p>Yes. Weather and accessibility give <span class="math inline">\(2 + 2 = 4 \geq 3\)</span>. Any two of the three are enough; which two does not matter.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>The trains stop running: set <span class="math inline">\(x_3 = 0\)</span>. Do you go?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>The trains stop running: set <span class="math inline">\(x_3 = 0\)</span>. Do you go?</p>
+</summary>
 <p>No.&nbsp;Only the weather is left: <span class="math inline">\(2 &lt; 3\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>You really want to go: lower the threshold to <span class="math inline">\(\theta = 1\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>You really want to go: lower the threshold to <span class="math inline">\(\theta = 1\)</span>. What happens?</p>
+</summary>
 <p>You go. With <span class="math inline">\(\theta = 1\)</span>, a single reason (<span class="math inline">\(2 \geq 1\)</span>) is enough. Lowering the threshold makes the perceptron easier to convince.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-1" class="level4" data-number="44.0.0.2">
@@ -977,70 +927,30 @@ Figure&nbsp;44.4: <strong>Step</strong>: The original perceptron; rarely in netw
 <p><em>Not going anywhere in bad weather!</em></p>
 <p>Same festival, but now the weather matters much more: <span class="math inline">\(w_1 = 6\)</span>, <span class="math inline">\(w_2 = w_3 = 2\)</span>, and the threshold is <span class="math inline">\(\theta = 5\)</span>. You have company, and it is accessible, but the weather is bad: <span class="math inline">\(x = (0,\, 1,\, 1)\)</span>, and the output is 0.</p>
 <div class="pcp" data-set="x1=0, x2=1, x3=1, w1=6, w2=2, w3=2, th=5" data-inputs="Weather, Company, Accessible" data-output="Go to the festival"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>The weather turns good: set (<span class="math inline">\(x_1 = 1\)</span>). Do you go?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>The weather turns good: set (<span class="math inline">\(x_1 = 1\)</span>). Do you go?</p>
+</summary>
 <p>Yes: <span class="math inline">\(6 + 2 + 2 = 10 \geq 5\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Your company cancels: set <span class="math inline">\(x_2 = 0\)</span>. Do you still go?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Your company cancels: set <span class="math inline">\(x_2 = 0\)</span>. Do you still go?</p>
+</summary>
 <p>Yes: <span class="math inline">\(6 + 2 = 8 \geq 5\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>The festival is no longer accessible: set <span class="math inline">\(x_3 = 0\)</span>. Do you still go?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>The festival is no longer accessible: set <span class="math inline">\(x_3 = 0\)</span>. Do you still go?</p>
+</summary>
 <p>Yes: the good weather alone gives <span class="math inline">\(6 \geq 5\)</span>. Good weather is enough on its own.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>The weather turns bad again: set <span class="math inline">\(x_1 = 0\)</span>. Do you go?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>The weather turns bad again: set <span class="math inline">\(x_1 = 0\)</span>. Do you go?</p>
+</summary>
 <p>No: the sum is 0. And even with company and accessibility, the sum would only be <span class="math inline">\(2 + 2 = 4 &lt; 5\)</span>, so with these weights, good weather is also necessary: you never go in bad weather.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-2" class="level4" data-number="44.0.0.3">
@@ -1048,70 +958,30 @@ Figure&nbsp;44.4: <strong>Step</strong>: The original perceptron; rarely in netw
 <p><em>Lowering the bar, and the bias</em></p>
 <p>The same weights as in Exercise 2 (<span class="math inline">\(w_1 = 6,\ w_2 = w+3 = 2,\ \theta = 5\)</span>), with bad weather, company and accessibility: <span class="math inline">\(x = (0,\, 1,\, 1)\)</span>, output 0.</p>
 <div class="pcp" data-set="x1=0, x2=1, x3=1, w1=6, w2=2, w3=2, th=5" data-inputs="Weather, Company, Accessible" data-output="Go to the festival"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Lower the threshold to <span class="math inline">\(θ\theta = 3\)</span>. Do you go now?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Lower the threshold to <span class="math inline">\(θ\theta = 3\)</span>. Do you go now?</p>
+</summary>
 <p>Yes: <span class="math inline">\(2 + 2 = 4 \geq 3\)</span>. With the lower threshold, company and accessibility together make up for the bad weather.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Your company cancels: set <span class="math inline">\(x_2 = 0\)</span>. Do you go?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Your company cancels: set <span class="math inline">\(x_2 = 0\)</span>. Do you go?</p>
+</summary>
 <p>No: <span class="math inline">\(2 &lt; 3\)</span>. Accessibility alone does not make up for bad weather.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>The festival is no longer accessible either: set <span class="math inline">\(x_3 = 0\)</span>. Do you go?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>The festival is no longer accessible either: set <span class="math inline">\(x_3 = 0\)</span>. Do you go?</p>
+</summary>
 <p>No: all inputs are 0, so the sum is 0.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Now set the threshold to <span class="math inline">\(\theta = −1\)</span>. What happens, even though every input is 0?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Now set the threshold to <span class="math inline">\(\theta = −1\)</span>. What happens, even though every input is 0?</p>
+</summary>
 <p>The output becomes 1: <span class="math inline">\(\theta \geq −1\)</span>. Written as a bias, <span class="math inline">\(b = −\theta = 1 \gt 0\)</span>, and a perceptron with a positive bias outputs 1 even with no input. With a negative bias (a positive threshold), it may output <span class="math inline">\(\theta\)</span> even when some inputs are on.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-3" class="level4" data-number="44.0.0.4">
@@ -1119,86 +989,36 @@ Figure&nbsp;44.4: <strong>Step</strong>: The original perceptron; rarely in netw
 <p><em>Bring an umbrella? (a negative weight)</em></p>
 <p>Two things make you bring an umbrella: a rain forecast (<span class="math inline">\(w_1 = 4\)</span>) and dark clouds (<span class="math inline">\(w_2 = 3\)</span>). One thing makes you leave it at home: the umbrella is heavy (<span class="math inline">\(w_3 = -2\)</span>). The threshold is <span class="math inline">\(\theta = 3.5\)</span>. Right now rain is forecast, but there are no dark clouds and the umbrella is not heavy: The output is 1.</p>
 <div class="pcp" data-set="x1=1, x2=0, x3=0, w1=4, w2=3, w3=-2, th=3.5" data-inputs="Rain forecast, Dark clouds, Umbrella is heavy" data-output="Bring umbrella"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>You only have your heavy umbrella: set <span class="math inline">\(x_3 = 1\)</span>. Do you bring it?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>You only have your heavy umbrella: set <span class="math inline">\(x_3 = 1\)</span>. Do you bring it?</p>
+</summary>
 <p>No: <span class="math inline">\(4 − 2 = 2 &lt; 3.5\)</span>. A negative weight counts against the decision.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Dark clouds appear: set <span class="math inline">\(x_2 = 1\)</span>. Do you bring it now?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Dark clouds appear: set <span class="math inline">\(x_2 = 1\)</span>. Do you bring it now?</p>
+</summary>
 <p>Yes: <span class="math inline">\(4 + 3 - 2 = 5 \geq 3.5\)</span>. Enough evidence for rain outweighs the inconvenience.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>The forecast changes to dry: set <span class="math inline">\(x_1 = 0\)</span>. Do you bring it?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>The forecast changes to dry: set <span class="math inline">\(x_1 = 0\)</span>. Do you bring it?</p>
+</summary>
 <p>No: <span class="math inline">\(3 - 2 = 1 &lt; 3.5\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>You find your light umbrella: set <span class="math inline">\(x_3 = 0\)</span>. Do you bring it?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>You find your light umbrella: set <span class="math inline">\(x_3 = 0\)</span>. Do you bring it?</p>
+</summary>
 <p>No: dark clouds alone give <span class="math inline">\(3 &lt; 3.5\)</span>. Clouds alone are not enough for this person.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Someone more cautious has a lower threshold: set <span class="math inline">\(\theta = 2.5\)</span>. Do they bring it?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Someone more cautious has a lower threshold: set <span class="math inline">\(\theta = 2.5\)</span>. Do they bring it?</p>
+</summary>
 <p>Yes: <span class="math inline">\(3 \geq 2.5\)</span>. Same evidence, same weights, a different decision: the threshold describes how much evidence this person needs.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-4" class="level4" data-number="44.0.0.5">
@@ -1206,151 +1026,71 @@ Figure&nbsp;44.4: <strong>Step</strong>: The original perceptron; rarely in netw
 <p><em>Borrow the car? (AND, “at least two”, OR)</em></p>
 <p>You may borrow the car if you have a license, the car is free, and your parents agree. All weights are 1, and the threshold is <span class="math inline">\(\theta = 2.5\)</span>. Right now you have a license and the car is free, but your parents have not agreed yet: the output is 0.</p>
 <div class="pcp" data-example="and" data-set="x1=1, x2=1, x3=0" data-inputs="Have a license, Car is free, Parents agree" data-output="Borrow the car"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Your parents agree: set <span class="math inline">\(x_3 = 1\)</span>. Can you borrow the car?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Your parents agree: set <span class="math inline">\(x_3 = 1\)</span>. Can you borrow the car?</p>
+</summary>
 <p>Yes: <span class="math inline">\(1 + 1 + 1 = 3 \geq 2.5\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>You lose your licence: set <span class="math inline">\(x_1 = 0\)</span>. Can you borrow the car?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>You lose your licence: set <span class="math inline">\(x_1 = 0\)</span>. Can you borrow the car?</p>
+</summary>
 <p>No: <span class="math inline">\(2 &lt; 2.5\)</span>. With threshold 2.5, all three conditions must hold: the perceptron computes AND.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Change the threshold to <span class="math inline">\(\theta = 1.5\)</span>. Can you borrow the car now?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Change the threshold to <span class="math inline">\(\theta = 1.5\)</span>. Can you borrow the car now?</p>
+</summary>
 <p>Yes: <span class="math inline">\(2 \geq 1.5\)</span>. With threshold 1.5, any two of the three are enough (a majority vote). This is not a sensible rule for borrowing a car, but the perceptron does not know that.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>The car is taken: set <span class="math inline">\(x_2 = 0\)</span>. Can you borrow it?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>The car is taken: set <span class="math inline">\(x_2 = 0\)</span>. Can you borrow it?</p>
+</summary>
 <p>No: only one condition holds, <span class="math inline">\(1 &lt; 1.5\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Change the threshold to <span class="math inline">\(\theta = 0.5\)</span>. Can you borrow it now?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Change the threshold to <span class="math inline">\(\theta = 0.5\)</span>. Can you borrow it now?</p>
+</summary>
 <p>Yes: <span class="math inline">\(1 \geq 0.5\)</span>. Now <em>any one</em> condition is enough: the perceptron computes OR. The same weights give AND, “at least two” or OR depending only on the threshold.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-5" class="level4" data-number="44.0.0.6">
 <h4 data-number="44.0.0.6" class="anchored" data-anchor-id="exercise-5"><strong>Exercise 44-6</strong></h4>
 <p>Find weights and a threshold yourself. Go running if the weather is good and you have either company or an accessible track (or both).</p>
 <div class="pcp" data-example="and" data-inputs="Weather, Company, Accessible" data-output="Go running"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>One solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+One solution
+</summary>
 <p><span class="math inline">\(w_1 = 2\)</span>, <span class="math inline">\(w_2 = 1\)</span>, <span class="math inline">\(w_3 = 1\)</span>, <span class="math inline">\(\theta = 2.5\)</span>. Weather plus one of the others gives 3; weather alone gives 2, and company plus accessibility also gives only 2.</p>
-</div>
-</div>
-</div>
+</details>
 </section>
 <section id="exercise-6" class="level4" data-number="44.0.0.7">
 <h4 data-number="44.0.0.7" class="anchored" data-anchor-id="exercise-6"><strong>Exercise 44-7</strong></h4>
 <p>Find weights and a threshold yourself. Order pizza if you are hungry and the pizza is not expensive, but always order when friends visit.</p>
 <div class="pcp" data-example="and" data-inputs="Hungry, Pizza is expensive, Friends visit" data-output="Order pizza"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>One solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+One solution
+</summary>
 <p><span class="math inline">\(w_1 = 2\)</span>, <span class="math inline">\(w_2 = -3\)</span>, <span class="math inline">\(w_3 = 5\)</span>, <span class="math inline">\(\theta = 1.5\)</span>. Hungry alone gives 2 (order); hungry and expensive gives −1 (don’t); friends always give at least <span class="math inline">\(5 - 3 = 2\)</span> (order).</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-7" class="level4" data-number="44.0.0.8">
 <h4 data-number="44.0.0.8" class="anchored" data-anchor-id="exercise-7"><strong>Exercise 44-8</strong></h4>
 <p>Find weights and a threshold yourself. A staircase light has a switch at the bottom and one at the top of the stairs. The lamp should be on when exactly one switch is up (ignore the third input; keep it at 0).</p>
 <div class="pcp" data-example="and" data-set="x3=0" data-inputs="Bottom switch, Top switch, (not used)" data-output="Lamp on"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-27" class="callout-27-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Answer
+</summary>
 <p>It cannot be done. With both switches down, the lamp must be off, so <span class="math inline">\(0 &lt; \theta\)</span>. With one switch up, it must be on, so <span class="math inline">\(w_1 \geq \theta\)</span> and <span class="math inline">\(w_2 \geq \theta\)</span>. But then both switches up give <span class="math inline">\(w_1 + w_2 \geq 2\theta &gt; \theta\)</span>, so the lamp would be on, not off. This rule (called XOR, “exclusive or”) cannot be computed by a single perceptron. It needs a <em>hidden layer</em>: several neurons whose outputs are combined by another one.</p>
-</div>
-</div>
-</div>
+</details>
 
 
 </section>

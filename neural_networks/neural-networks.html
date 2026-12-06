@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2ae92d9efaeb2e0bcc951bdea978fb71.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-97bc8af57405f4524af30d31d1045740.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-493b77fdea46b7cb1eacccb5ee0b38a7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -846,86 +846,36 @@ https://www.nytimes.com/interactive/2026/10/15/upshot/ai-data-center-math.html?u
 <p><em>One step</em></p>
 <p>One hidden neuron with the step activation, starting from “Flat”: all weights <span class="math inline">\(w\)</span> are 1, all thresholds are 0 and the output weight <span class="math inline">\(v_1\)</span> is 0, so the graph is flat at <span class="math inline">\(y = 0\)</span>.</p>
 <div class="nnw" data-act="step" data-hidden="1" data-example="flat"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_1 = 10\)</span>. What does the graph look like now?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_1 = 10\)</span>. What does the graph look like now?</p>
+</summary>
 <p>A step: <span class="math inline">\(y = 0\)</span> for <span class="math inline">\(x &lt; 0\)</span> and <span class="math inline">\(y = 10\)</span> for <span class="math inline">\(x \geq 0\)</span>. The hidden neuron switches on where <span class="math inline">\(1 \times x - 0 \geq 0\)</span>, i.e.&nbsp;at <span class="math inline">\(x = 0\)</span>, and <span class="math inline">\(v_1\)</span> sets the height of the step.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta_1 = 2\)</span>. Where is the step now?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta_1 = 2\)</span>. Where is the step now?</p>
+</summary>
 <p>At <span class="math inline">\(x = 2\)</span>. The neuron now needs <span class="math inline">\(x - 2 \geq 0\)</span>. Increasing the threshold moves the step to the right.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta_1 = -3\)</span>. Where is the step now?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta_1 = -3\)</span>. Where is the step now?</p>
+</summary>
 <p>At <span class="math inline">\(x = -3\)</span>, a negative threshold moves the step to the left.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_1 = -10\)</span>. What changes?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_1 = -10\)</span>. What changes?</p>
+</summary>
 <p>The step now goes <em>down</em>: <span class="math inline">\(y = 0\)</span> for <span class="math inline">\(x &lt; -3\)</span> and <span class="math inline">\(y = -10\)</span> for <span class="math inline">\(x \geq -3\)</span>. The hidden neuron still switches on at the same place; a negative output weight turns its contribution upside down.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set the output threshold <span class="math inline">\(\theta = -5\)</span>. What happens to the whole graph?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set the output threshold <span class="math inline">\(\theta = -5\)</span>. What happens to the whole graph?</p>
+</summary>
 <p>Everything moves <em>up</em> by 5: <span class="math inline">\(y = 5\)</span> for <span class="math inline">\(x &lt; -3\)</span> and <span class="math inline">\(y = -5\)</span> for <span class="math inline">\(x \geq -3\)</span>. The output threshold is subtracted from the output, so a negative <span class="math inline">\(\theta\)</span> adds to it.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-1" class="level4" data-number="45.0.0.2">
@@ -933,70 +883,30 @@ https://www.nytimes.com/interactive/2026/10/15/upshot/ai-data-center-math.html?u
 <p><em>What the input weight does</em></p>
 <p>One hidden neuron with the step activation, starting from <strong>Flat</strong> with <span class="math inline">\(v_1 = 10\)</span> and <span class="math inline">\(\theta_1 = 2\)</span>: a step up at <span class="math inline">\(x = 2\)</span>.</p>
 <div class="nnw" data-act="step" data-hidden="1" data-example="flat" data-set="v1=10, t1=2"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(w_1 = 2\)</span>. Where is the step now?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Set <span class="math inline">\(w_1 = 2\)</span>. Where is the step now?</p>
+</summary>
 <p>At <span class="math inline">\(x = 1\)</span>. The neuron switches on where <span class="math inline">\(2x - 2 \geq 0\)</span>, i.e.&nbsp;<span class="math inline">\(x \geq \theta_1/w_1 = 2/2 = 1\)</span>. A larger weight moves the step towards <span class="math inline">\(x = 0\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(w_1 = 0.5\)</span>. Where is the step now?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(w_1 = 0.5\)</span>. Where is the step now?</p>
+</summary>
 <p>At <span class="math inline">\(x = 4\)</span> (<span class="math inline">\(\theta_1/w_1 = 2/0.5\)</span>). A smaller weight moves the step away from <span class="math inline">\(x = 0\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(w_1 = -1\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(w_1 = -1\)</span>. What happens?</p>
+</summary>
 <p>The step flips direction and moves to <span class="math inline">\(x = -2\)</span>: <span class="math inline">\(y = 10\)</span> for <span class="math inline">\(x \leq -2\)</span> and <span class="math inline">\(y = 0\)</span> for <span class="math inline">\(x &gt; -2\)</span>. The neuron now needs <span class="math inline">\(-x - 2 \geq 0\)</span>, i.e., <span class="math inline">\(x \leq -2\)</span>: with a negative weight, the neuron is on to the <em>left</em> of the switching point.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(w_1 = 0\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(w_1 = 0\)</span>. What happens?</p>
+</summary>
 <p>The graph is flat at <span class="math inline">\(y = 0\)</span>. With weight 0, the neuron ignores the input: its input is always <span class="math inline">\(0 - 2 = -2\)</span>, which is below 0, so it is never on.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-2" class="level4" data-number="45.0.0.3">
@@ -1004,86 +914,36 @@ https://www.nytimes.com/interactive/2026/10/15/upshot/ai-data-center-math.html?u
 <p><em>Building a bump from two steps</em></p>
 <p>Two hidden neurons with the step activation, starting from <strong>Flat</strong>, with <strong>Show contributions</strong> ticked.</p>
 <div class="nnw" data-act="step" data-hidden="2" data-example="flat" data-contrib="true"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_1 = 10\)</span>. What do you see?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_1 = 10\)</span>. What do you see?</p>
+</summary>
 <p>A step up from 0 to 10 at <span class="math inline">\(x = 0\)</span>, made by <span class="math inline">\(h_1\)</span> alone.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_2 = 10\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_2 = 10\)</span>. What happens?</p>
+</summary>
 <p>The step becomes twice as high (<span class="math inline">\(0 \to 20\)</span>), still at <span class="math inline">\(x = 0\)</span>. Both neurons switch on at the same place, so their contributions add up.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta_2 = 2\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta_2 = 2\)</span>. What happens?</p>
+</summary>
 <p>Two steps (a staircase): <span class="math inline">\(y = 0\)</span> for <span class="math inline">\(x &lt; 0\)</span>, <span class="math inline">\(y = 10\)</span> for <span class="math inline">\(0 \leq x &lt; 2\)</span>, and <span class="math inline">\(y = 20\)</span> for <span class="math inline">\(x \geq 2\)</span>. The second neuron now switches on later.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_2 = -10\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_2 = -10\)</span>. What happens?</p>
+</summary>
 <p>A <em>bump</em>: <span class="math inline">\(y = 10\)</span> for <span class="math inline">\(0 \leq x &lt; 2\)</span> and <span class="math inline">\(y = 0\)</span> everywhere else. The first neuron steps up at 0, the second steps down by the same amount at 2, so they cancel to the right of 2.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta_1 = -2\)</span>. What happens to the bump?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta_1 = -2\)</span>. What happens to the bump?</p>
+</summary>
 <p>It gets wider: it now runs from <span class="math inline">\(x = -2\)</span> to <span class="math inline">\(x = 2\)</span>. Each threshold controls one edge of the bump.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-3" class="level4" data-number="45.0.0.4">
@@ -1091,70 +951,30 @@ https://www.nytimes.com/interactive/2026/10/15/upshot/ai-data-center-math.html?u
 <p><em>Moving the edges of a bump</em></p>
 <p>The “Bump” example: a bump of height 10 between <span class="math inline">\(x = -1\)</span> and <span class="math inline">\(x = 1\)</span> (<span class="math inline">\(\theta_1 = -1\)</span>, <span class="math inline">\(\theta_2 = 1\)</span>, <span class="math inline">\(v_1 = 10\)</span>, <span class="math inline">\(v_2 = -10\)</span>).</p>
 <div class="nnw" data-example="bump"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta_1 = 1\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta_1 = 1\)</span>. What happens?</p>
+</summary>
 <p>The bump disappears, and the graph is flat at 0. Both neurons now switch on at <span class="math inline">\(x = 1\)</span>; the step up and the step down happens at the same place and cancels it out.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta_1 = 3\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta_1 = 3\)</span>. What happens?</p>
+</summary>
 <p>A <em>dip</em>: <span class="math inline">\(y = -10\)</span> for <span class="math inline">\(1 \leq x &lt; 3\)</span> and 0 elsewhere. Now the step down (at 1) comes before the step up (at 3).</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_1 = 5\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_1 = 5\)</span>. What happens?</p>
+</summary>
 <p>The step up at <span class="math inline">\(x = 3\)</span> only goes half way back: <span class="math inline">\(y = 0\)</span> for <span class="math inline">\(x &lt; 1\)</span>, <span class="math inline">\(-10\)</span> for <span class="math inline">\(1 \leq x &lt; 3\)</span>, and <span class="math inline">\(5 - 10 = -5\)</span> for <span class="math inline">\(x \geq 3\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta = -10\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta = -10\)</span>. What happens?</p>
+</summary>
 <p>The whole graph moves up by 10: <span class="math inline">\(y = 10\)</span> for <span class="math inline">\(x &lt; 1\)</span>, <span class="math inline">\(0\)</span> for <span class="math inline">\(1 \leq x &lt; 3\)</span>, and <span class="math inline">\(5\)</span> for <span class="math inline">\(x \geq 3\)</span>.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-4" class="level4" data-number="45.0.0.5">
@@ -1162,70 +982,30 @@ https://www.nytimes.com/interactive/2026/10/15/upshot/ai-data-center-math.html?u
 <p><em>A staircase</em></p>
 <p>The “Staircase” example with three hidden neurons: steps at <span class="math inline">\(x = -3\)</span>, <span class="math inline">\(0\)</span> and <span class="math inline">\(3\)</span>, each of height 6. The output threshold <span class="math inline">\(\theta = 9\)</span> centers the levels on zero: −9, −3, 3, 9.</p>
 <div class="nnw" data-hidden="3" data-example="stairs"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta = 0\)</span>. What are the levels now?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta = 0\)</span>. What are the levels now?</p>
+</summary>
 <p>0, 6, 12, and 18: the whole staircase moves up by 9.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_2 = 0\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_2 = 0\)</span>. What happens?</p>
+</summary>
 <p>The middle step disappears: <span class="math inline">\(y = 0\)</span> for <span class="math inline">\(x &lt; -3\)</span>, <span class="math inline">\(6\)</span> for <span class="math inline">\(-3 \leq x &lt; 3\)</span>, and <span class="math inline">\(12\)</span> for <span class="math inline">\(x \geq 3\)</span>. Neuron <span class="math inline">\(h_2\)</span> still switches on at <span class="math inline">\(x = 0\)</span>, but its contribution is multiplied by 0.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_2 = -6\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_2 = -6\)</span>. What happens?</p>
+</summary>
 <p>At <span class="math inline">\(x = 0\)</span> the graph now steps <em>down</em> by 6: <span class="math inline">\(0\)</span> for <span class="math inline">\(x &lt; -3\)</span>, <span class="math inline">\(6\)</span> for <span class="math inline">\(-3 \leq x &lt; 0\)</span>, <span class="math inline">\(0\)</span> for <span class="math inline">\(0 \leq x &lt; 3\)</span>, and <span class="math inline">\(6\)</span> again for <span class="math inline">\(x \geq 3\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta_3 = 6\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta_3 = 6\)</span>. What happens?</p>
+</summary>
 <p>The last step disappears from the graph: <span class="math inline">\(h_3\)</span> would only switch on at <span class="math inline">\(x = 6\)</span>, which is outside the plotted range. What is left is a <em>bump</em> of height 6 between <span class="math inline">\(x = -3\)</span> and <span class="math inline">\(x = 0\)</span>, just like in Exercise 3.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-5" class="level4" data-number="45.0.0.6">
@@ -1233,70 +1013,30 @@ https://www.nytimes.com/interactive/2026/10/15/upshot/ai-data-center-math.html?u
 <p><em>Smooth steps with the sigmoid</em></p>
 <p>One hidden neuron with the sigmoid activation, starting from <strong>Flat</strong>. The sigmoid is a smooth version of the step: <span class="math inline">\(f(z) = 1 / (1 + e^{-z})\)</span>, which is 0.5 at <span class="math inline">\(z = 0\)</span>.</p>
 <div class="nnw" data-act="sigmoid" data-hidden="1" data-example="flat"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_1 = 10\)</span>. What does the graph look like?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_1 = 10\)</span>. What does the graph look like?</p>
+</summary>
 <p>A smooth S-shaped curve rising from almost 0 on the left to almost 10 on the right, passing through <span class="math inline">\(y = 5\)</span> at <span class="math inline">\(x = 0\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(w_1 = 5\)</span>. What changes?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(w_1 = 5\)</span>. What changes?</p>
+</summary>
 <p>The curve becomes much steeper and looks almost like a step at <span class="math inline">\(x = 0\)</span>. The weight controls how sharp the transition is.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(w_1 = 0.5\)</span>. What changes?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(w_1 = 0.5\)</span>. What changes?</p>
+</summary>
 <p>The curve becomes very gradual: it rises from about 0.8 at <span class="math inline">\(x = -5\)</span> to about 9.2 at <span class="math inline">\(x = 5\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta_1 = 1\)</span>. Where is the middle of the curve (where <span class="math inline">\(y = 5\)</span>) now?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-27" class="callout-27-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta_1 = 1\)</span>. Where is the middle of the curve (where <span class="math inline">\(y = 5\)</span>) now?</p>
+</summary>
 <p>At <span class="math inline">\(x = 2\)</span> (<span class="math inline">\(\theta_1/w_1 = 1/0.5\)</span>), just as for a step. The curve is shifted to the right.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-6" class="level4" data-number="45.0.0.7">
@@ -1304,70 +1044,30 @@ https://www.nytimes.com/interactive/2026/10/15/upshot/ai-data-center-math.html?u
 <p><em>Ramps with ReLU</em></p>
 <p>One hidden neuron with the ReLU activation, starting from <strong>Flat</strong>. ReLU is <span class="math inline">\(f(z) = \max(0, z)\)</span>: zero for negative input, and the input itself otherwise.</p>
 <div class="nnw" data-act="relu" data-hidden="1" data-example="flat"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_1 = 1\)</span>. What does the graph look like?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-28" class="callout-28-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_1 = 1\)</span>. What does the graph look like?</p>
+</summary>
 <p>A ramp: <span class="math inline">\(y = 0\)</span> for <span class="math inline">\(x &lt; 0\)</span> and <span class="math inline">\(y = x\)</span> for <span class="math inline">\(x \geq 0\)</span>, reaching 5 at the right edge. The point where it bends is called a kink.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(w_1 = 5\)</span>. What changes?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-29" class="callout-29-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(w_1 = 5\)</span>. What changes?</p>
+</summary>
 <p>The ramp becomes five times steeper and reaches 25 (the top of the plot) at <span class="math inline">\(x = 5\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta_1 = 5\)</span>. Where is the kink now, and how high does the ramp get?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-30" class="callout-30-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta_1 = 5\)</span>. Where is the kink now, and how high does the ramp get?</p>
+</summary>
 <p>The kink moves to <span class="math inline">\(x = 1\)</span> (<span class="math inline">\(\theta_1/w_1 = 5/5\)</span>), and the ramp <span class="math inline">\(y = 5x - 5\)</span> reaches 20 at <span class="math inline">\(x = 5\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_1 = -1\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-31" class="callout-31-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_1 = -1\)</span>. What happens?</p>
+</summary>
 <p>The ramp now goes <em>down</em> from the kink at <span class="math inline">\(x = 1\)</span>, reaching −20 at <span class="math inline">\(x = 5\)</span>.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-7" class="level4" data-number="45.0.0.8">
@@ -1375,70 +1075,30 @@ https://www.nytimes.com/interactive/2026/10/15/upshot/ai-data-center-math.html?u
 <p><em>A peak from two ramps</em></p>
 <p>Two hidden neurons with the ReLU activation, starting from <strong>Flat</strong>, with <strong>Show contributions</strong> ticked.</p>
 <div class="nnw" data-act="relu" data-hidden="2" data-example="flat" data-contrib="true"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_1 = 5\)</span>. What does the graph look like?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-32" class="callout-32-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_1 = 5\)</span>. What does the graph look like?</p>
+</summary>
 <p>A ramp from 0 at <span class="math inline">\(x = 0\)</span> up to 25 at <span class="math inline">\(x = 5\)</span> (slope 5).</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_2 = -10\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-33" class="callout-33-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_2 = -10\)</span>. What happens?</p>
+</summary>
 <p>The ramp goes <em>down</em> instead: both neurons bend at <span class="math inline">\(x = 0\)</span>, and the slopes add up to <span class="math inline">\(5 - 10 = -5\)</span>, so the graph reaches −25 at <span class="math inline">\(x = 5\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta_2 = 2\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-34" class="callout-34-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta_2 = 2\)</span>. What happens?</p>
+</summary>
 <p>A <em>peak</em>: the graph rises with slope 5 from <span class="math inline">\(x = 0\)</span>, reaches 10 at <span class="math inline">\(x = 2\)</span>, then falls with slope −5, crossing zero at <span class="math inline">\(x = 4\)</span> and reaching −5 at <span class="math inline">\(x = 5\)</span>. The second neuron only starts pulling the graph down from <span class="math inline">\(x = 2\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Tick “Apply <span class="math inline">\(f\)</span> at output”. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-35" class="callout-35-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Tick “Apply <span class="math inline">\(f\)</span> at output”. What happens?</p>
+</summary>
 <p>The output now also goes through ReLU, so negative values become 0: the graph is a clean triangle from <span class="math inline">\(x = 0\)</span> to <span class="math inline">\(x = 4\)</span> with its top (10) at <span class="math inline">\(x = 2\)</span>, and 0 everywhere else.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-8" class="level4" data-number="45.0.0.9">
@@ -1446,135 +1106,65 @@ https://www.nytimes.com/interactive/2026/10/15/upshot/ai-data-center-math.html?u
 <p><em>A threshold on the output</em></p>
 <p>The “Bump” example again. Tick “Apply <em>f</em> at output”, but before you do, predict what the graph will look like.</p>
 <div class="nnw" data-example="bump"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>What does the graph look like with “Apply <span class="math inline">\(f\)</span> at output” ticked?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-36" class="callout-36-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>What does the graph look like with “Apply <span class="math inline">\(f\)</span> at output” ticked?</p>
+</summary>
 <p>The graph becomes flat at <span class="math inline">\(y = 1\)</span>. Inside the bump, the output neuron receives <span class="math inline">\(10 - 0 = 10\)</span>; outside, it receives <span class="math inline">\(0\)</span>. Both are <span class="math inline">\(\geq 0\)</span>, so the step function gives 1 everywhere.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta = 5\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-37" class="callout-37-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta = 5\)</span>. What happens?</p>
+</summary>
 <p>A bump of height 1 between <span class="math inline">\(x = -1\)</span> and <span class="math inline">\(x = 1\)</span>, 0 elsewhere (it is small on this axis; hover over the graph to check the values). The output neuron now receives <span class="math inline">\(10 - 5 = 5\)</span> inside the bump and <span class="math inline">\(-5\)</span> outside, so it only fires inside.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(v_1 = 3\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-38" class="callout-38-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(v_1 = 3\)</span>. What happens?</p>
+</summary>
 <p>The graph is flat at 0. Inside the bump, the output neuron receives <span class="math inline">\(3 - 5 = -2\)</span>; outside it receives <span class="math inline">\(-5\)</span> (left) or <span class="math inline">\(3 - 10 - 5 = -12\)</span> (right). It never reaches its threshold.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set <span class="math inline">\(\theta = 2\)</span>. What happens?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-39" class="callout-39-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Set <span class="math inline">\(\theta = 2\)</span>. What happens?</p>
+</summary>
 <p>The bump comes back: inside it receives <span class="math inline">\(3 - 2 = 1 \geq 0\)</span>, outside <span class="math inline">\(-2\)</span> or <span class="math inline">\(-9\)</span>. Only the inputs inside the bump make the output neuron fire.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-9" class="level4" data-number="45.0.0.10">
 <h4 data-number="45.0.0.10" class="anchored" data-anchor-id="exercise-9"><strong>Exercise 45-10</strong></h4>
 <p>Make a bump of height 8 that runs from <span class="math inline">\(x = -2\)</span> to <span class="math inline">\(x = 3\)</span>.</p>
 <div class="nnw" data-act="step" data-hidden="2" data-example="flat"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>One solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-40" class="callout-40-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+One solution
+</summary>
 <p><span class="math inline">\(w_1 = w_2 = 1\)</span>, <span class="math inline">\(\theta_1 = -2\)</span>, <span class="math inline">\(\theta_2 = 3\)</span>, <span class="math inline">\(v_1 = 8\)</span>, <span class="math inline">\(v_2 = -8\)</span>, <span class="math inline">\(\theta = 0\)</span>.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-10" class="level4" data-number="45.0.0.11">
 <h4 data-number="45.0.0.11" class="anchored" data-anchor-id="exercise-10"><strong>Exercise 45-11</strong></h4>
 <p>Make a staircase going <strong>down</strong>: 10 for <span class="math inline">\(x &lt; -1\)</span>, 0 between −1 and 1, and −10 for <span class="math inline">\(x \geq 1\)</span>.</p>
 <div class="nnw" data-act="step" data-hidden="2" data-example="flat"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>One solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-41" class="callout-41-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+One solution
+</summary>
 <p><span class="math inline">\(w_1 = w_2 = 1\)</span>, <span class="math inline">\(\theta_1 = -1\)</span>, <span class="math inline">\(\theta_2 = 1\)</span>, <span class="math inline">\(v_1 = v_2 = -10\)</span>, and <span class="math inline">\(\theta = -10\)</span> to lift the whole graph by 10.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 <section id="exercise-11" class="level4" data-number="45.0.0.12">
 <h4 data-number="45.0.0.12" class="anchored" data-anchor-id="exercise-11"><strong>Exercise 45-12</strong></h4>
 <div class="nnw" data-act="relu" data-hidden="2" data-example="flat"></div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>One solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-42" class="callout-42-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+One solution
+</summary>
 <p><span class="math inline">\(w_1 = 1\)</span>, <span class="math inline">\(w_2 = -1\)</span>, <span class="math inline">\(\theta_1 = \theta_2 = 0\)</span>, <span class="math inline">\(v_1 = v_2 = 5\)</span>, <span class="math inline">\(\theta = 0\)</span>. One neuron makes the right half of the V, the other (with a negative weight) the left half.</p>
-</div>
-</div>
-</div>
+</details>
 
 
 </section>

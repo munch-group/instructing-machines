@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2ae92d9efaeb2e0bcc951bdea978fb71.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-97bc8af57405f4524af30d31d1045740.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-493b77fdea46b7cb1eacccb5ee0b38a7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -850,54 +850,24 @@ Figure&nbsp;60.3: Left: a fully connected layer from six inputs to six outputs h
 <h4 data-number="60.0.0.1" class="anchored" data-anchor-id="exercise"><strong>Exercise 60-1</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Work these out on paper before you open the answers.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>A layer has the weights <span class="math inline">\(w_{11} = 1\)</span>, <span class="math inline">\(w_{12} = 0\)</span>, <span class="math inline">\(w_{13} = 2\)</span> for the first neuron and <span class="math inline">\(w_{21} = -1\)</span>, <span class="math inline">\(w_{22} = 3\)</span>, <span class="math inline">\(w_{23} = 1\)</span> for the second, and both biases are 0. What are <span class="math inline">\(y_1\)</span> and <span class="math inline">\(y_2\)</span> when <span class="math inline">\(x_1 = 2\)</span>, <span class="math inline">\(x_2 = 1\)</span> and <span class="math inline">\(x_3 = 1\)</span>?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>A layer has the weights <span class="math inline">\(w_{11} = 1\)</span>, <span class="math inline">\(w_{12} = 0\)</span>, <span class="math inline">\(w_{13} = 2\)</span> for the first neuron and <span class="math inline">\(w_{21} = -1\)</span>, <span class="math inline">\(w_{22} = 3\)</span>, <span class="math inline">\(w_{23} = 1\)</span> for the second, and both biases are 0. What are <span class="math inline">\(y_1\)</span> and <span class="math inline">\(y_2\)</span> when <span class="math inline">\(x_1 = 2\)</span>, <span class="math inline">\(x_2 = 1\)</span> and <span class="math inline">\(x_3 = 1\)</span>?</p>
+</summary>
 <p><span class="math inline">\(y_1 = 1 \times 2 + 0 \times 1 + 2 \times 1 = 4\)</span> and <span class="math inline">\(y_2 = -1 \times 2 + 3 \times 1 + 1 \times 1 = 2\)</span>. This is the row <span class="math inline">\((2, 1, 1)\)</span> multiplied by the <span class="math inline">\(3 \times 2\)</span> matrix whose columns are <span class="math inline">\((1, 0, 2)\)</span> and <span class="math inline">\((-1, 3, 1)\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span><span class="math inline">\(X\)</span> is a <span class="math inline">\(11 \times 768\)</span> matrix and <span class="math inline">\(W\)</span> is <span class="math inline">\(768 \times 3{,}072\)</span>. What is the shape of <span class="math inline">\(XW\)</span>? Can you compute <span class="math inline">\(WX\)</span>?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p><span class="math inline">\(X\)</span> is a <span class="math inline">\(11 \times 768\)</span> matrix and <span class="math inline">\(W\)</span> is <span class="math inline">\(768 \times 3{,}072\)</span>. What is the shape of <span class="math inline">\(XW\)</span>? Can you compute <span class="math inline">\(WX\)</span>?</p>
+</summary>
 <p><span class="math inline">\(XW\)</span> is <span class="math inline">\(11 \times 3{,}072\)</span>: eleven rows, one for each piece of the sentence, each with 3,072 numbers. <span class="math inline">\(WX\)</span> cannot be computed, because the inner numbers, 3,072 and 11, do not agree. The order of a matrix product matters.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Our sentence is eleven pieces of 768 numbers each. How many weights would a fully connected layer from all of these numbers to the same number of outputs need, and how many does GPT-2 need when it applies one 768-by-768 layer to each piece separately?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+Our sentence is eleven pieces of 768 numbers each. How many weights would a fully connected layer from all of these numbers to the same number of outputs need, and how many does GPT-2 need when it applies one 768-by-768 layer to each piece separately?
+</summary>
 <p>The fully connected layer has <span class="math inline">\(11 \times 768 = 8{,}448\)</span> inputs and as many outputs, so it needs <span class="math inline">\(8{,}448^2 = 71{,}368{,}704\)</span> weights, and it only works for sentences of exactly eleven pieces. The shared layer needs <span class="math inline">\(768 \times 768 = 589{,}824\)</span> weights, more than a hundred times fewer, and works for any length.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 </section>
@@ -926,44 +896,24 @@ Figure&nbsp;60.4: The overview of GPT-2 used throughout the chapter, redrawn fro
 <h4 data-number="60.0.0.2" class="anchored" data-anchor-id="exercise-1"><strong>Exercise 60-2</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Type the sentence into the Explainer and press Generate, without zooming in on anything yet.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Which word does the model think is most likely to come next, and with what probability?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Which word does the model think is most likely to come next, and with what probability?
+</summary>
 <p>“DNA”, with a probability of about 73%. The bars on the right of the Explainer show the five most likely next words. “genes” comes second with about 11%.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How many transformer blocks does GPT-2 have, and what shape does the matrix that leaves each block have for our sentence?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+How many transformer blocks does GPT-2 have, and what shape does the matrix that leaves each block have for our sentence?
+</summary>
 <p>Twelve. The Explainer shows “Transformer Block 1” and writes that there are 11 more identical transformer blocks after it. Each block takes an <span class="math inline">\(11 \times 768\)</span> matrix and returns one of the same shape, which is what makes it possible to stack them.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 </section>
 <section id="sec-te-embedding" class="level2 unnumbered page-columns page-full">
 <h2 class="unnumbered anchored" data-anchor-id="sec-te-embedding">From text to numbers: the embedding</h2>
-<div id="3bc1ca40" class="cell page-columns page-full" data-execution_count="6">
+<div id="f01f3475" class="cell page-columns page-full" data-execution_count="6">
 
 <div class="no-row-height column-margin column-container"><div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1071,76 +1021,36 @@ Figure&nbsp;60.8: The embedding of our sentence, the left end of <a href="#fig-t
 <h4 data-number="60.0.0.3" class="anchored" data-anchor-id="exercise-2"><strong>Exercise 60-3</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Zoom in on the embedding, which is the leftmost part of the Explainer. It shows three columns: Tokenization, Token Embedding with the token IDs, and Positional Encoding with the positions. Use the Explainer to answer, not <a href="#tbl-te-tokens" class="quarto-xref">Table&nbsp;<span>60.1</span></a>.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>The sentence has ten words. How many tokens does it become, and which word is cut into two?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+The sentence has ten words. How many tokens does it become, and which word is cut into two?
+</summary>
 <p>Eleven tokens. “infects” becomes “infect” and “s”. The other ten words are each their own token.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>What is the token ID of “virus”, and what is the position number of “its”?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+What is the token ID of “virus”, and what is the position number of “its”?
+</summary>
 <p>“virus” has ID 9471. “its” has position 10 because positions are counted from 0.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>The sentence contains both “The” and “the”. Do they have the same token ID?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+The sentence contains both “The” and “the”. Do they have the same token ID?
+</summary>
 <p>No.&nbsp;“The” at position 0 has ID 464, and “the” at position 4 has ID 262. Capital and small letters give different tokens, with different token embeddings. Had the same token occurred twice, the two would share a token embedding but still get different final embeddings, because a different position embedding is added to each.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>In <span class="math inline">\(X = OE + P_{0:n}\)</span>, what are the shapes of <span class="math inline">\(O\)</span>, <span class="math inline">\(E\)</span> and <span class="math inline">\(OE\)</span> for our sentence, and how many of the numbers in <span class="math inline">\(O\)</span> are 1?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>In <span class="math inline">\(X = OE + P_{0:n}\)</span>, what are the shapes of <span class="math inline">\(O\)</span>, <span class="math inline">\(E\)</span> and <span class="math inline">\(OE\)</span> for our sentence, and how many of the numbers in <span class="math inline">\(O\)</span> are 1?</p>
+</summary>
 <p><span class="math inline">\(O\)</span> is <span class="math inline">\(11 \times 50{,}257\)</span>, <span class="math inline">\(E\)</span> is <span class="math inline">\(50{,}257 \times 768\)</span>, and <span class="math inline">\(OE\)</span> is <span class="math inline">\(11 \times 768\)</span>, the same shape as <span class="math inline">\(P_{0:11}\)</span>, so the two can be added. <span class="math inline">\(O\)</span> holds <span class="math inline">\(11 \times 50{,}257 = 552{,}827\)</span> numbers, of which exactly 11 are 1, one in each row.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 </section>
 <section id="sec-te-block" class="level2 unnumbered page-columns page-full">
 <h2 class="unnumbered anchored" data-anchor-id="sec-te-block">The frame of a block: layer normalization and residual connections</h2>
-<div id="fbee2ad8" class="cell page-columns page-full" data-execution_count="12">
+<div id="38422872" class="cell page-columns page-full" data-execution_count="12">
 
 <div class="no-row-height column-margin column-container"><div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1188,54 +1098,24 @@ Figure&nbsp;60.9: The frame of a transformer block, as in <a href="#fig-te-overv
 <h4 data-number="60.0.0.4" class="anchored" data-anchor-id="exercise-3"><strong>Exercise 60-4</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Work these out on paper, with <span class="math inline">\(\gamma_i = 1\)</span> and <span class="math inline">\(\beta_i = 0\)</span>.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Normalize the list <span class="math inline">\((1, 3, 5, 7)\)</span>.
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Normalize the list <span class="math inline">\((1, 3, 5, 7)\)</span>.</p>
+</summary>
 <p>The mean is 4. The squared differences from the mean are 9, 1, 1 and 9, so the variance is <span class="math inline">\(20/4 = 5\)</span> and <span class="math inline">\(\sigma = \sqrt 5 \approx 2.24\)</span>. The normalized list is <span class="math inline">\((-3, -1, 1, 3)/2.24 \approx (-1.34, -0.45, 0.45, 1.34)\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Now normalize <span class="math inline">\((10, 30, 50, 70)\)</span>, which is ten times the list above. What do you notice, and why does it happen?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Now normalize <span class="math inline">\((10, 30, 50, 70)\)</span>, which is ten times the list above. What do you notice, and why does it happen?</p>
+</summary>
 <p>The mean is 40 and <span class="math inline">\(\sigma = \sqrt{500} \approx 22.4\)</span>, and the normalized list is again <span class="math inline">\((-1.34, -0.45, 0.45, 1.34)\)</span>. Multiplying a list by 10 multiplies both <span class="math inline">\(x_i - \mu\)</span> and <span class="math inline">\(\sigma\)</span> by 10, and the two cancel. Layer normalization keeps the pattern of a list and throws away its overall size and its average level, so the parts of the block never see how large the numbers in <span class="math inline">\(X\)</span> have grown.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Why must the attention layer and the MLP each return a matrix of shape <span class="math inline">\(11 \times 768\)</span>?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Why must the attention layer and the MLP each return a matrix of shape <span class="math inline">\(11 \times 768\)</span>?</p>
+</summary>
 <p>Because their output is added to <span class="math inline">\(X\)</span>, which is <span class="math inline">\(11 \times 768\)</span>, and two matrices can only be added number by number if they have the same shape.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 </section>
@@ -1245,7 +1125,7 @@ Figure&nbsp;60.9: The frame of a transformer block, as in <a href="#fig-te-overv
 <p>To predict what follows “makes copies of its”, the model has to know whose copies they are. The word “its” refers to something earlier in the sentence, and the list of numbers for “its” must somehow take in information from the word it refers to. This is what the attention layer does, and it is the only layer in GPT-2 where the tokens of the sentence exchange information. In the Explainer, it is the large panel in the middle of the block. In this section, write <span class="math inline">\(\tilde X = \operatorname{LN}(X)\)</span> for the normalized <span class="math inline">\(11 \times 768\)</span> matrix that the attention layer receives.</p>
 <section id="queries-keys-and-values" class="level3 unnumbered page-columns page-full">
 <h3 class="unnumbered anchored" data-anchor-id="queries-keys-and-values">Queries, keys and values</h3>
-<div id="0d978480" class="cell page-columns page-full" data-execution_count="14">
+<div id="d34e6681" class="cell page-columns page-full" data-execution_count="14">
 
 <div class="no-row-height column-margin column-container"><div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1317,7 +1197,7 @@ Figure&nbsp;60.11: Attention weights <span class="math inline">\(A\)</span> in t
 </section>
 <section id="mixing-the-values" class="level3 unnumbered page-columns page-full">
 <h3 class="unnumbered anchored" data-anchor-id="mixing-the-values">Mixing the values</h3>
-<div id="6fb24ded" class="cell page-columns page-full" data-execution_count="17">
+<div id="c08add7f" class="cell page-columns page-full" data-execution_count="17">
 
 <div class="no-row-height column-margin column-container"><div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1407,38 +1287,18 @@ Table&nbsp;60.2: A worked example of attention with lists of two numbers. The qu
 <h4 data-number="60.0.0.5" class="anchored" data-anchor-id="exercise-4"><strong>Exercise 60-5</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Use the keys and values from <a href="#tbl-te-qkv" class="quarto-xref">Table&nbsp;<span>60.2</span></a>, change the query of “its”, and work out the new weights. You will need a calculator for the softmax.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Change the query to <span class="math inline">\((0, 2)\)</span>. Which token gets most attention now, and what is the new list for “its”?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+<p>Change the query to <span class="math inline">\((0, 2)\)</span>. Which token gets most attention now, and what is the new list for “its”?</p>
+</summary>
 <p>The scores are <span class="math inline">\(0 \times 2 + 2 \times 1 = 2\)</span> for “virus”, <span class="math inline">\(2\)</span> for “cell” and <span class="math inline">\(-2\)</span> for “makes”, so “virus” and “cell” tie with weights of about 0.50 each, and “makes” gets about 0.01. The new list is about <span class="math inline">\((2.00, 2.00)\)</span>, an even mix of the two values. This query only looks at the second number in each key, and there “virus” and “cell” are the same, so the head can no longer tell them apart.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Change the query to <span class="math inline">\((2, 2)\)</span>. What happens to the weights, compared with the query <span class="math inline">\((1, 1)\)</span>?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Change the query to <span class="math inline">\((2, 2)\)</span>. What happens to the weights, compared with the query <span class="math inline">\((1, 1)\)</span>?</p>
+</summary>
 <p>The scores double to <span class="math inline">\(6\)</span>, <span class="math inline">\(4\)</span> and <span class="math inline">\(-2\)</span>, and the weights become about 0.88, 0.12 and 0.00. The order is the same, but the winner takes more. Multiplying all the scores by a number larger than 1 sharpens the softmax, and dividing them makes it flatter. This is why the real model divides the scores by 8: without it, long lists with many numbers give large scores, and softmax would put almost all the weight on a single token. You will meet the same effect again as the temperature in <a href="#sec-te-output">From numbers to the next word</a>.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 </section>
@@ -1481,109 +1341,49 @@ Figure&nbsp;60.14: How much attention “its” pays to “virus” in each of t
 <h4 data-number="60.0.0.6" class="anchored" data-anchor-id="exercise-5"><strong>Exercise 60-6</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Zoom in on the attention part of the first transformer block. The Explainer starts in block 1, head 1, and shows the attention table as a grid of purple cells. Hovering over a cell shows its weight. Zooming in further shows the dot products, the scaling and mask, and the softmax as separate grids.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Why is the upper-right half of the attention table empty?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Why is the upper-right half of the attention table empty?
+</summary>
 <p>That is the mask. A cell above the diagonal would be the attention a token pays to a token that comes after it, and the mask sets those scores to minus infinity, which softmax turns into <span class="math inline">\(e^{-\infty} = 0\)</span>. A token can only look back.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>What is the weight in the top-left cell, and why must it be exactly that?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+What is the weight in the top-left cell, and why must it be exactly that?
+</summary>
 <p>1.00. The first token, “The”, has no earlier tokens, so every other score in its row is minus infinity. Softmax then gives <span class="math inline">\(e^{S_{11}} / e^{S_{11}} = 1\)</span>, whatever the score <span class="math inline">\(S_{11}\)</span> was.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>In block 1, head 1, which token does “its” pay the most attention to?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+In block 1, head 1, which token does “its” pay the most attention to?
+</summary>
 <p>“The”, with a weight of about 0.21, followed by “virus” with about 0.16. In this head, the attention of “its” is spread across the whole sentence.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Move to block 5 and click through the heads to head 4. How much attention does “its” pay to “virus” now, and which token gets most of the rest?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+Move to block 5 and click through the heads to head 4. How much attention does “its” pay to “virus” now, and which token gets most of the rest?
+</summary>
 <p>About 0.63 goes to “virus”, and about 0.34 to “cell”. Together they get almost all of it. This head has learned to send a pronoun’s attention to the nouns it might refer to, and here it has two candidates. It favors the virus, which is correct.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Write down the shapes of <span class="math inline">\(Q\)</span>, <span class="math inline">\(Q_h\)</span>, <span class="math inline">\(K_h^\top\)</span>, <span class="math inline">\(S\)</span>, <span class="math inline">\(A\)</span>, <span class="math inline">\(Z_h\)</span> and <span class="math inline">\(\begin{bmatrix} Z_1 &amp; \cdots &amp; Z_{12} \end{bmatrix}\)</span> for our sentence.
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Write down the shapes of <span class="math inline">\(Q\)</span>, <span class="math inline">\(Q_h\)</span>, <span class="math inline">\(K_h^\top\)</span>, <span class="math inline">\(S\)</span>, <span class="math inline">\(A\)</span>, <span class="math inline">\(Z_h\)</span> and <span class="math inline">\(\begin{bmatrix} Z_1 &amp; \cdots &amp; Z_{12} \end{bmatrix}\)</span> for our sentence.</p>
+</summary>
 <p><span class="math inline">\(Q\)</span> is <span class="math inline">\(11 \times 768\)</span>, <span class="math inline">\(Q_h\)</span> is <span class="math inline">\(11 \times 64\)</span>, <span class="math inline">\(K_h^\top\)</span> is <span class="math inline">\(64 \times 11\)</span>, <span class="math inline">\(S\)</span> and <span class="math inline">\(A\)</span> are <span class="math inline">\(11 \times 11\)</span>, <span class="math inline">\(Z_h\)</span> is <span class="math inline">\(11 \times 64\)</span>, and the twelve <span class="math inline">\(Z_h\)</span> side by side are <span class="math inline">\(11 \times 768\)</span>. Note that <span class="math inline">\(S\)</span> and <span class="math inline">\(A\)</span> grow with the square of the number of tokens. For a text of 1,000 tokens, each head computes a table of a million weights, which is why long texts are expensive.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How many parameters, weights and biases, does one attention layer have?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+How many parameters, weights and biases, does one attention layer have?
+</summary>
 <p><span class="math inline">\(W_Q\)</span>, <span class="math inline">\(W_K\)</span> and <span class="math inline">\(W_V\)</span> have <span class="math inline">\(768 \times 768 = 589{,}824\)</span> weights each, and each has 768 biases, so together they have <span class="math inline">\(3 \times 590{,}592 = 1{,}771{,}776\)</span> parameters. <span class="math inline">\(W_O\)</span> and <span class="math inline">\(b_O\)</span> add another <span class="math inline">\(590{,}592\)</span>, for <span class="math inline">\(2{,}362{,}368\)</span> in all. The attention weights <span class="math inline">\(A\)</span> are not parameters. They are computed from the text every time.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 </section>
 </section>
 <section id="sec-te-mlp" class="level2 unnumbered page-columns page-full">
 <h2 class="unnumbered anchored" data-anchor-id="sec-te-mlp">The MLP</h2>
-<div id="0e31ab3f" class="cell page-columns page-full" data-execution_count="21">
+<div id="273cd4ac" class="cell page-columns page-full" data-execution_count="21">
 
 <div class="no-row-height column-margin column-container"><div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1636,54 +1436,24 @@ Figure&nbsp;60.16: GELU, the activation function in GPT-2’s MLP, next to ReLU.
 <h4 data-number="60.0.0.7" class="anchored" data-anchor-id="exercise-6"><strong>Exercise 60-7</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Zoom in on the MLP in the first block, and hover over its parts to see their sizes.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How many numbers does the middle column hold for each token, and how does that compare with the columns on either side?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+How many numbers does the middle column hold for each token, and how does that compare with the columns on either side?
+</summary>
 <p>The middle column is a vector of 3,072 numbers, and the side columns are vectors of 768. The MLP first expands each token’s list to four times its length and then shrinks it back.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Does any line in the MLP go from one token to another? Answer from the equation as well as from the screen.
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+Does any line in the MLP go from one token to another? Answer from the equation as well as from the screen.
+</summary>
 <p>No.&nbsp;Every token goes through the MLP on its own. In the equation, both <span class="math inline">\(W_1\)</span> and <span class="math inline">\(W_2\)</span> multiply from the right, which mixes numbers within each row but never combines rows. The only place in the block where tokens take in information from each other is <span class="math inline">\(AV\)</span> in the attention layer.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How many parameters does one MLP have, and what is GELU of 0, of 3 and of <span class="math inline">\(-3\)</span>, using the approximation in the text?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>How many parameters does one MLP have, and what is GELU of 0, of 3 and of <span class="math inline">\(-3\)</span>, using the approximation in the text?</p>
+</summary>
 <p><span class="math inline">\(W_1\)</span> and <span class="math inline">\(b_1\)</span> have <span class="math inline">\(768 \times 3{,}072 + 3{,}072 = 2{,}362{,}368\)</span> parameters, and <span class="math inline">\(W_2\)</span> and <span class="math inline">\(b_2\)</span> have <span class="math inline">\(3{,}072 \times 768 + 768 = 2{,}360{,}064\)</span>, so one MLP has <span class="math inline">\(4{,}722{,}432\)</span>. GELU(0) is exactly 0. For 3, the expression inside the tanh is <span class="math inline">\(0.798 \times (3 + 1.21) \approx 3.36\)</span>, and <span class="math inline">\(\tanh(3.36) \approx 0.998\)</span>, so GELU(3) <span class="math inline">\(\approx 0.5 \times 3 \times 1.998 \approx 3.00\)</span>. For <span class="math inline">\(-3\)</span>, the tanh is about <span class="math inline">\(-0.998\)</span>, so GELU(<span class="math inline">\(-3\)</span>) <span class="math inline">\(\approx 0.5 \times (-3) \times 0.002 \approx -0.004\)</span>, almost 0.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 </section>
@@ -1710,38 +1480,18 @@ Figure&nbsp;60.17: The probability of “own” and of “DNA” as the next tok
 <h4 data-number="60.0.0.8" class="anchored" data-anchor-id="exercise-7"><strong>Exercise 60-8</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>You now know every matrix in GPT-2. Use the parameter counts from the earlier exercises to answer these on paper.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How many parameters does one transformer block have?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+How many parameters does one transformer block have?
+</summary>
 <p>The two layer normalizations have <span class="math inline">\(2 \times (768 + 768) = 3{,}072\)</span> parameters, the attention layer <span class="math inline">\(2{,}362{,}368\)</span> and the MLP <span class="math inline">\(4{,}722{,}432\)</span>, which makes <span class="math inline">\(7{,}087{,}872\)</span> per block. Two thirds of them are in the MLP.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>GPT-2 is said to have 124,439,808 parameters. Can you account for all of them?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+GPT-2 is said to have 124,439,808 parameters. Can you account for all of them?
+</summary>
 <p>Twelve blocks have <span class="math inline">\(12 \times 7{,}087{,}872 = 85{,}054{,}464\)</span>. The token embedding <span class="math inline">\(E\)</span> adds <span class="math inline">\(50{,}257 \times 768 = 38{,}597{,}376\)</span>, the position embedding <span class="math inline">\(P\)</span> adds <span class="math inline">\(1{,}024 \times 768 = 786{,}432\)</span>, and the final layer normalization before the output adds <span class="math inline">\(1{,}536\)</span>. The total is <span class="math inline">\(124{,}439{,}808\)</span>. The output layer adds nothing, because it reuses <span class="math inline">\(E\)</span>, as you will see in the next section.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 </section>
@@ -1767,7 +1517,7 @@ Figure&nbsp;60.18: The output, the right end of <a href="#fig-te-overview" class
 </div>
 </div>
 </div>
-<div id="96910087" class="cell page-columns page-full" data-execution_count="26">
+<div id="fb05dd66" class="cell page-columns page-full" data-execution_count="26">
 
 <div class="no-row-height column-margin column-container"><div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1802,102 +1552,42 @@ Figure&nbsp;60.19: The five most likely next tokens at three temperatures, compu
 <h4 data-number="60.0.0.9" class="anchored" data-anchor-id="exercise-8"><strong>Exercise 60-9</strong></h4>
 <p><a href="../intro/course-introduction.html#sec-badge-solo" class="small">SOLO</a></p>
 <p>Zoom in on Probabilities on the right of the Explainer. The temperature slider and the top-k and top-p settings are above it. Before you move a slider, decide what you think will happen to the probability of “DNA”, and then move it to check.</p>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>At the default settings, temperature 0.8 and top-k with k = 5, what are the probabilities of “DNA” and of “genes”?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+At the default settings, temperature 0.8 and top-k with k = 5, what are the probabilities of “DNA” and of “genes”?
+</summary>
 <p>“DNA” is about 73.3% and “genes” is about 11.1%. The other three are “own”, “genome”, and “genetic”, with about 5.6%, 5.4%, and 4.6%.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Read the logits of “DNA” and “genes” in the Logits column. Compute <span class="math inline">\(e^{(z_{\text{DNA}} - z_{\text{genes}})/0.8}\)</span> and compare it with the ratio of their two probabilities. Why do they agree?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-27" class="callout-27-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+<p>Read the logits of “DNA” and “genes” in the Logits column. Compute <span class="math inline">\(e^{(z_{\text{DNA}} - z_{\text{genes}})/0.8}\)</span> and compare it with the ratio of their two probabilities. Why do they agree?</p>
+</summary>
 <p>The logits are about <span class="math inline">\(-107.91\)</span> and <span class="math inline">\(-109.43\)</span>, a difference of <span class="math inline">\(1.52\)</span>. Then <span class="math inline">\(e^{1.52/0.8} = e^{1.90} \approx 6.7\)</span>, and the ratio of the probabilities is <span class="math inline">\(73.3/11.1 \approx 6.6\)</span>, the same up to rounding. In the softmax formula, both probabilities have the same denominator, which cancels when you divide one by the other, leaving <span class="math inline">\(e^{z_{\text{DNA}}/T} / e^{z_{\text{genes}}/T} = e^{(z_{\text{DNA}} - z_{\text{genes}})/T}\)</span>. Only the differences between logits matter. That is also why it does no harm that all the logits are large negative numbers: adding the same number to every logit changes nothing.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set the temperature to 0.2. What is the probability of “DNA” now? And at 2.0?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-28" class="callout-28-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+Set the temperature to 0.2. What is the probability of “DNA” now? And at 2.0?
+</summary>
 <p>At 0.2, “DNA” gets about 99.9%, and the model will practically always choose it. At 2.0, it drops to about 39.8%, and even “genetic”, the least likely of the five, gets about 13.2%.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Set the temperature back to 0.8 and switch from top-k to top-p.&nbsp;The Explainer starts top-p at p = 0.5. How many tokens have a probability above zero?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-29" class="callout-29-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+Set the temperature back to 0.8 and switch from top-k to top-p.&nbsp;The Explainer starts top-p at p = 0.5. How many tokens have a probability above zero?
+</summary>
 <p>Only one: “DNA”, with 100%. “DNA” alone already has more than half the probability, so top-p with p = 0.5 stops after the first token, and Generate can only choose “DNA”.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Now set p to 0.9. How many tokens are left, and which one is new compared with the five that top-k kept?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-30" class="callout-30-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+Now set p to 0.9. How many tokens are left, and which one is new compared with the five that top-k kept?
+</summary>
 <p>Six tokens: “DNA”, “genes”, “own”, “genome”, “genetic”, and “cells”. “cells” is new, with about 4.4%. “DNA” drops to about 70.1% because its probability is now shared with one more token.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>With the default settings, about how often would you expect the model to choose a word other than “DNA”?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-31" class="callout-31-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+</details>
+<details>
+<summary>
+With the default settings, about how often would you expect the model to choose a word other than “DNA”?
+</summary>
 <p>About 27% of the time, a little more than one time in four, because “DNA” has a probability of about 73%. The same model with the same settings and the same sentence will therefore often write something else. That is why an assistant gives you a different answer when you ask the same question twice.</p>
-</div>
-</div>
-</div>
+</details>
 <p><br></p>
 </section>
 </section>

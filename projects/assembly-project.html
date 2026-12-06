@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2ae92d9efaeb2e0bcc951bdea978fb71.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-97bc8af57405f4524af30d31d1045740.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-493b77fdea46b7cb1eacccb5ee0b38a7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/project-download-1.0.0/project-download.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
@@ -924,22 +924,12 @@ def get_all_overlaps(reads):
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a> <span class="st">'Read5'</span>: {<span class="st">'Read1'</span>: <span class="dv">39</span>, <span class="st">'Read3'</span>: <span class="dv">0</span>, <span class="st">'Read2'</span>: <span class="dv">1</span>, <span class="st">'Read4'</span>: <span class="dv">0</span>, <span class="st">'Read6'</span>: <span class="dv">14</span>},</span>
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a> <span class="st">'Read4'</span>: {<span class="st">'Read1'</span>: <span class="dv">1</span>, <span class="st">'Read3'</span>: <span class="dv">1</span>, <span class="st">'Read2'</span>: <span class="dv">17</span>, <span class="st">'Read5'</span>: <span class="dv">2</span>, <span class="st">'Read6'</span>: <span class="dv">0</span>},</span>
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a> <span class="st">'Read6'</span>: {<span class="st">'Read1'</span>: <span class="dv">0</span>, <span class="st">'Read3'</span>: <span class="dv">43</span>, <span class="st">'Read2'</span>: <span class="dv">0</span>, <span class="st">'Read5'</span>: <span class="dv">0</span>, <span class="st">'Read4'</span>: <span class="dv">1</span>}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Hint
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Hint
+</summary>
 <p>You can use the <code>get_overlap</code> function you just made to find the overlap between a pair of reads. To generate all combinations of reads, you need two for-loops. One loops over reads in the left position, and another (inside the first) loops over reads in the right position. Remember that we do <em>not</em> want a read to overlap with itself, so there should be an if-statement checking that the left and right reads are not the same.</p>
-</div>
-</div>
-</div>
+</details>
 </section>
 <section id="print-overlaps-as-a-nice-table" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="print-overlaps-as-a-nice-table">Print overlaps as a nice table</h3>
@@ -997,22 +987,12 @@ Read6      0      0     43      1      0      -</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>get_left_overlaps(overlaps, <span class="st">'Read1'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>should return</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>[<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">13</span>, <span class="dv">39</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Hint
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Hint
+</summary>
 <p>Once you have made a list of left overlaps, you can use the built-in function <code>sorted</code> to return a sorted version of the list.</p>
-</div>
-</div>
-</div>
+</details>
 <p>OK, now that we have a function that can find all the overlaps to the left end of a given read, all we need to do is find the particular read with no significant (&gt;2) overlaps to its left end.</p>
 <p><em>Write a function</em>, <code>find_first_read</code>, that takes one argument:</p>
 <ol type="1">
@@ -1046,22 +1026,12 @@ Read6      0      0     43      1      0      -</code></pre>
 <ul>
 <li>A list of strings, which are read names in the order in which they represent the genomic sequence.</li>
 </ul>
-<div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Hint
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Hint
+</summary>
 <p>You know the first read is given by the first argument to the function. You also know that you can find the next read in the chain of overlapping reads by using the <code>find_key_for_largest_value</code> function. Keep adding reads to the chain as long as the overlap is greater than 2 (you can use a for loop with an if statement inside to check that the overlap is greater than 2).</p>
-</div>
-</div>
-</div>
+</details>
 <p>Example usage: assuming that <code>overlaps</code> is a dictionary of dictionaries returned by <code>get_all_overlaps</code>, then:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>find_order_of_reads(<span class="st">'Read4'</span>, overlaps)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>should return:</p>
@@ -1090,22 +1060,12 @@ Read6      0      0     43      1      0      -</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>TGCGAGGGAAGTGAAGTATTTGACCCTTTACCCGGAAGAGCGGGACGCTGCCCTGCGCGATT</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>CCAGGCTCCCCACGGGGTACCCATAACTTGACAGTAGATCTCGTCCAGACCCCTAGCTGGTA</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>CGTCTTCAGTAGAAAATTGTTTTTTTCTTCCAAGAGGTCGGAGTCGTGAACACATCAGT</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Hint
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<details>
+<summary>
+Hint
+</summary>
 <p>Iterate over the reads in order and use the overlap information to extract and join the appropriate parts of the reads.</p>
-</div>
-</div>
-</div>
+</details>
 </section>
 <section id="putting-the-whole-thing-together" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="putting-the-whole-thing-together">Putting the whole thing together</h3>
