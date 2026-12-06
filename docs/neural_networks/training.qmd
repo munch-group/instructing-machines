@@ -245,9 +245,9 @@ The slopes for both $w_1$ and $w_2$ are negative, which means gradient descent w
 
 
 ::: {.content-hidden unless-profile="ta"}
-::: {.callout-note appearance="simple" collapse="true" icon="false"}
 
-## Derivatives and the chain rule
+<details>
+<summary>Derivatives and the chain rule</summary>
 
 The text never writes a derivative, but every number in it is one. In the text, "the slope for $a$" always means the derivative of the **loss** with respect to $a$, written $\partial L/\partial a$. Each "nudging $a$ changes $b$ by $k$ times as much" is a **local** derivative $\partial b/\partial a$. The chain rule says you multiply local derivatives along the path from the parameter to the loss.
 
@@ -334,7 +334,8 @@ That $f'(z)$ is "the slope of the activation function enters as an additional fa
 - Sigmoid has $f' \le 0.25$, and many such factors shrink the product toward zero.
 - ReLU has $f' = 1$ when the neuron is active and $f' = 0$ when it is silent.
 
-:::
+</details>
+
 :::
 
 
@@ -445,26 +446,38 @@ Even a network that does well on a test set has only learned what was in the dat
 
 Continue gradient descent for the one-neuron network by hand, with $x = 2$, $t = 6$ and $\eta = 0.05$. You have reached $w = 2.28$. Work out each answer on paper before you open it.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## What is the slope at $w = 2.28$?
+What is the slope at $w = 2.28$?
+
+</summary>
 
 $8 \times 2.28 - 24 = -5.76$. It is still negative, so the next step increases $w$, but it is less steep than before because you are closer to the bottom.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## What is the next value of $w$?
+<details>
+<summary>
+
+What is the next value of $w$?
+
+</summary>
 
 $2.28 - 0.05 \times (-5.76) = 2.28 + 0.288 = 2.568$. This should match step 3 in the program output above.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## How far is $w$ from 3 now, compared with one step ago?
+<details>
+<summary>
+
+How far is $w$ from 3 now, compared with one step ago?
+
+</summary>
 
 It was $3 - 2.28 = 0.72$ and is now $3 - 2.568 = 0.432$, which is $0.6$ times as far. Every step with this learning rate leaves $0.6$ of the remaining distance.
-:::
+
+</details>
 
 <br>
 
@@ -474,26 +487,38 @@ It was $3 - 2.28 = 0.72$ and is now $3 - 2.568 = 0.432$, which is $0.6$ times as
 
 Type the training program from [Walking downhill: gradient descent](#sec-train-descent) into a file or a notebook cell (do not copy and paste it) and run it to check that you get the same output. Then change the learning rate. For each change, predict what will happen to $w$ before you run the program.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## Set the learning rate to $0.01$. What happens?
+Set the learning rate to $0.01$. What happens?
+
+</summary>
 
 The weight still moves toward 3, but much more slowly: each step leaves $0.92$ of the remaining distance, so after ten steps $w$ has only reached about $2.13$. A small learning rate is safe but slow.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set the learning rate to $0.25$. What happens?
+<details>
+<summary>
+
+Set the learning rate to $0.25$. What happens?
+
+</summary>
 
 The weight jumps from 1 to 5, then back to 1, then to 5 again, forever, and the loss stays at 16. Each step goes exactly as far past the bottom as the previous one. The step is so long that it jumps across the valley to the same height on the other side.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set the learning rate to $0.3$. What happens?
+<details>
+<summary>
+
+Set the learning rate to $0.3$. What happens?
+
+</summary>
 
 It gets worse with every step. The weight goes from 1 to 5.8, then to $-0.92$, and on to ever larger values on alternate sides of 3, and the loss grows quickly instead of shrinking. Each step overshoots so far that it lands higher up the other side of the valley. When the loss of a real network suddenly grows during training, a learning rate that is too large is the first thing to suspect.
-:::
+
+</details>
 
 <br>
 
@@ -503,30 +528,41 @@ It gets worse with every step. The weight goes from 1 to 5.8, then to $-0.92$, a
 
 Do the forward and backward pass for the two-neuron chain from [Backpropagation](#sec-train-backprop) by hand, but now with $x = 2$, $w_1 = 1$, $w_2 = 3$ and target $t = 5$.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## What are $h$, $y$ and the loss?
+What are $h$, $y$ and the loss?
+
+</summary>
 
 $h = 1 \times 2 = 2$, $y = 3 \times 2 = 6$, and the loss is $(6 - 5)^2 = 1$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## What are the slopes for $y$, $w_2$, $h$ and $w_1$?
+<details>
+<summary>
+
+What are the slopes for $y$, $w_2$, $h$ and $w_1$?
+
+</summary>
 
 For $y$: $2 \times (6 - 5) = 2$. For $w_2$: $2 \times h = 2 \times 2 = 4$. For $h$: $2 \times w_2 = 2 \times 3 = 6$. For $w_1$: $6 \times x = 6 \times 2 = 12$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Which way will gradient descent move each weight, and which will move most?
+<details>
+<summary>Which way will gradient descent move each weight, and which will move most?</summary>
 
 Both slopes are positive, so both weights will decrease, which makes sense because the output is too high. The slope for $w_1$ is three times steeper than the slope for $w_2$, so $w_1$ will change most.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Check your slope for $w_1$ by nudging, in Python.
+<details>
+<summary>
+
+Check your slope for $w_1$ by nudging, in Python.
+
+</summary>
 
 Compute the loss with $w_1 = 1$ and with $w_1 = 1.01$, keeping everything else the same, and divide the difference by $0.01$:
 
@@ -538,4 +574,5 @@ print((loss_after - loss_before) / 0.01)
 ```
 
 This prints a number close to 12 (about 12.36; the nudge is small but not infinitely small, so the result is not exact).
-:::
+
+</details>

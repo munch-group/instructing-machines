@@ -683,14 +683,15 @@ plt.show()
 
 Draw the table on paper, fill in the first row and column as in @fig-pa-init, and then fill in the remaining cells yourself, row by row. For each cell, write down the three candidate scores before you pick the largest. The bottom-right cell should end up holding 4, the score we found above. If it does not, find the first cell where your table differs from the answer and redo that cell.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon="false"}
-## Show the filled table
+<details>
+<summary>Show the filled table</summary>
 
 ```{python}
 fig = table_figure(SEQ1, SEQ2, T1, red={(4, 4)})
 plt.show()
 ```
-:::
+
+</details>
 
 ## Traceback {#sec-pa-traceback}
 
@@ -738,8 +739,8 @@ for alignment in alignments:
 
 Before you run it, write down the score and the alignments you expect it to print.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon="false"}
-## Show the answer
+<details>
+<summary>Show the answer</summary>
 
 ```{python}
 main, alt = traceback_arrows(PG, (5, 5))
@@ -755,7 +756,8 @@ for x, y in all_alignments(EX1, EX2, PG, (5, 5)):
     print(y)
     print()
 ```
-:::
+
+</details>
 
 #### Exercise
 
@@ -763,8 +765,8 @@ for x, y in all_alignments(EX1, EX2, PG, (5, 5)):
 
 Fill in the table for `GATTC` (down the side) and `GTAC` (along the top) yourself, with the same scores as in the previous exercise, and find the optimal alignment. Then give the assistant the two sequences and the scores, and ask it to fill in the same table, one row at a time, and to report the optimal score and alignment. Compare its table with yours, cell by cell. Where the two disagree, redo that cell by hand from its three neighbors to decide who is right, and then run `PairwiseAligner` on the two sequences to settle the score. Did the assistant make arithmetic slips, pick the wrong maximum, or report an alignment whose score does not add up to the number in its corner cell? Write what you found in your logbook.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon="false"}
-## Show the answer
+<details>
+<summary>Show the answer</summary>
 
 ```{python}
 TA, PA = fill_table("gattc", "gtac", SM2, -2)
@@ -776,7 +778,8 @@ for x, y in all_alignments("gattc", "gtac", PA, (5, 4)):
     print(identity_line(x, y))
     print(y)
 ```
-:::
+
+</details>
 
 ## Score matrices in practice {#sec-pa-matrices}
 
@@ -859,11 +862,12 @@ $$
 
 Assume the four bases are equally common, so $q_a = 1/4$ for all $a$. There are 16 pairs of bases, 4 identical and 12 different. Compute the average score of a random pair of bases, first for the score matrix from the start of this chapter (2 for identical, 0 for different), then for the one from the `GGGCT` exercise (2 for identical, −1 for different), and finally for EDNAFULL. Which of them can be used for local alignment?
 
-::: {.callout-tip collapse="true" appearance="minimal" icon="false"}
-## Show the answer
+<details>
+<summary>Show the answer</summary>
 
 The first matrix gives $(4 \times 2 + 12 \times 0) / 16 = 0.5$. That is positive, so we cannot use it. The second gives $(4 \times 2 + 12 \times (-1)) / 16 = -0.25$ and EDNAFULL gives $(4 \times 5 + 12 \times (-4)) / 16 = -1.75$. Both are negative and usable.
-:::
+
+</details>
 
 #### Exercise
 
@@ -871,8 +875,8 @@ The first matrix gives $(4 \times 2 + 12 \times 0) / 16 = 0.5$. That is positive
 
 Find the best local alignment of `GGGCT` and `GAGGG` by hand, with the same scores as in the global exercise. Fill in the table with zeros in the first row and column and the 0 floor in every cell. Then find the highest score in the table and trace back from there until you meet a 0. Compare the result with the global alignments you found before. Check your score by running the `PairwiseAligner` from the global exercise again with `aligner.mode = "local"`, after you have written down what you expect it to print.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon="false"}
-## Show the answer
+<details>
+<summary>Show the answer</summary>
 
 ```{python}
 r, c = best_cell(TL)
@@ -890,7 +894,8 @@ for x, y in all_alignments(EX1, EX2, PL, (r, c)):
 ```
 
 The best local alignment is `GGG` against `GGG`, with a score of 6. The global alignments had to include the `A` in `GAGGG` and the `CT` in `GGGCT`, which cost 5 points.
-:::
+
+</details>
 
 ## Better gap scores {#sec-pa-gaps}
 
@@ -925,8 +930,8 @@ plt.show()
 
 You want to change Needleman-Wunsch so that gaps at the ends of the alignment score 0 instead of the usual gap score. Using @fig-pa-end-gaps, find the two places in the algorithm that must change. Then decide what the alignment of `GGGCT` and `GAGGG` would look like if end gaps were free. You do not need to fill in a new table for this; think about which bases would have to be left hanging at the ends.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon="false"}
-## Show the answer
+<details>
+<summary>Show the answer</summary>
 
 The first place is the first row and column, which get 0 instead of multiples of the gap score. The second place is the last row and column: a step to the left within the last row, or a step up within the last column, adds a gap at the end of the alignment, so it should use the end-gap score of 0 instead of the gap score.
 
@@ -940,7 +945,8 @@ plt.show()
 ```
 
 That scores $3 \times 2 = 6$, against the best score of 1 when end gaps cost −2 each.
-:::
+
+</details>
 
 ### Long gaps {#sec-pa-affine}
 
@@ -964,11 +970,12 @@ where $d$ is the cost of opening the gap and $e$ the cost of each additional pos
 
 With a linear gap score and $d = 10$, what does a gap of length 11 cost? With an affine gap score, $d = 10$ and $e = 1$, what does the same gap cost? And what do two separate gaps of length 1 cost with the affine score?
 
-::: {.callout-tip collapse="true" appearance="minimal" icon="false"}
-## Show the answer
+<details>
+<summary>Show the answer</summary>
 
 Linear: $-10 \times 11 = -110$. Affine: $-10 - 10 \times 1 = -20$. Two separate gaps of length 1 cost $-10$ each, so $-20$ in total: the same as the single gap of length 11.
-:::
+
+</details>
 
 An affine gap score seems to break the algorithm. To score a step up into a cell, we now need to know whether the best alignment ending in the cell above already ended in a gap (and we extend it) or not (and we open a new one). The fix is to keep three scores in every cell instead of one: the best score of an alignment that ends with a pair of bases, the best that ends with a base from the left sequence against a gap, and the best that ends with a gap against a base from the top sequence. Each of the three is computed from the three scores in one neighbor. A diagonal step adds the score of the base pair to the best of the three. A step down from the cell above extends the gap if that alignment already ended in the same kind of gap, and opens a new gap otherwise. The step from the left works the same way.
 

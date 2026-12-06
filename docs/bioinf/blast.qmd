@@ -579,13 +579,12 @@ Because $K$ and $\lambda$ differ between scoring tables, you can't compare raw s
 
 Ask the assistant what the E-value of a BLAST hit means, and whether an E-value of 0.01 means there is a 1% chance that the hit is a coincidence. Then work it out yourself from the formula: what happens to the E-value of the same alignment if the database were ten times smaller, and what does that tell you about whether the E-value can be a property of the hit alone? Decide whether the assistant's explanation holds up, and note in your logbook what it got right and what it got wrong.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## Show the answer
+<details>
+<summary>Show the answer</summary>
 
 With a database ten times smaller, $n$ is ten times smaller, so $E$ is ten times smaller too: 0.001 instead of 0.01, for the same two sequences aligned in the same way. The E-value is therefore a property of the hit *and* the search. It says how many alignments at least this good you would expect from random sequences in a search of this size. For small values, that is close to the probability of getting at least one such alignment by chance anywhere in the search ($1 - e^{-E}$, which is 0.00995 for $E = 0.01$). That is not the same as the probability that this particular hit is a coincidence, which also depends on how many real relatives the database holds. An explanation that says "a 1% chance this hit is random" and stops there has skipped the part about the size of the search.
 
-:::
+</details>
 
 ## Gapped BLAST
 
@@ -614,9 +613,8 @@ A protein search with word size 3 has produced these hits, written as (position 
 
 Find the diagonal of each hit. Then, for each diagonal, sort its hits by query position and look at each pair of neighbors. Which pairs trigger an extension with $A = 40$? Remember that the two hits must not overlap. For each pair that does not trigger one, say which condition it fails.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## Show the answer
+<details>
+<summary>Show the answer</summary>
 
 ```{python}
 #| include: false
@@ -626,7 +624,7 @@ exercise_seeds = two_hit_seeds(exercise_hits, 3, 40)
 
 Five hits lie on diagonal 20 (query positions 5, 14, 60, 61 and 102) and two on diagonal −20 (query positions 30 and 70). On diagonal 20, the hits at 5 and 14 are 9 apart, which is at least 3 and at most 40, so they trigger an extension. The hits at 14 and 60 are 46 apart, too far. The hits at 60 and 61 are only 1 apart, so their words overlap, and they count as one clue. The hits at 61 and 102 are 41 apart, just too far. On diagonal −20, the hits at 30 and 70 are exactly 40 apart, which is allowed. So `{python} len(exercise_seeds)` extensions start, from the hits `{python} " and ".join(str(s) for s in exercise_seeds)`.
 
-:::
+</details>
 
 The original BLAST found only ungapped alignments. If a related sequence had an insertion, BLAST would report two separate HSPs, one on each side, each with a weaker score and a worse E-value than the whole alignment deserved.
 
@@ -675,9 +673,8 @@ For each situation below, decide which program you would use, and for nucleotide
 - You have a protein from a fruit fly and want to find the genes in a newly sequenced, not yet annotated, mosquito genome that code for something similar.
 - You have a PCR product and want to check that it matches the human gene you meant to amplify.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## Show the answer
+<details>
+<summary>Show the answer</summary>
 
 Mouse to other mammals: `blastn`, or `discontiguous megablast`. At 85% identity, a related gene still has plenty of unbroken stretches of 11 bases, like the 78% identical relatives in @fig-blast-tradeoff, which were found at every word size. Stretches of 28 identical bases are rarer, so `megablast` may miss parts of the gene.
 
@@ -689,7 +686,7 @@ Fly protein against an unannotated mosquito genome: `tblastn`, which translates 
 
 PCR product against the human gene: `blastn` with `megablast`. You expect a nearly identical match, and long words make it fast.
 
-:::
+</details>
 
 #### Exercise
 
@@ -697,13 +694,12 @@ PCR product against the human gene: `blastn` with `megablast`. You expect a near
 
 Go to the BLAST website, choose Protein BLAST, and search with the human FOXP2 protein from [the Biopython chapter](../python/biopython.ipynb#sec-biopython-features) against the `swissprot` database. You can paste its accession, `NP_683698.2`, into the query box. Before you press the button, predict what the list of hits will look like: which proteins will be at the top, and will there be other proteins than FOXP2 further down? When the results come in, look at the E-value, percent identity, and bit score of the hits. Where in the list does the percent identity suddenly drop, and what kind of proteins come after that point? Why are most of the E-values reported as 0?
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## Show the answer
+<details>
+<summary>Show the answer</summary>
 
 The top of the list is FOXP2 from other species: other primates, mouse, rat, and further down, a frog. These are orthologs, the same gene in different species, and they are more than 90% identical to the human protein. Then the identity drops to around 60%, and the hits are FOXP1, FOXP4, and FOXP3. These are paralogs: other members of the same gene family in the same and other species, which arose by gene duplication long before the species split. The E-values are reported as 0 because they are too small to print: with bit scores in the hundreds, the number of alignments this good you would expect among random sequences is so tiny that BLAST rounds it to 0. The first hit, human FOXP2 itself, is not 100% identical, because our protein is isoform IV, made from transcript variant 4, and the Swiss-Prot entry is the canonical isoform. The alignment has gaps where one isoform has a stretch of amino acids the other lacks. [The next section](#sec-biopython-blast) shows the same search done from Python.
 
-:::
+</details>
 
 ## Biopython BLAST {#sec-biopython-blast}
 

@@ -140,43 +140,63 @@ thresholds are 0 and the output weight $v_1$ is 0, so the graph is flat at $y = 
 <div class="nnw" data-act="step" data-hidden="1" data-example="flat"></div>
 ```
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## Set $v_1 = 10$. What does the graph look like now?
+Set $v_1 = 10$. What does the graph look like now?
+
+</summary>
 
 A step: $y = 0$ for $x < 0$ and $y = 10$ for $x \geq 0$. The hidden neuron switches on where
 $1 \times x - 0 \geq 0$, i.e. at $x = 0$, and $v_1$ sets the height of the step.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $\theta_1 = 2$. Where is the step now?
+<details>
+<summary>
+
+Set $\theta_1 = 2$. Where is the step now?
+
+</summary>
 
 At $x = 2$. The neuron now needs $x - 2 \geq 0$. Increasing the threshold moves the step to the right.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $\theta_1 = -3$. Where is the step now?
+<details>
+<summary>
+
+Set $\theta_1 = -3$. Where is the step now?
+
+</summary>
 
 At $x = -3$, a negative threshold moves the step to the left.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $v_1 = -10$. What changes?
+<details>
+<summary>
+
+Set $v_1 = -10$. What changes?
+
+</summary>
 
 The step now goes *down*: $y = 0$ for $x < -3$ and $y = -10$ for $x \geq -3$. The hidden neuron still
 switches on at the same place; a negative output weight turns its contribution upside down.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set the output threshold $\theta = -5$. What happens to the whole graph?
+<details>
+<summary>
+
+Set the output threshold $\theta = -5$. What happens to the whole graph?
+
+</summary>
 
 Everything moves *up* by 5: $y = 5$ for $x < -3$ and $y = -5$ for $x \geq -3$. The output threshold is
 subtracted from the output, so a negative $\theta$ adds to it.
-:::
+
+</details>
 
 <br>
 
@@ -191,37 +211,53 @@ a step up at $x = 2$.
 <div class="nnw" data-act="step" data-hidden="1" data-example="flat" data-set="v1=10, t1=2"></div>
 ```
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## Set $w_1 = 2$. Where is the step now?
+Set $w_1 = 2$. Where is the step now?
+
+</summary>
 
 At $x = 1$. The neuron switches on where $2x - 2 \geq 0$, i.e. $x \geq \theta_1/w_1 = 2/2 = 1$. A larger weight
 moves the step towards $x = 0$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $w_1 = 0.5$. Where is the step now?
+<details>
+<summary>
+
+Set $w_1 = 0.5$. Where is the step now?
+
+</summary>
 
 At $x = 4$ ($\theta_1/w_1 = 2/0.5$). A smaller weight moves the step away from $x = 0$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $w_1 = -1$. What happens?
+<details>
+<summary>
+
+Set $w_1 = -1$. What happens?
+
+</summary>
 
 The step flips direction and moves to $x = -2$: $y = 10$ for $x \leq -2$ and $y = 0$ for $x > -2$.
 The neuron now needs $-x - 2 \geq 0$, i.e., $x \leq -2$: with a negative weight, the neuron is on to the
 *left* of the switching point.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $w_1 = 0$. What happens?
+<details>
+<summary>
+
+Set $w_1 = 0$. What happens?
+
+</summary>
 
 The graph is flat at $y = 0$. With weight 0, the neuron ignores the input: its input is always
 $0 - 2 = -2$, which is below 0, so it is never on.
-:::
+
+</details>
 
 <br>
 
@@ -236,43 +272,63 @@ ticked.
 <div class="nnw" data-act="step" data-hidden="2" data-example="flat" data-contrib="true"></div>
 ```
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## Set $v_1 = 10$. What do you see?
+Set $v_1 = 10$. What do you see?
+
+</summary>
 
 A step up from 0 to 10 at $x = 0$, made by $h_1$ alone.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $v_2 = 10$. What happens?
+<details>
+<summary>
+
+Set $v_2 = 10$. What happens?
+
+</summary>
 
 The step becomes twice as high ($0 \to 20$), still at $x = 0$. Both neurons switch on at the same place,
 so their contributions add up.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $\theta_2 = 2$. What happens?
+<details>
+<summary>
+
+Set $\theta_2 = 2$. What happens?
+
+</summary>
 
 Two steps (a staircase): $y = 0$ for $x < 0$, $y = 10$ for $0 \leq x < 2$, and $y = 20$ for $x \geq 2$.
 The second neuron now switches on later.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $v_2 = -10$. What happens?
+<details>
+<summary>
+
+Set $v_2 = -10$. What happens?
+
+</summary>
 
 A *bump*: $y = 10$ for $0 \leq x < 2$ and $y = 0$ everywhere else. The first neuron steps up at 0, the
 second steps down by the same amount at 2, so they cancel to the right of 2.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $\theta_1 = -2$. What happens to the bump?
+<details>
+<summary>
+
+Set $\theta_1 = -2$. What happens to the bump?
+
+</summary>
 
 It gets wider: it now runs from $x = -2$ to $x = 2$. Each threshold controls one edge of the bump.
-:::
+
+</details>
 
 <br>
 
@@ -287,36 +343,52 @@ $v_1 = 10$, $v_2 = -10$).
 <div class="nnw" data-example="bump"></div>
 ```
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## Set $\theta_1 = 1$. What happens?
+Set $\theta_1 = 1$. What happens?
+
+</summary>
 
 The bump disappears, and the graph is flat at 0. Both neurons now switch on at $x = 1$; the step up and
 the step down happens at the same place and cancels it out.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $\theta_1 = 3$. What happens?
+<details>
+<summary>
+
+Set $\theta_1 = 3$. What happens?
+
+</summary>
 
 A *dip*: $y = -10$ for $1 \leq x < 3$ and 0 elsewhere. Now the step down (at 1) comes before the step
 up (at 3).
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $v_1 = 5$. What happens?
+<details>
+<summary>
+
+Set $v_1 = 5$. What happens?
+
+</summary>
 
 The step up at $x = 3$ only goes half way back: $y = 0$ for $x < 1$, $-10$ for $1 \leq x < 3$, and
 $5 - 10 = -5$ for $x \geq 3$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $\theta = -10$. What happens?
+<details>
+<summary>
+
+Set $\theta = -10$. What happens?
+
+</summary>
 
 The whole graph moves up by 10: $y = 10$ for $x < 1$, $0$ for $1 \leq x < 3$, and $5$ for $x \geq 3$.
-:::
+
+</details>
 
 <br>
 
@@ -331,37 +403,53 @@ The output threshold $\theta = 9$ centers the levels on zero: −9, −3, 3, 9.
 <div class="nnw" data-hidden="3" data-example="stairs"></div>
 ```
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## Set $\theta = 0$. What are the levels now?
+Set $\theta = 0$. What are the levels now?
+
+</summary>
 
 0, 6, 12, and 18: the whole staircase moves up by 9.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $v_2 = 0$. What happens?
+<details>
+<summary>
+
+Set $v_2 = 0$. What happens?
+
+</summary>
 
 The middle step disappears: $y = 0$ for $x < -3$, $6$ for $-3 \leq x < 3$, and $12$ for $x \geq 3$.
 Neuron $h_2$ still switches on at $x = 0$, but its contribution is multiplied by 0.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $v_2 = -6$. What happens?
+<details>
+<summary>
+
+Set $v_2 = -6$. What happens?
+
+</summary>
 
 At $x = 0$ the graph now steps *down* by 6: $0$ for $x < -3$, $6$ for $-3 \leq x < 0$, $0$ for
 $0 \leq x < 3$, and $6$ again for $x \geq 3$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $\theta_3 = 6$. What happens?
+<details>
+<summary>
+
+Set $\theta_3 = 6$. What happens?
+
+</summary>
 
 The last step disappears from the graph: $h_3$ would only switch on at $x = 6$, which is outside the
 plotted range. What is left is a *bump* of height 6 between $x = -3$ and $x = 0$, just like in
 Exercise 3.
-:::
+
+</details>
 
 <br>
 
@@ -376,35 +464,51 @@ of the step: $f(z) = 1 / (1 + e^{-z})$, which is 0.5 at $z = 0$.
 <div class="nnw" data-act="sigmoid" data-hidden="1" data-example="flat"></div>
 ```
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## Set $v_1 = 10$. What does the graph look like?
+Set $v_1 = 10$. What does the graph look like?
+
+</summary>
 
 A smooth S-shaped curve rising from almost 0 on the left to almost 10 on the right, passing through
 $y = 5$ at $x = 0$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $w_1 = 5$. What changes?
+<details>
+<summary>
+
+Set $w_1 = 5$. What changes?
+
+</summary>
 
 The curve becomes much steeper and looks almost like a step at $x = 0$. The weight controls how
 sharp the transition is.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $w_1 = 0.5$. What changes?
+<details>
+<summary>
+
+Set $w_1 = 0.5$. What changes?
+
+</summary>
 
 The curve becomes very gradual: it rises from about 0.8 at $x = -5$ to about 9.2 at $x = 5$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $\theta_1 = 1$. Where is the middle of the curve (where $y = 5$) now?
+<details>
+<summary>
+
+Set $\theta_1 = 1$. Where is the middle of the curve (where $y = 5$) now?
+
+</summary>
 
 At $x = 2$ ($\theta_1/w_1 = 1/0.5$), just as for a step. The curve is shifted to the right.
-:::
+
+</details>
 
 <br>
 
@@ -419,34 +523,50 @@ for negative input, and the input itself otherwise.
 <div class="nnw" data-act="relu" data-hidden="1" data-example="flat"></div>
 ```
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## Set $v_1 = 1$. What does the graph look like?
+Set $v_1 = 1$. What does the graph look like?
+
+</summary>
 
 A ramp: $y = 0$ for $x < 0$ and $y = x$ for $x \geq 0$, reaching 5 at the right edge. The point where it
 bends is called a kink.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $w_1 = 5$. What changes?
+<details>
+<summary>
+
+Set $w_1 = 5$. What changes?
+
+</summary>
 
 The ramp becomes five times steeper and reaches 25 (the top of the plot) at $x = 5$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $\theta_1 = 5$. Where is the kink now, and how high does the ramp get?
+<details>
+<summary>
+
+Set $\theta_1 = 5$. Where is the kink now, and how high does the ramp get?
+
+</summary>
 
 The kink moves to $x = 1$ ($\theta_1/w_1 = 5/5$), and the ramp $y = 5x - 5$ reaches 20 at $x = 5$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $v_1 = -1$. What happens?
+<details>
+<summary>
+
+Set $v_1 = -1$. What happens?
+
+</summary>
 
 The ramp now goes *down* from the kink at $x = 1$, reaching −20 at $x = 5$.
-:::
+
+</details>
 
 <br>
 
@@ -461,37 +581,53 @@ ticked.
 <div class="nnw" data-act="relu" data-hidden="2" data-example="flat" data-contrib="true"></div>
 ```
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## Set $v_1 = 5$. What does the graph look like?
+Set $v_1 = 5$. What does the graph look like?
+
+</summary>
 
 A ramp from 0 at $x = 0$ up to 25 at $x = 5$ (slope 5).
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $v_2 = -10$. What happens?
+<details>
+<summary>
+
+Set $v_2 = -10$. What happens?
+
+</summary>
 
 The ramp goes *down* instead: both neurons bend at $x = 0$, and the slopes add up to
 $5 - 10 = -5$, so the graph reaches −25 at $x = 5$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $\theta_2 = 2$. What happens?
+<details>
+<summary>
+
+Set $\theta_2 = 2$. What happens?
+
+</summary>
 
 A *peak*: the graph rises with slope 5 from $x = 0$, reaches 10 at $x = 2$, then falls with slope
 −5, crossing zero at $x = 4$ and reaching −5 at $x = 5$. The second neuron only starts pulling the
 graph down from $x = 2$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Tick "Apply $f$ at output". What happens?
+<details>
+<summary>
+
+Tick "Apply $f$ at output". What happens?
+
+</summary>
 
 The output now also goes through ReLU, so negative values become 0: the graph is a clean triangle
 from $x = 0$ to $x = 4$ with its top (10) at $x = 2$, and 0 everywhere else.
-:::
+
+</details>
 
 <br>
 
@@ -506,38 +642,54 @@ will look like.
 <div class="nnw" data-example="bump"></div>
 ```
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## What does the graph look like with "Apply $f$ at output" ticked?
+What does the graph look like with "Apply $f$ at output" ticked?
+
+</summary>
 
 The graph becomes flat at $y = 1$. Inside the bump, the output neuron receives $10 - 0 = 10$; outside,
 it receives $0$. Both are $\geq 0$, so the step function gives 1 everywhere.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $\theta = 5$. What happens?
+<details>
+<summary>
+
+Set $\theta = 5$. What happens?
+
+</summary>
 
 A bump of height 1 between $x = -1$ and $x = 1$, 0 elsewhere (it is small on this axis; hover over the
 graph to check the values). The output neuron now receives $10 - 5 = 5$ inside the bump and $-5$
 outside, so it only fires inside.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $v_1 = 3$. What happens?
+<details>
+<summary>
+
+Set $v_1 = 3$. What happens?
+
+</summary>
 
 The graph is flat at 0. Inside the bump, the output neuron receives $3 - 5 = -2$; outside it receives
 $-5$ (left) or $3 - 10 - 5 = -12$ (right). It never reaches its threshold.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set $\theta = 2$. What happens?
+<details>
+<summary>
+
+Set $\theta = 2$. What happens?
+
+</summary>
 
 The bump comes back: inside it receives $3 - 2 = 1 \geq 0$, outside $-2$ or $-9$. Only the inputs inside
 the bump make the output neuron fire.
-:::
+
+</details>
 
 <br>
 
@@ -549,12 +701,12 @@ Make a bump of height 8 that runs from $x = -2$ to $x = 3$.
 <div class="nnw" data-act="step" data-hidden="2" data-example="flat"></div>
 ```
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## One solution
+<details>
+<summary>One solution</summary>
 
 $w_1 = w_2 = 1$, $\theta_1 = -2$, $\theta_2 = 3$, $v_1 = 8$, $v_2 = -8$, $\theta = 0$.
-:::
+
+</details>
 
 <br>
 
@@ -567,12 +719,12 @@ and −10 for $x \geq 1$.
 <div class="nnw" data-act="step" data-hidden="2" data-example="flat"></div>
 ```
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## One solution
+<details>
+<summary>One solution</summary>
 
 $w_1 = w_2 = 1$, $\theta_1 = -1$, $\theta_2 = 1$, $v_1 = v_2 = -10$, and $\theta = -10$ to lift the whole graph by 10.
-:::
+
+</details>
 
 <br>
 
@@ -582,10 +734,10 @@ $w_1 = w_2 = 1$, $\theta_1 = -1$, $\theta_2 = 1$, $v_1 = v_2 = -10$, and $\theta
 <div class="nnw" data-act="relu" data-hidden="2" data-example="flat"></div>
 ```
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## One solution
+<details>
+<summary>One solution</summary>
 
 $w_1 = 1$, $w_2 = -1$, $\theta_1 = \theta_2 = 0$, $v_1 = v_2 = 5$, $\theta = 0$. One neuron makes the right half of the V,
 the other (with a negative weight) the left half.
-:::
+
+</details>

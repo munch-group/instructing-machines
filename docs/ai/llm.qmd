@@ -917,26 +917,34 @@ Sharing weights has two big advantages. There are far fewer weights to learn, an
 
 Work these out on paper before you open the answers.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## A layer has the weights $w_{11} = 1$, $w_{12} = 0$, $w_{13} = 2$ for the first neuron and $w_{21} = -1$, $w_{22} = 3$, $w_{23} = 1$ for the second, and both biases are 0. What are $y_1$ and $y_2$ when $x_1 = 2$, $x_2 = 1$ and $x_3 = 1$?
+A layer has the weights $w_{11} = 1$, $w_{12} = 0$, $w_{13} = 2$ for the first neuron and $w_{21} = -1$, $w_{22} = 3$, $w_{23} = 1$ for the second, and both biases are 0. What are $y_1$ and $y_2$ when $x_1 = 2$, $x_2 = 1$ and $x_3 = 1$?
+
+</summary>
 
 $y_1 = 1 \times 2 + 0 \times 1 + 2 \times 1 = 4$ and $y_2 = -1 \times 2 + 3 \times 1 + 1 \times 1 = 2$. This is the row $(2, 1, 1)$ multiplied by the $3 \times 2$ matrix whose columns are $(1, 0, 2)$ and $(-1, 3, 1)$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## $X$ is a $11 \times 768$ matrix and $W$ is $768 \times 3{,}072$. What is the shape of $XW$? Can you compute $WX$?
+<details>
+<summary>
+
+$X$ is a $11 \times 768$ matrix and $W$ is $768 \times 3{,}072$. What is the shape of $XW$? Can you compute $WX$?
+
+</summary>
 
 $XW$ is $11 \times 3{,}072$: eleven rows, one for each piece of the sentence, each with 3,072 numbers. $WX$ cannot be computed, because the inner numbers, 3,072 and 11, do not agree. The order of a matrix product matters.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Our sentence is eleven pieces of 768 numbers each. How many weights would a fully connected layer from all of these numbers to the same number of outputs need, and how many does GPT-2 need when it applies one 768-by-768 layer to each piece separately?
+<details>
+<summary>Our sentence is eleven pieces of 768 numbers each. How many weights would a fully connected layer from all of these numbers to the same number of outputs need, and how many does GPT-2 need when it applies one 768-by-768 layer to each piece separately?</summary>
 
 The fully connected layer has $11 \times 768 = 8{,}448$ inputs and as many outputs, so it needs $8{,}448^2 = 71{,}368{,}704$ weights, and it only works for sentences of exactly eleven pieces. The shared layer needs $768 \times 768 = 589{,}824$ weights, more than a hundred times fewer, and works for any length.
-:::
+
+</details>
 
 <br>
 
@@ -965,19 +973,19 @@ In the Explainer, you zoom in on a part by clicking it or the magnifying-glass i
 
 Type the sentence into the Explainer and press Generate, without zooming in on anything yet.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## Which word does the model think is most likely to come next, and with what probability?
+<details>
+<summary>Which word does the model think is most likely to come next, and with what probability?</summary>
 
 "DNA", with a probability of about 73%. The bars on the right of the Explainer show the five most likely next words. "genes" comes second with about 11%.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## How many transformer blocks does GPT-2 have, and what shape does the matrix that leaves each block have for our sentence?
+<details>
+<summary>How many transformer blocks does GPT-2 have, and what shape does the matrix that leaves each block have for our sentence?</summary>
 
 Twelve. The Explainer shows "Transformer Block 1" and writes that there are 11 more identical transformer blocks after it. Each block takes an $11 \times 768$ matrix and returns one of the same shape, which is what makes it possible to stack them.
-:::
+
+</details>
 
 <br>
 
@@ -1057,33 +1065,37 @@ How tokens are cut has consequences you'll run into when you use an assistant. T
 
 Zoom in on the embedding, which is the leftmost part of the Explainer. It shows three columns: Tokenization, Token Embedding with the token IDs, and Positional Encoding with the positions. Use the Explainer to answer, not @tbl-te-tokens.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## The sentence has ten words. How many tokens does it become, and which word is cut into two?
+<details>
+<summary>The sentence has ten words. How many tokens does it become, and which word is cut into two?</summary>
 
 Eleven tokens. "infects" becomes "infect" and "s". The other ten words are each their own token.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## What is the token ID of "virus", and what is the position number of "its"?
+<details>
+<summary>What is the token ID of "virus", and what is the position number of "its"?</summary>
 
 "virus" has ID 9471. "its" has position 10 because positions are counted from 0.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## The sentence contains both "The" and "the". Do they have the same token ID?
+<details>
+<summary>The sentence contains both "The" and "the". Do they have the same token ID?</summary>
 
 No. "The" at position 0 has ID 464, and "the" at position 4 has ID 262. Capital and small letters give different tokens, with different token embeddings. Had the same token occurred twice, the two would share a token embedding but still get different final embeddings, because a different position embedding is added to each.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## In $X = OE + P_{0:n}$, what are the shapes of $O$, $E$ and $OE$ for our sentence, and how many of the numbers in $O$ are 1?
+<details>
+<summary>
+
+In $X = OE + P_{0:n}$, what are the shapes of $O$, $E$ and $OE$ for our sentence, and how many of the numbers in $O$ are 1?
+
+</summary>
 
 $O$ is $11 \times 50{,}257$, $E$ is $50{,}257 \times 768$, and $OE$ is $11 \times 768$, the same shape as $P_{0:11}$, so the two can be added. $O$ holds $11 \times 50{,}257 = 552{,}827$ numbers, of which exactly 11 are 1, one in each row.
-:::
+
+</details>
 
 <br>
 
@@ -1141,26 +1153,38 @@ The last step of the tour shows *dropout*, which only matters during training. W
 
 Work these out on paper, with $\gamma_i = 1$ and $\beta_i = 0$.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## Normalize the list $(1, 3, 5, 7)$.
+Normalize the list $(1, 3, 5, 7)$.
+
+</summary>
 
 The mean is 4. The squared differences from the mean are 9, 1, 1 and 9, so the variance is $20/4 = 5$ and $\sigma = \sqrt 5 \approx 2.24$. The normalized list is $(-3, -1, 1, 3)/2.24 \approx (-1.34, -0.45, 0.45, 1.34)$.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Now normalize $(10, 30, 50, 70)$, which is ten times the list above. What do you notice, and why does it happen?
+<details>
+<summary>
+
+Now normalize $(10, 30, 50, 70)$, which is ten times the list above. What do you notice, and why does it happen?
+
+</summary>
 
 The mean is 40 and $\sigma = \sqrt{500} \approx 22.4$, and the normalized list is again $(-1.34, -0.45, 0.45, 1.34)$. Multiplying a list by 10 multiplies both $x_i - \mu$ and $\sigma$ by 10, and the two cancel. Layer normalization keeps the pattern of a list and throws away its overall size and its average level, so the parts of the block never see how large the numbers in $X$ have grown.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Why must the attention layer and the MLP each return a matrix of shape $11 \times 768$?
+<details>
+<summary>
+
+Why must the attention layer and the MLP each return a matrix of shape $11 \times 768$?
+
+</summary>
 
 Because their output is added to $X$, which is $11 \times 768$, and two matrices can only be added number by number if they have the same shape.
-:::
+
+</details>
 
 <br>
 
@@ -1287,19 +1311,27 @@ In matrix form, the scores are $qK^\top = (3, 2, -1)$. Softmax gives $e^3 = 20.1
 
 Use the keys and values from @tbl-te-qkv, change the query of "its", and work out the new weights. You will need a calculator for the softmax.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+<details>
+<summary>
 
-## Change the query to $(0, 2)$. Which token gets most attention now, and what is the new list for "its"?
+Change the query to $(0, 2)$. Which token gets most attention now, and what is the new list for "its"?
+
+</summary>
 
 The scores are $0 \times 2 + 2 \times 1 = 2$ for "virus", $2$ for "cell" and $-2$ for "makes", so "virus" and "cell" tie with weights of about 0.50 each, and "makes" gets about 0.01. The new list is about $(2.00, 2.00)$, an even mix of the two values. This query only looks at the second number in each key, and there "virus" and "cell" are the same, so the head can no longer tell them apart.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Change the query to $(2, 2)$. What happens to the weights, compared with the query $(1, 1)$?
+<details>
+<summary>
+
+Change the query to $(2, 2)$. What happens to the weights, compared with the query $(1, 1)$?
+
+</summary>
 
 The scores double to $6$, $4$ and $-2$, and the weights become about 0.88, 0.12 and 0.00. The order is the same, but the winner takes more. Multiplying all the scores by a number larger than 1 sharpens the softmax, and dividing them makes it flatter. This is why the real model divides the scores by 8: without it, long lists with many numbers give large scores, and softmax would put almost all the weight on a single token. You will meet the same effect again as the temperature in [From numbers to the next word](#sec-te-output).
-:::
+
+</details>
 
 <br>
 
@@ -1335,47 +1367,51 @@ all_heads()
 
 Zoom in on the attention part of the first transformer block. The Explainer starts in block 1, head 1, and shows the attention table as a grid of purple cells. Hovering over a cell shows its weight. Zooming in further shows the dot products, the scaling and mask, and the softmax as separate grids.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## Why is the upper-right half of the attention table empty?
+<details>
+<summary>Why is the upper-right half of the attention table empty?</summary>
 
 That is the mask. A cell above the diagonal would be the attention a token pays to a token that comes after it, and the mask sets those scores to minus infinity, which softmax turns into $e^{-\infty} = 0$. A token can only look back.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## What is the weight in the top-left cell, and why must it be exactly that?
+<details>
+<summary>What is the weight in the top-left cell, and why must it be exactly that?</summary>
 
 1.00. The first token, "The", has no earlier tokens, so every other score in its row is minus infinity. Softmax then gives $e^{S_{11}} / e^{S_{11}} = 1$, whatever the score $S_{11}$ was.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## In block 1, head 1, which token does "its" pay the most attention to?
+<details>
+<summary>In block 1, head 1, which token does "its" pay the most attention to?</summary>
 
 "The", with a weight of about 0.21, followed by "virus" with about 0.16. In this head, the attention of "its" is spread across the whole sentence.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Move to block 5 and click through the heads to head 4. How much attention does "its" pay to "virus" now, and which token gets most of the rest?
+<details>
+<summary>Move to block 5 and click through the heads to head 4. How much attention does "its" pay to "virus" now, and which token gets most of the rest?</summary>
 
 About 0.63 goes to "virus", and about 0.34 to "cell". Together they get almost all of it. This head has learned to send a pronoun's attention to the nouns it might refer to, and here it has two candidates. It favors the virus, which is correct.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Write down the shapes of $Q$, $Q_h$, $K_h^\top$, $S$, $A$, $Z_h$ and $\begin{bmatrix} Z_1 & \cdots & Z_{12} \end{bmatrix}$ for our sentence.
+<details>
+<summary>
+
+Write down the shapes of $Q$, $Q_h$, $K_h^\top$, $S$, $A$, $Z_h$ and $\begin{bmatrix} Z_1 & \cdots & Z_{12} \end{bmatrix}$ for our sentence.
+
+</summary>
 
 $Q$ is $11 \times 768$, $Q_h$ is $11 \times 64$, $K_h^\top$ is $64 \times 11$, $S$ and $A$ are $11 \times 11$, $Z_h$ is $11 \times 64$, and the twelve $Z_h$ side by side are $11 \times 768$. Note that $S$ and $A$ grow with the square of the number of tokens. For a text of 1,000 tokens, each head computes a table of a million weights, which is why long texts are expensive.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## How many parameters, weights and biases, does one attention layer have?
+<details>
+<summary>How many parameters, weights and biases, does one attention layer have?</summary>
 
 $W_Q$, $W_K$ and $W_V$ have $768 \times 768 = 589{,}824$ weights each, and each has 768 biases, so together they have $3 \times 590{,}592 = 1{,}771{,}776$ parameters. $W_O$ and $b_O$ add another $590{,}592$, for $2{,}362{,}368$ in all. The attention weights $A$ are not parameters. They are computed from the text every time.
-:::
+
+</details>
 
 <br>
 
@@ -1426,26 +1462,30 @@ Nobody fully understands what the MLPs do, but they hold most of the model's wei
 
 Zoom in on the MLP in the first block, and hover over its parts to see their sizes.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## How many numbers does the middle column hold for each token, and how does that compare with the columns on either side?
+<details>
+<summary>How many numbers does the middle column hold for each token, and how does that compare with the columns on either side?</summary>
 
 The middle column is a vector of 3,072 numbers, and the side columns are vectors of 768. The MLP first expands each token's list to four times its length and then shrinks it back.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Does any line in the MLP go from one token to another? Answer from the equation as well as from the screen.
+<details>
+<summary>Does any line in the MLP go from one token to another? Answer from the equation as well as from the screen.</summary>
 
 No. Every token goes through the MLP on its own. In the equation, both $W_1$ and $W_2$ multiply from the right, which mixes numbers within each row but never combines rows. The only place in the block where tokens take in information from each other is $AV$ in the attention layer.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## How many parameters does one MLP have, and what is GELU of 0, of 3 and of $-3$, using the approximation in the text?
+<details>
+<summary>
+
+How many parameters does one MLP have, and what is GELU of 0, of 3 and of $-3$, using the approximation in the text?
+
+</summary>
 
 $W_1$ and $b_1$ have $768 \times 3{,}072 + 3{,}072 = 2{,}362{,}368$ parameters, and $W_2$ and $b_2$ have $3{,}072 \times 768 + 768 = 2{,}360{,}064$, so one MLP has $4{,}722{,}432$. GELU(0) is exactly 0. For 3, the expression inside the tanh is $0.798 \times (3 + 1.21) \approx 3.36$, and $\tanh(3.36) \approx 0.998$, so GELU(3) $\approx 0.5 \times 3 \times 1.998 \approx 3.00$. For $-3$, the tanh is about $-0.998$, so GELU($-3$) $\approx 0.5 \times (-3) \times 0.002 \approx -0.004$, almost 0.
-:::
+
+</details>
 
 <br>
 
@@ -1470,19 +1510,19 @@ lens()
 
 You now know every matrix in GPT-2. Use the parameter counts from the earlier exercises to answer these on paper.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## How many parameters does one transformer block have?
+<details>
+<summary>How many parameters does one transformer block have?</summary>
 
 The two layer normalizations have $2 \times (768 + 768) = 3{,}072$ parameters, the attention layer $2{,}362{,}368$ and the MLP $4{,}722{,}432$, which makes $7{,}087{,}872$ per block. Two thirds of them are in the MLP.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## GPT-2 is said to have 124,439,808 parameters. Can you account for all of them?
+<details>
+<summary>GPT-2 is said to have 124,439,808 parameters. Can you account for all of them?</summary>
 
 Twelve blocks have $12 \times 7{,}087{,}872 = 85{,}054{,}464$. The token embedding $E$ adds $50{,}257 \times 768 = 38{,}597{,}376$, the position embedding $P$ adds $1{,}024 \times 768 = 786{,}432$, and the final layer normalization before the output adds $1{,}536$. The total is $124{,}439{,}808$. The output layer adds nothing, because it reuses $E$, as you will see in the next section.
-:::
+
+</details>
 
 <br>
 
@@ -1537,47 +1577,51 @@ When a token is drawn, it is added to the end of the text, and the whole calcula
 
 Zoom in on Probabilities on the right of the Explainer. The temperature slider and the top-k and top-p settings are above it. Before you move a slider, decide what you think will happen to the probability of "DNA", and then move it to check.
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
-
-## At the default settings, temperature 0.8 and top-k with k = 5, what are the probabilities of "DNA" and of "genes"?
+<details>
+<summary>At the default settings, temperature 0.8 and top-k with k = 5, what are the probabilities of "DNA" and of "genes"?</summary>
 
 "DNA" is about 73.3% and "genes" is about 11.1%. The other three are "own", "genome", and "genetic", with about 5.6%, 5.4%, and 4.6%.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Read the logits of "DNA" and "genes" in the Logits column. Compute $e^{(z_{\text{DNA}} - z_{\text{genes}})/0.8}$ and compare it with the ratio of their two probabilities. Why do they agree?
+<details>
+<summary>
+
+Read the logits of "DNA" and "genes" in the Logits column. Compute $e^{(z_{\text{DNA}} - z_{\text{genes}})/0.8}$ and compare it with the ratio of their two probabilities. Why do they agree?
+
+</summary>
 
 The logits are about $-107.91$ and $-109.43$, a difference of $1.52$. Then $e^{1.52/0.8} = e^{1.90} \approx 6.7$, and the ratio of the probabilities is $73.3/11.1 \approx 6.6$, the same up to rounding. In the softmax formula, both probabilities have the same denominator, which cancels when you divide one by the other, leaving $e^{z_{\text{DNA}}/T} / e^{z_{\text{genes}}/T} = e^{(z_{\text{DNA}} - z_{\text{genes}})/T}$. Only the differences between logits matter. That is also why it does no harm that all the logits are large negative numbers: adding the same number to every logit changes nothing.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set the temperature to 0.2. What is the probability of "DNA" now? And at 2.0?
+<details>
+<summary>Set the temperature to 0.2. What is the probability of "DNA" now? And at 2.0?</summary>
 
 At 0.2, "DNA" gets about 99.9%, and the model will practically always choose it. At 2.0, it drops to about 39.8%, and even "genetic", the least likely of the five, gets about 13.2%.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Set the temperature back to 0.8 and switch from top-k to top-p. The Explainer starts top-p at p = 0.5. How many tokens have a probability above zero?
+<details>
+<summary>Set the temperature back to 0.8 and switch from top-k to top-p. The Explainer starts top-p at p = 0.5. How many tokens have a probability above zero?</summary>
 
 Only one: "DNA", with 100%. "DNA" alone already has more than half the probability, so top-p with p = 0.5 stops after the first token, and Generate can only choose "DNA".
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## Now set p to 0.9. How many tokens are left, and which one is new compared with the five that top-k kept?
+<details>
+<summary>Now set p to 0.9. How many tokens are left, and which one is new compared with the five that top-k kept?</summary>
 
 Six tokens: "DNA", "genes", "own", "genome", "genetic", and "cells". "cells" is new, with about 4.4%. "DNA" drops to about 70.1% because its probability is now shared with one more token.
-:::
 
-::: {.callout-tip collapse="true" appearance="minimal" icon=false}
+</details>
 
-## With the default settings, about how often would you expect the model to choose a word other than "DNA"?
+<details>
+<summary>With the default settings, about how often would you expect the model to choose a word other than "DNA"?</summary>
 
 About 27% of the time, a little more than one time in four, because "DNA" has a probability of about 73%. The same model with the same settings and the same sentence will therefore often write something else. That is why an assistant gives you a different answer when you ask the same question twice.
-:::
+
+</details>
 
 <br>
 

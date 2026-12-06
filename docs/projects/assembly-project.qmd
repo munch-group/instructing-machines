@@ -248,13 +248,12 @@ should return the following dictionary of dictionaries (but not necessarily with
  'Read6': {'Read1': 0, 'Read3': 43, 'Read2': 0, 'Read5': 0, 'Read4': 1}}
 ```
 
-::: {.callout-note appearance="simple" collapse=true}
-
-# Hint
+<details>
+<summary>Hint</summary>
 
 You can use the `get_overlap` function you just made to find the overlap between a pair of reads. To generate all combinations of reads, you need two for-loops. One loops over reads in the left position, and another (inside the first) loops over reads in the right position. Remember that we do *not* want a read to overlap with itself, so there should be an if-statement checking that the left and right reads are not the same.
 
-:::
+</details>
 
 ### Print overlaps as a nice table
 
@@ -334,13 +333,12 @@ should return
 [0, 0, 1, 13, 39]
 ```
 
-::: {.callout-note appearance="simple" collapse=true}
-
-# Hint
+<details>
+<summary>Hint</summary>
 
 Once you have made a list of left overlaps, you can use the built-in function `sorted` to return a sorted version of the list.
 
-:::
+</details>
 
 OK, now that we have a function that can find all the overlaps to the left end of a given read, all we need to do is find the particular read with no significant (>2) overlaps to its left end.
 
@@ -387,13 +385,12 @@ The function must return
 
 * A list of strings, which are read names in the order in which they represent the genomic sequence. 
 
-::: {.callout-note appearance="simple" collapse=true}
-
-# Hint
+<details>
+<summary>Hint</summary>
 
 You know the first read is given by the first argument to the function. You also know that you can find the next read in the chain of overlapping reads by using the `find_key_for_largest_value` function. Keep adding reads to the chain as long as the overlap is greater than 2 (you can use a for loop with an if statement inside to check that the overlap is greater than 2).
 
-:::
+</details>
 
 Example usage: assuming that `overlaps` is a dictionary of dictionaries returned by `get_all_overlaps`, then:
 
@@ -439,13 +436,12 @@ CCAGGCTCCCCACGGGGTACCCATAACTTGACAGTAGATCTCGTCCAGACCCCTAGCTGGTA
 CGTCTTCAGTAGAAAATTGTTTTTTTCTTCCAAGAGGTCGGAGTCGTGAACACATCAGT
 ```
 
-::: {.callout-note appearance="simple" collapse=true}
-
-# Hint
+<details>
+<summary>Hint</summary>
 
 Iterate over the reads in order and use the overlap information to extract and join the appropriate parts of the reads.
 
-:::
+</details>
 
 ### Putting the whole thing together
 

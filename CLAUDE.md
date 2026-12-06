@@ -37,6 +37,34 @@ Two practical realities to keep in mind:
 
 Quarto conventions already in use, and to keep consistent: `## Heading {#sec-anchor}` section anchors, `@sec-…` / `@fig-…` cross-references (bare, not bracketed), `::: {.callout-note}` / `.callout-important` / `.callout-tip` admonitions, `::: {.column-margin}` for side tables, fenced code with `{.txt filename="Terminal"}` for terminal transcripts, and the exercise widget magics (`%%sandbox`, `%%steps`, `%%puzzle`, `%%codelens`). Small exercises are **interspersed**, not dumped at the end.
 
+**Hidden answers and hints are plain `<details>`/`<summary>`, never a collapsed callout.** Quarto callouts render only where the Quarto CLI is installed, and the uv course folder has none, so in a downloaded notebook a `collapse="true"` callout shows its answer as raw text. `<details>` folds everywhere: on the website, in VS Code, on GitHub. `docs/custom.scss` styles it on the website to look like the collapsed tip callouts it replaced. Write a plain title on one line:
+
+```markdown
+<details>
+<summary>Hint 1</summary>
+
+The answer, as ordinary markdown.
+
+</details>
+```
+
+A title with math, code or other markup goes on its own line between blank lines, because VS Code renders no markdown inside a one-line `<summary>`:
+
+```markdown
+<details>
+<summary>
+
+Your company cancels: set $x_2 = 0$. Do you still go?
+
+</summary>
+
+No. The sum is $2$, below the threshold of 3.
+
+</details>
+```
+
+Keep the blank lines around the answer and before `</details>`, and around the whole block: without them pandoc and VS Code read the tags as part of a paragraph and the markdown inside is not rendered. Ordinary, non-collapsed callouts are still fine: in a notebook they degrade to readable text with a `:::` line above and below. In a PDF the tags are dropped, so the title and the answer print as ordinary paragraphs, unfolded.
+
 ---
 
 ## 2. Writing-style guide (Kasper's voice)

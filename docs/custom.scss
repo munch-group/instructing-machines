@@ -469,6 +469,76 @@ aside:not(.footnotes):not(.sidebar) {
   padding-top: 2em;
 }
 
+/* Collapsible answers and hints: plain <details>/<summary> in the source, so
+   they also fold in a downloaded notebook, where Quarto callouts do not render.
+   Styled here to look like the collapsed tip callouts they replaced. Quarto's
+   own folded code (details.code-fold) keeps its look. */
+
+main details:not(.code-fold) {
+  margin: 1.25rem 0;
+  border: 1px solid $border-color;
+  border-left: 5px solid $callout-color-tip;
+  border-radius: .375rem;      // the callouts' radius
+}
+
+main details:not(.code-fold) > summary {
+  display: block;               // not list-item: no browser triangle
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  padding: .7em 2.25em .7em .75em;
+  font-size: .9rem;
+  font-weight: 600;
+  color: rgba($body-color, .75);
+}
+
+main details:not(.code-fold) > summary::-webkit-details-marker {
+  display: none;                // Safari's triangle
+}
+
+// A title with math or code is written on its own lines, which makes it a
+// paragraph inside <summary>.
+main details:not(.code-fold) > summary > p {
+  display: inline;
+  margin: 0;
+}
+
+main details:not(.code-fold) > summary::after {
+  content: "\f285";             // bootstrap-icons chevron-right, as on callouts
+  font-family: bootstrap-icons;
+  font-weight: normal;
+  position: absolute;
+  right: .75em;
+  top: .7em;
+  transition: transform .15s ease-in-out;
+}
+
+main details[open]:not(.code-fold) > summary::after {
+  transform: rotate(90deg);
+}
+
+main details:not(.code-fold) > summary:hover {
+  color: $body-color;
+}
+
+main details:not(.code-fold) > summary:focus-visible {
+  outline: 2px solid $callout-color-tip;
+  outline-offset: 2px;
+}
+
+main details:not(.code-fold) > :not(summary) {
+  margin-left: .75rem;
+  margin-right: .75rem;
+}
+
+main details[open]:not(.code-fold) > summary {
+  margin-bottom: .25rem;
+}
+
+main details[open]:not(.code-fold) > :last-child {
+  margin-bottom: .75rem;
+}
+
 
 
 
