@@ -1,0 +1,156 @@
+name: Student environment check (uv)
+
+# The uv course folder for the next cohort, tested the way a student will use
+# it: built into the zip, unpacked outside the repository, uv installed with
+# the official installer, the environment built by uv's full path, and then the
+# day-one notebook, `im doctor`, `im update` and the diagnose script run on it.
+#
+# It publishes nothing. The pixi workflow, student-env-check.yml, goes on
+# testing the folder students use today until the swap retires it.
+#
+# Any branch runs it, because the "Run workflow" button only exists for
+# workflows already on main.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "student-folder-uv/**"
+      - "scripts/build_student_folder.py"
+      - ".github/workflows/student-env-check-uv.yml"
+
+jobs:
+  install:
+    name: uv folder on ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, label: Windows }
+          - { os: macos-15-intel, label: Intel Mac }
+          - { os: macos-latest, label: Apple Silicon Mac }
+          - { os: ubuntu-latest, label: Linux }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      # Step 1. The zip, exactly as the site would publish it, unpacked into a
+      # folder outside the repository, as a student's is.
+      - name: Build and unpack the course folder
+        run: |
+          python scripts/build_student_folder.py --env uv --out "$RUNNER_TEMP/site"
+          unzip -l "$RUNNER_TEMP/site/uv/instructing-machines.zip"
+          mkdir -p "$RUNNER_TEMP/student"
+          cd "$RUNNER_TEMP/student"
+          unzip -q "$RUNNER_TEMP/site/uv/instructing-machines.zip"
+          echo "FOLDER=$RUNNER_TEMP/student/instructing-machines" >> "$GITHUB_ENV"
+          echo "SITE=$RUNNER_TEMP/site" >> "$GITHUB_ENV"
+
+      # Step 4 of the chapter, with the chapter's own commands. The runner's
+      # cache is empty, as a student's is.
+      - name: Install uv (Mac and Linux)
+        if: runner.os != 'Windows'
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "UV_BIN=$HOME/.local/bin/uv" >> "$GITHUB_ENV"
+
+      - name: Install uv (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+          "UV_BIN=$HOME\.local\bin\uv.exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      # While im-course-tools 0.2 comes from the `uv` branch, uv.lock pins a
+      # commit of it, so move the pin to the branch's latest commit first. This
+      # step goes when [tool.uv.sources] does.
+      - name: Follow the im-course-tools branch (pre-release only)
+        run: |
+          if grep -q '^\[tool.uv.sources\]' "$FOLDER/pyproject.toml"; then
+            "$UV_BIN" lock --upgrade-package im-course-tools --directory "$FOLDER"
+          fi
+
+      # Step 5 of the chapter: uv by its full path, before VS Code exists.
+      - name: Build the environment
+        run: |
+          "$UV_BIN" sync --locked --directory "$FOLDER"
+          test -d "$FOLDER/.venv"
+          grep -q 'prompt = instructing-machines' "$FOLDER/.venv/pyvenv.cfg"
+
+      # Step 7: the day-one notebook. Headless there is no front end to draw a
+      # widget, so this proves the kernel is this folder's .venv (cell 1 raises
+      # otherwise) and that every widget's code runs and emits a widget; the
+      # drawing itself is for the hand tests.
+      - name: Run widget-check.ipynb on the .venv kernel
+        run: |
+          cd "$FOLDER"
+          "$UV_BIN" run --no-sync jupyter nbconvert --to notebook --execute \
+            --ExecutePreprocessor.kernel_name=python3 \
+            --output "$RUNNER_TEMP/widget-check-executed.ipynb" widget-check.ipynb
+          python - "$RUNNER_TEMP/widget-check-executed.ipynb" <<'EOF'
+          import json, sys
+          nb = json.load(open(sys.argv[1], encoding="utf-8"))
+          text = []
+          for cell in nb["cells"]:
+              for out in cell.get("outputs", []):
+                  if out["output_type"] == "error":
+                      sys.exit(f"error in widget-check: {out['ename']}: {out['evalue']}")
+                  if out["output_type"] == "stream":
+                      text.append("".join(out["text"]))
+          report = "".join(text)
+          print(report)
+          if "OK: the course environment is running this notebook." not in report:
+              sys.exit("cell 1 did not end in OK")
+          EOF
+
+      # Step 8: `im doctor`, in --ci mode, which skips the VS Code checks a
+      # runner has no editor for.
+      - name: im doctor
+        run: |
+          cd "$FOLDER"
+          "$UV_BIN" run --no-sync im doctor --ci
+
+      # `im update` against the site this job built, rather than the real one.
+      # On Windows this is also the self-replacement test: the running im.exe
+      # is moved aside before uv syncs.
+      - name: im update
+        run: |
+          cd "$FOLDER"
+          export IM_COURSE_URL="$(python -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).as_uri())' "$SITE")"
+          export IM_NO_UPDATE_CHECK=1
+          "$UV_BIN" run --no-sync im update
+          "$UV_BIN" run --no-sync im --version
+
+      - name: diagnose.sh
+        if: runner.os != 'Windows'
+        run: |
+          sh "$FOLDER/diagnose.sh"
+          test -s "$FOLDER/diagnose-report.txt"
+          grep -q '===== uv sync, verbose =====' "$FOLDER/diagnose-report.txt"
+          cat "$FOLDER/diagnose-report.txt" | head -60
+
+      - name: diagnose.ps1
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File "$env:FOLDER\diagnose.ps1"
+          $report = Join-Path $env:FOLDER "diagnose-report.txt"
+          if (-not (Test-Path $report)) { throw "no report written" }
+          if (-not (Select-String -Path $report -Pattern "===== uv sync, verbose =====" -Quiet)) { throw "report incomplete" }
+          Get-Content $report -TotalCount 60
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uv-folder-${{ matrix.label }}
+          path: |
+            ${{ runner.temp }}/widget-check-executed.ipynb
+            ${{ runner.temp }}/student/instructing-machines/diagnose-report.txt
+          if-no-files-found: ignore

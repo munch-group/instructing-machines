@@ -1,0 +1,63 @@
+{
+    // Settings for the course folder. VS Code reads these when you open this
+    // folder (File -> Open Folder), which is why opening the folder rather than
+    // a single file matters. `im update` merges the course's copy of these keys
+    // back in; any setting of your own that you add here is kept.
+
+    // The one setting here that overrides a choice made somewhere else. It
+    // makes this folder's .venv, which `uv sync` built, the Python that VS Code
+    // runs files, notebooks and the terminal on. A `pythonProjects` entry for
+    // the folder comes first in the Python Environments extension's order of
+    // preference, above a default Python chosen in your own VS Code settings,
+    // which would otherwise win over .venv. "." is this folder. If you pick
+    // another Python by hand, VS Code rewrites this entry, and `im doctor`
+    // will say so and offer to put it back.
+    "python-envs.pythonProjects": [
+        { "path": ".", "envManager": "ms-python.python:venv" }
+    ],
+
+    // On this course the assistant lives in the browser, not in the editor.
+    // This switches off VS Code's own chat and its inline suggestions, and
+    // disables the built-in Copilot extensions with them, so nothing writes
+    // code over your shoulder while you are still learning to write it. It is
+    // set for this folder only: your other projects are untouched.
+    "chat.disableAIFeatures": true,
+    "editor.inlineSuggest.edits.allowCodeShifting": "never",
+    "editor.inlineSuggest.edits.renderSideBySide": "never",
+    "editor.acceptSuggestionOnEnter": "off",
+    "editor.snippetSuggestions": "none",
+
+    // Do not open a walkthrough tab for every extension VS Code installs. The
+    // Python ones would invite you to create an environment, and this folder
+    // already has one.
+    "workbench.welcomePage.walkthroughs.openOnInstall": false,
+
+    // Where VS Code may fetch the code that draws a widget, beyond the
+    // environment running the notebook. Empty is already VS Code's default; it
+    // is written here only to override a "use the CDN" answer you may once have
+    // given VS Code's one-time prompt. Every course widget's code is installed
+    // in .venv, so there is nothing to download, and a download that a VPN or a
+    // firewall quietly swallows is what leaves a widget blank or spinning for
+    // ever.
+    "jupyter.widgetScriptSources": [],
+
+    // Run every notebook as if it started in this folder, so that a notebook
+    // opening 'data/orfs.csv' finds the data whichever subfolder you saved the
+    // notebook in.
+    "jupyter.notebookFileRoot": "${workspaceFolder}",
+
+    // Show more of a long output before VS Code cuts it short, so that a whole
+    // printed sequence is shown rather than an ellipsis.
+    "notebook.output.textLineLimit": 60,
+
+    // Keep the file list to things you have a reason to open. Hiding a file
+    // changes only what the explorer shows; a terminal can still run it.
+    "files.exclude": {
+        "**/.pin_shell_path.py": true,
+        "**/.pin_shell_path.sh": true,
+        "**/diagnose.sh": true,
+        "**/diagnose.ps1": true,
+        "**/__pycache__": true,
+        "**/.pytest_cache": true
+    }
+}

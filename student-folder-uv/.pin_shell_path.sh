@@ -1,21 +1,26 @@
 #!/bin/sh
-# Tell your terminal where pixi is, whichever shell it opens and however that
+# Tell your terminal where uv is, whichever shell it opens and however that
 # shell was started.
 #
 # This is the same program as .pin_shell_path.py beside it, written in shell so
 # that it needs nothing installed to run. That matters on the one day it matters
-# most: a machine where pixi has just been installed and cannot yet be found has
-# no pixi environment to run the Python from, and a Mac without Xcode's command
+# most: a machine where uv has just been installed and cannot yet be found has
+# no course environment to run the Python from, and a Mac without Xcode's command
 # line tools answers `python3` with a dialog box rather than a program. A shell
 # is the one interpreter that is certainly already there.
 #
 #     sh .pin_shell_path.sh
 #
+# Nothing runs it today. The uv installer writes its PATH line into every
+# startup file zsh, bash and fish read, so on most machines there is nothing
+# left for this to do. It is kept, and kept up to date by `im update`, for the
+# day a machine turns up where that is not enough.
+#
 # The long account of why any of this is needed -- two shells that do not read
 # each other's files, and the difference between a login shell and an
 # interactive one -- is at the top of .pin_shell_path.py, and is not repeated
-# here. The short version is that the pixi installer writes its PATH line into
-# one file belonging to one shell, and the window that later cannot find pixi is
+# here. The short version is that the uv installer writes its PATH line into
+# one file belonging to one shell, and the window that later cannot find uv is
 # usually a different shell, or the same shell started a different way. So the
 # line goes into every file each shell reads on every kind of start: ~/.zshenv
 # for zsh, the login file and ~/.bashrc for bash, and config.fish for fish.
@@ -30,14 +35,14 @@
 
 set -u
 
-# Where the pixi installer puts pixi, written the way a startup file writes it.
-INSTALLER_BIN=".pixi/bin"
+# Where the uv installer puts uv, written the way a startup file writes it.
+INSTALLER_BIN=".local/bin"
 
 # Written above the line so that whoever finds it later knows where it came from
-# and that deleting it is allowed. It names `pixi run check` in both versions
-# even when this one was run by hand, because that is the command a student is
-# told about and the one they will search for when they meet it again.
-MARKER='# Added for the Instructing Machines course by `pixi run check`.'
+# and that deleting it is allowed. It differs from the line the pixi course
+# wrote, so that `im retire-pixi --shell`, which removes that one, leaves this
+# one alone.
+MARKER='# Added for the Instructing Machines course (uv) by .pin_shell_path.'
 
 
 # A shell's name out of a path or a process name, however it was written. A
@@ -72,7 +77,7 @@ login_shell() {
 # Every shell to set up: both of the two this is about, plus the default one if
 # it is neither. A student whose default shell is fish still gets zsh and bash
 # configured; it costs a few lines in files they do not read, and it means that
-# the day something opens a bash for them, and something will, pixi is there.
+# the day something opens a bash for them, and something will, uv is there.
 shells_to_cover() {
     _default=$(login_shell)
     case "$_default" in
@@ -178,7 +183,7 @@ fi'
 }
 
 
-# The line that puts pixi on PATH, written the way that shell writes it. It is
+# The line that puts uv on PATH, written the way that shell writes it. It is
 # guarded on the folder not being on PATH already, because the line goes in more
 # than one file per shell and a login shell reads more than one of them:
 # unguarded, PATH would collect a copy of the folder from each, and another copy
@@ -187,19 +192,19 @@ fi'
 # machine sh reads that one as well, where [[ is a syntax error rather than a test.
 path_line() {
     if [ "$1" = fish ]; then
-        printf '%s' 'fish_add_path "$HOME/.pixi/bin"'
+        printf '%s' 'fish_add_path "$HOME/.local/bin"'
         return
     fi
     printf '%s' 'case ":$PATH:" in
-    *":$HOME/.pixi/bin:"*) ;;
-    *) export PATH="$HOME/.pixi/bin:$PATH" ;;
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
 esac'
 }
 
 
 # Whether that file already says that, a missing file counting as a no. Looked
 # for by the folder, or by the rc file's name, rather than by the whole line, so
-# that what the pixi installer wrote, or what a student typed themselves in one
+# that what the uv installer wrote, or what a student typed themselves in one
 # of the several forms people write these in, counts as done and does not get a
 # second copy underneath it. Backslashes are read as slashes so that a line
 # written by a Windows-flavored tool still counts.
@@ -251,30 +256,30 @@ append() {
 }
 
 
-# Whether the pixi in play is the one its own installer put in the home folder.
-# PIXI_EXE is set by pixi itself, so under `pixi run` this is not a guess.
+# Whether the uv in play is the one its own installer put in the home folder.
+# UV is set by uv itself, so under `uv run` this is not a guess.
 #
 # Where neither that nor PATH finds anything, the folder is asked directly. The
-# moment this script is most needed is the one in which nothing can find pixi
+# moment this script is most needed is the one in which nothing can find uv
 # yet: run by hand straight after the installer, from the shell the installer
-# has just written a line for and which has not read it, there is no PIXI_EXE
-# and no pixi on PATH, and the only evidence that the install happened is the
+# has just written a line for and which has not read it, there is no UV
+# and no uv on PATH, and the only evidence that the install happened is the
 # file sitting there in the home folder. Asking PATH alone would make the script
-# do nothing, and say nothing, in exactly that case. A pixi from somewhere else
-# still fails this test, since it leaves no ~/.pixi/bin behind, and pointing a
+# do nothing, and say nothing, in exactly that case. A uv from somewhere else
+# still fails this test, since it leaves no ~/.local/bin behind, and pointing a
 # startup file at a folder that does not exist would not be the fix for it.
-pixi_is_the_installers() {
-    _found=${PIXI_EXE:-}
+uv_is_the_installers() {
+    _found=${UV:-}
     if [ -z "$_found" ]; then
-        _found=$(command -v pixi 2>/dev/null)
+        _found=$(command -v uv 2>/dev/null)
     fi
 
     if [ -z "$_found" ]; then
-        [ -e "$HOME/$INSTALLER_BIN/pixi" ]
+        [ -e "$HOME/$INSTALLER_BIN/uv" ]
         return
     fi
 
-    # Follow a symlink to what it points at, so that a pixi linked into some
+    # Follow a symlink to what it points at, so that a uv linked into some
     # other folder is still recognized as the installer's. Bounded, because a
     # link that points at itself would otherwise never come back.
     _hops=0
@@ -301,10 +306,10 @@ main() {
 
     [ -n "${HOME:-}" ] || return 0
 
-    # Either pixi came from somewhere else and is on PATH by some other means,
+    # Either uv came from somewhere else and is on PATH by some other means,
     # or it is not here at all -- and neither is fixed by pointing a startup
-    # file at ~/.pixi/bin.
-    pixi_is_the_installers || return 0
+    # file at ~/.local/bin.
+    uv_is_the_installers || return 0
 
     written=''
     bridged=''
@@ -349,12 +354,12 @@ main() {
     done
 
     if [ -z "$written" ] && [ -z "$bridged" ]; then
-        printf 'Your terminal already knows where pixi is.\n'
+        printf 'Your terminal already knows where uv is.\n'
         return 0
     fi
 
     if [ -n "$written" ]; then
-        printf 'Told your terminal where pixi is:\n'
+        printf 'Told your terminal where uv is:\n'
         printf '%s' "$written"
     fi
     if [ -n "$bridged" ]; then
@@ -363,7 +368,7 @@ main() {
     fi
     printf '\n'
     printf 'A shell only reads those files when it starts, so this terminal is\n'
-    printf 'unchanged. Open a new one and pixi will be there in that, and in every\n'
+    printf 'unchanged. Open a new one and uv will be there in that, and in every\n'
     printf 'terminal after it.\n'
     return 0
 }

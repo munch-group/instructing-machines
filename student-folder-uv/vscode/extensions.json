@@ -1,0 +1,35 @@
+{
+    // VS Code offers to install these the first time you open this folder.
+    // Say yes: without them there is no Python and no notebooks.
+    "recommendations": [
+        // Python, which brings the Python Environments extension with it. That
+        // is the one that finds .venv and uses it for this folder.
+        "ms-python.python",
+        // Notebooks.
+        "ms-toolsai.jupyter",
+        // The notes are written in Quarto's flavor of markdown. Without this, a
+        // callout in a notebook's markdown cell shows as raw text with colons
+        // around it instead of a colored box.
+        "quarto.quarto"
+    ],
+
+    // Deliberately not on this course. The assistant lives in the browser,
+    // where you have to go to it on purpose and can see what you asked and
+    // what it answered. An editor that quietly finishes your sentences is the
+    // one thing that stops you learning to write them. chat.disableAIFeatures
+    // next door switches off the ones VS Code now ships with.
+    //
+    // munch-group.im-pixi-vscode belonged to the course when it was built with
+    // pixi. In a folder built with uv it takes the Python away from .venv, so
+    // `im update` removes it (see .im-conflicts.json).
+    "unwantedRecommendations": [
+        "munch-group.im-pixi-vscode",
+        "github.copilot",
+        "github.copilot-chat",
+        "ms-vscode-remote.remote-containers",
+        "ms-azuretools.vscode-containers",
+        "eamodio.gitlens",
+        "vscodevim.vim",
+        "ms-kubernetes-tools.vscode-kubernetes-tools"
+    ]
+}

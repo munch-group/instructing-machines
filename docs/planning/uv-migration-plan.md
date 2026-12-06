@@ -1,6 +1,8 @@
 # Plan: moving the student environment from pixi to uv
 
-Status: revision 5, 2026-10-10. Nothing has been built yet.
+Status: revision 6, 2026-12-06. Revision 5's design stands; revision 6
+replaces its branch strategy (see "Branch strategy") and records what has been
+built (see "Progress").
 
 This revision went through two rounds of five adversarial reviews. The first
 round covered uv/VS Code facts, the im-course-tools code, the student's first
@@ -90,25 +92,66 @@ swap day if those files moved.
 
 ## Branch strategy
 
-- Develop in a separate worktree, on a `uv` branch in both repos. The
-  pre-commit hook is selected by a relative `core.hooksPath`, so committing
-  chapter edits from the `uv` checkout would run the branch's hook.
-- **Keep the long-lived branch to new or additive things:** the uv folder,
-  the new workflow, im-course-tools 0.2, and flags on shared scripts. Chapter
-  wording and the kernelspec strip touch files Kasper edits weekly. They are
-  done on swap day as **one scripted commit** (a script committed on the
-  branch and run at merge), not carried as a diff for months. Rebase weekly.
+Revision 6 (2026-12-06) replaces the long-lived `uv` branch in the book repo.
+The uv work lands on `main`, but nothing a current student uses reads it.
+
+- **In the book repo, the uv work is added beside the pixi work.**
+  - The uv folder is its own template, `student-folder-uv/`.
+  - `build_student_folder.py --env uv` builds it into `uv/` on the site.
+    Without `--env` the build is the pixi one, byte for byte as before.
+  - `docs/_quarto-default.yml` runs the uv build after the pixi one with
+    `--soft`, so a broken uv build is reported and never stops the render that
+    publishes the pixi folder.
+  - `student-env-check-uv.yml` tests it on every push.
+  - No pixi student and no 0.1.x `im` reads `uv/`. Publishing it early means
+    the hand tests can download from the real URL.
+- **Chapter wording is still a swap-day scripted commit.** The chapters change
+  every week, so a diff against them would not survive months of edits. There
+  is one exception. The new setup chapter is written now as
+  `docs/python/getting_set_up_uv.qmd`. It stays out of the chapter list and is
+  rendered on its own for review. On swap day it replaces
+  `getting_set_up.qmd`.
+- **im-course-tools keeps a `uv` branch**, because 0.2 cannot share `main`
+  with the 0.1.x releases pixi students still get. It is merged into `main` at
+  the swap. The conda-release guard against `v0.2*` tags goes onto `main` on
+  its own, ahead of everything else.
 - Shared scripts (`check_notebook_kernels.py`, `clean_notebooks.py`,
   `scripts/hooks/pre-commit`) get a mode flag, `--kernelspec named|absent`,
   defaulting to `named`, so nothing changes on main until the swap flips it.
-- **im-course-tools during testing.** CI may use a git source
-  (`[tool.uv.sources] im-course-tools = { git = ..., branch = "uv" }`).
-  `uv.lock` pins the commit, so CI runs `uv lock --upgrade-package
-  im-course-tools` before testing. Fresh-machine hand tests cannot use a git
-  source (fresh Windows has no git; on a Mac it triggers the Xcode CLT dialog),
-  so they use a TestPyPI pre-release or a wheel URL. After tagging 0.2.0:
+- **im-course-tools during testing.** `student-folder-uv/pyproject.toml`
+  takes im-course-tools from the `uv` branch through `[tool.uv.sources]`.
+  `uv.lock` pins one commit, so CI runs `uv lock --upgrade-package
+  im-course-tools` before testing. While that block is there, the build calls
+  the uv zip a preview. Fresh-machine hand tests cannot use a git source
+  (fresh Windows has no git; on a Mac it triggers the Xcode CLT dialog), so
+  they use a TestPyPI pre-release or a wheel URL. After tagging 0.2.0:
   drop the sources block, run `uv lock --refresh-package im-course-tools`, and
   confirm CI is green.
+- **Never run `im update`, `im doctor` or `im retire-pixi` from a uv folder
+  on the author's own machine without a throwaway `HOME`.** They edit the real
+  VS Code user settings and extensions, exactly as they would on a student's
+  machine. In a 2026-12-06 local test this removed
+  `python.useEnvironmentsExtension: false` from the author's settings, and
+  it was restored from the backup the command made.
+
+### Swap-day checklist
+
+These change what current students get, so they wait for the swap:
+
+- Phase 4's chapter commit, and `getting_set_up_uv.qmd` replacing
+  `getting_set_up.qmd`. `docs/intro/notebooks.ipynb` ships in the uv zip as
+  `week1/notebooks.ipynb` and still has the pixi kernel-picking text, so it
+  is part of this commit.
+- The `pixi-final` release, and the publish run copying its assets to the old
+  paths (Phase 3).
+- `docs/_quarto-default.yml`: the pixi build line goes and the uv build loses
+  `--soft`.
+- `quarto-publish.yml` moves to uv (Phase 3). `student-env-check.yml` is
+  retired.
+- The `--kernelspec` default flips to `absent`.
+- `[tool.uv.sources]` is gone from `student-folder-uv/pyproject.toml`, and
+  im-course-tools 0.2.0 is on PyPI.
+- `student-folder-uv/` becomes `student-folder/`, and the old one is deleted.
 
 ## Student setup steps
 
@@ -738,8 +781,50 @@ mention pixi (test_doctor 71, test_cli 19, test_release 9, test_editor 2).
   - nothing of the student's is touched.
 - **`git grep -i pixi`** is reviewed against the "intentionally left" list.
 
+## Progress
+
+2026-12-06:
+
+- **im-course-tools.** The 0.2.0 work (most of Phase 1) was found in an
+  orphaned worktree, `~/Desktop/im-course-tools-uv`, whose parent repository
+  no longer existed. It is now committed on the `uv` branch of a fresh clone
+  at `~/im-course-tools`, on its real base `572d8d0`, with `main` (0.1.37)
+  merged in. Main's "add missing data files" step in `im update` is kept, and
+  its tests are ported to the uv fixtures. 506 of 507 tests pass. The one
+  failure, `test_a_successful_upgrade_runs_the_whole_command_again`, also
+  fails on `main`: the "Running `im ...` again" message it checks for was
+  commented out in `release.py` on 2026-11-05. The conda guard is committed
+  alone on branch `conda-guard-0.2`, off `main`. Neither branch is pushed yet.
+- **Phase 2 is built in `student-folder-uv/`.** It has `pyproject.toml`, the
+  VS Code settings and extensions, `.im-conflicts.json` naming im-pixi-vscode,
+  `.gitignore`, and the ported `.pin_shell_path.*` with a new marker that
+  `retire-pixi` does not match. `diagnose.sh`/`.ps1` and the new
+  `widget-check.ipynb` are written. `uv.lock` is still missing. It can only be
+  made once the im-course-tools `uv` branch is pushed:
+  `uv lock --directory student-folder-uv`.
+- Tested locally (macOS, uv 0.13.0), with a lock pointing at the local
+  im-course-tools checkout:
+  - the environment resolves for all four platforms (136 packages);
+  - `widget-check.ipynb` runs headless with no errors, cell 1 ends in OK, and
+    every widget cell emits a widget;
+  - `im doctor --ci` finds nothing wrong;
+  - `im update` against a local copy of the site exits 0;
+  - `diagnose.sh` writes a full report.
+
+  `diagnose.ps1` has not been run anywhere yet. CI's Windows job is its first
+  test.
+- **Phase 3, partly.** `build_student_folder.py --env uv` checks for required
+  and forbidden files, and post-render runs it with `--soft`.
+  `student-env-check-uv.yml` covers steps 1-7 of Phase 3's workflow list.
+  Still to do are the kernel-script flags, `quarto-publish.yml` and the
+  `pixi-final` release (all swap-day), plus the ports listed under "Also
+  port".
+
 ## Decisions log
 
+- 2026-12-06, revision 6: the book repo's long-lived `uv` branch is replaced
+  by additive work on `main` (option B), with chapter wording still a swap-day
+  script and the new setup chapter drafted as a separate file.
 - 2026-10-10, initial: next cohort only; pixi removal limited to the course's
   own traces; `.venv` kernel; settings.json minimal plus three; root
   `pixi.toml` stays.

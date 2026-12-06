@@ -1,8 +1,10 @@
-"""Tell your terminal where pixi is, whichever shell it opens and however that
+"""Tell your terminal where uv is, whichever shell it opens and however that
 shell was started.
 
-You do not need to run this yourself. `pixi run check` runs it, and running it
-again is harmless.
+Nothing runs this today. The uv installer writes its PATH line into every
+startup file zsh, bash and fish read, so on most machines there is nothing left
+for it to do. It is kept, and kept up to date by `im update`, for the day a
+machine turns up where that is not enough. Running it is harmless.
 
 There is a second copy of this program beside it, .pin_shell_path.sh, written in
 shell for the machine that has no Python to run this one with -- which is the
@@ -18,11 +20,11 @@ started from an older tutorial, from VS Code with a changed setting, or from a
 `bash` you typed yourself, reads ~/.bash_profile instead. Neither shell has ever
 heard of the other's file.
 
-The pixi installer writes one line into one of them -- whichever shell it
-happened to be run from -- and that is the whole of what puts pixi on your PATH.
-Run the installer from the wrong shell and you get a machine where pixi works
+The uv installer writes one line into one of them -- whichever shell it
+happened to be run from -- and that is the whole of what puts uv on your PATH.
+Run the installer from the wrong shell and you get a machine where uv works
 perfectly in the window you installed it from and does not exist in the next one
-you open. What you see is `pixi: command not found` in a terminal that worked
+you open. What you see is `uv: command not found` in a terminal that worked
 yesterday, which reads like a broken installation and is not one: the program is
 there, on the disk, where it has always been, and this particular window has
 simply never been told.
@@ -35,7 +37,7 @@ reads the profile file: ~/.zprofile or ~/.bash_profile. And a login shell that
 is not interactive reads only that profile file, which matters because `zsh -lc`
 and `bash -lc` are exactly that, and they are what VS Code, its extensions and
 most other tooling run when they run something on your behalf. A line sitting in
-the rc file is invisible to all of it. That is how pixi comes to work when you
+the rc file is invisible to all of it. That is how uv comes to work when you
 type it yourself and to be missing when something else runs it for you.
 
 So the line goes wherever that shell will read it whatever kind of shell it is.
@@ -48,10 +50,10 @@ nothing here can reach that one.
 Both shells are set up, whichever one this machine happens to open by default.
 The default shell is not the only shell a student will meet: VS Code opens what
 its own settings say, a tutorial tells them to type `bash`, an extension runs
-`zsh -lc`, and any one of those can be the thing that cannot find pixi while
+`zsh -lc`, and any one of those can be the thing that cannot find uv while
 Terminal works perfectly.
 
-It writes nothing where the line is already there, and nothing at all if pixi
+It writes nothing where the line is already there, and nothing at all if uv
 came from somewhere other than its own installer (from Homebrew, say), because
 then the line would point at a folder that does not exist and the problem is not
 this one.
@@ -67,15 +69,15 @@ import shutil
 import sys
 from pathlib import Path
 
-# Where the pixi installer puts pixi, written the way a startup file writes it.
-# Anywhere else and the line below would point at nothing: a pixi from Homebrew
+# Where the uv installer puts uv, written the way a startup file writes it.
+# Anywhere else and the line below would point at nothing: a uv from Homebrew
 # or from a package manager is already on PATH by some other means, and adding
 # this would neither help nor be true.
-INSTALLER_BIN = ".pixi/bin"
+INSTALLER_BIN = ".local/bin"
 
 # The two this is about, and both are always done. Which of them a student's
 # machine opens by default decides nothing here: the other is one typed word
-# away, and the window that cannot find pixi is usually the one they did not
+# away, and the window that cannot find uv is usually the one they did not
 # choose.
 BOTH = ("zsh", "bash")
 
@@ -85,7 +87,7 @@ BOTH = ("zsh", "bash")
 KNOWN = ("zsh", "bash", "fish")
 
 # Making the login file read the rc file. This is a separate fix from the PATH
-# line, and with the line where it now goes pixi is found without it. It earns
+# line, and with the line where it now goes uv is found without it. It earns
 # its place on everything else: a conda init, an alias, another tool's PATH
 # line, anything a student or an installer drops into the rc file later is then
 # true in a login shell too, without anyone having to know that these are two
@@ -102,7 +104,7 @@ BRIDGE = {
 
 # Written above the line so that whoever finds it later knows where it came from
 # and that deleting it is allowed.
-MARKER = "# Added for the Instructing Machines course by `pixi run check`."
+MARKER = "# Added for the Instructing Machines course (uv) by .pin_shell_path."
 
 
 def shell_named(value: str | None) -> str:
@@ -118,8 +120,8 @@ def login_shell() -> str:
     """The shell a new terminal window will start.
 
     $SHELL is the right question here, and it is a different one from "what am I
-    running inside". This script is called by pixi, so the shell around it is
-    pixi's business; what matters is the shell the student will meet tomorrow
+    running inside". This script is called by uv, so the shell around it is
+    uv's business; what matters is the shell the student will meet tomorrow
     when they open Terminal, and that is the login shell.
     """
     found = shell_named(os.environ.get("SHELL"))
@@ -133,7 +135,7 @@ def shells_to_cover() -> list[str]:
 
     A student whose default shell is fish still gets zsh and bash configured. It
     costs a few lines in files they do not read, and it means that the day
-    something opens a bash for them, and something will, pixi is there in it.
+    something opens a bash for them, and something will, uv is there in it.
     """
     shells = list(BOTH)
     first = login_shell()
@@ -206,7 +208,7 @@ def bridge_file(shell: str, base: Path) -> Path | None:
 
 
 def path_line(shell: str) -> str:
-    """The line that puts pixi on PATH, written the way that shell writes it.
+    """The line that puts uv on PATH, written the way that shell writes it.
 
     Guarded on the folder not being on PATH already, which the plain export was
     not. The line now goes in more than one file per shell and a login shell
@@ -218,10 +220,10 @@ def path_line(shell: str) -> str:
     one as well, where [[ is a syntax error rather than a test.
     """
     if shell == "fish":
-        return 'fish_add_path "$HOME/.pixi/bin"'      # already does not repeat
+        return 'fish_add_path "$HOME/.local/bin"'      # already does not repeat
     return ('case ":$PATH:" in\n'
-            '    *":$HOME/.pixi/bin:"*) ;;\n'
-            '    *) export PATH="$HOME/.pixi/bin:$PATH" ;;\n'
+            '    *":$HOME/.local/bin:"*) ;;\n'
+            '    *) export PATH="$HOME/.local/bin:$PATH" ;;\n'
             'esac')
 
 
@@ -229,7 +231,7 @@ def mentions(path: Path, needle: str) -> bool:
     """Whether that file already says that, a missing file counting as a no.
 
     Looked for by the folder, or by the rc file's name, rather than by the whole
-    line, so that what the pixi installer wrote, or what a student typed
+    line, so that what the uv installer wrote, or what a student typed
     themselves in one of the several forms people write these in, counts as done
     and does not get a second copy underneath it.
     """
@@ -269,27 +271,27 @@ def append(path: Path, block: str) -> bool:
     return True
 
 
-def pixi_is_the_installers(home: Path) -> bool:
-    """Whether the pixi in play is the one its own installer put in the home folder.
+def uv_is_the_installers(home: Path) -> bool:
+    """Whether the uv in play is the one its own installer put in the home folder.
 
-    PIXI_EXE is set by pixi itself, so under `pixi run` this is not a guess.
+    UV is set by uv itself, so under `uv run` this is not a guess.
 
     Where neither of those finds anything, the folder is asked directly. The
-    moment this script is most needed is the one in which nothing can find pixi
+    moment this script is most needed is the one in which nothing can find uv
     yet: run by hand straight after the installer, from the shell the installer
-    has just written a line for and which has not read it, there is no PIXI_EXE
-    and no pixi on PATH, and the only evidence that the install happened is the
+    has just written a line for and which has not read it, there is no UV
+    and no uv on PATH, and the only evidence that the install happened is the
     file sitting there in the home folder. Asking PATH alone would make the
-    script do nothing, and say nothing, in exactly that case. A pixi from
-    somewhere else still fails this test, since it leaves no ~/.pixi/bin behind.
+    script do nothing, and say nothing, in exactly that case. A uv from
+    somewhere else still fails this test, since it leaves no ~/.local/bin behind.
     """
-    found = os.environ.get("PIXI_EXE") or shutil.which("pixi")
+    found = os.environ.get("UV") or shutil.which("uv")
     if not found:
-        return (home / ".pixi" / "bin" / "pixi").exists()
+        return (home / ".local" / "bin" / "uv").exists()
     try:
-        return Path(found).resolve().parent == (home / ".pixi" / "bin").resolve()
+        return Path(found).resolve().parent == (home / ".local" / "bin").resolve()
     except OSError:
-        return Path(found).parent == home / ".pixi" / "bin"
+        return Path(found).parent == home / ".local" / "bin"
 
 
 def main() -> int:
@@ -297,10 +299,10 @@ def main() -> int:
         return 0                        # PATH lives in the registry here
 
     home = Path.home()
-    if not pixi_is_the_installers(home):
-        # Either pixi came from somewhere else and is on PATH by some other
+    if not uv_is_the_installers(home):
+        # Either uv came from somewhere else and is on PATH by some other
         # means, or it is not here at all -- and neither is fixed by pointing a
-        # startup file at ~/.pixi/bin.
+        # startup file at ~/.local/bin.
         return 0
 
     written, bridged = [], []
@@ -321,11 +323,11 @@ def main() -> int:
                 bridged.append((shell, profile, rc_name))
 
     if not written and not bridged:
-        print("Your terminal already knows where pixi is.")
+        print("Your terminal already knows where uv is.")
         return 0
 
     if written:
-        print("Told your terminal where pixi is:")
+        print("Told your terminal where uv is:")
         for shell, path in written:
             print(f"    {shell}: added the line to {tilde(path, home)}")
     if bridged:
@@ -334,7 +336,7 @@ def main() -> int:
             print(f"    {shell}: {tilde(path, home)} now reads ~/{rc_name}")
     print("")
     print("A shell only reads those files when it starts, so this terminal is")
-    print("unchanged. Open a new one and pixi will be there in that, and in every")
+    print("unchanged. Open a new one and uv will be there in that, and in every")
     print("terminal after it.")
     return 0
 

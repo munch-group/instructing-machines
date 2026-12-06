@@ -29,6 +29,23 @@ are published as part of the site:
     docs/_book/notebooks/index.txt
     docs/_book/project-files/*.zip
     docs/_book/project-files/index.txt
+
+That is the pixi course folder, which students use today. With `--env uv` it
+builds the uv course folder for the next cohort instead, from
+student-folder-uv/, under a uv/ folder of its own, so that nothing an existing
+pixi folder or a 0.1.x `im` reads is touched:
+
+    docs/_book/uv/instructing-machines.zip
+    docs/_book/uv/pyproject.toml
+    docs/_book/uv/uv.lock
+    docs/_book/uv/projects/*.zip
+    docs/_book/uv/projects/index.txt
+
+The chapter notebooks are the same for both and are published once, by the
+pixi build, at notebooks/, which is where im-course-tools 0.2 also reads them.
+`--soft` reports a failed uv build without failing, which is how post-render
+runs it: until the swap, the uv folder is a preview, and a problem in it must
+never stop the pixi site from being published.
 """
 
 from __future__ import annotations
@@ -98,7 +115,8 @@ CHAPTER_LINE = re.compile(r'^\s*-\s+"?(?!!)([A-Za-z0-9_./-]+\.ipynb)"?(?:\s+#.*)
 
 # Never ship these. Directory names are matched exactly; file patterns are
 # globs.
-EXCLUDE_DIRS = {"__pycache__", ".pytest_cache", ".ipynb_checkpoints", ".pixi", ".git"}
+EXCLUDE_DIRS = {"__pycache__", ".pytest_cache", ".ipynb_checkpoints", ".pixi", ".git",
+                ".venv"}
 EXCLUDE_FILES = [
     "*.pyc",
     ".DS_Store",
@@ -138,6 +156,52 @@ PUBLISH_LOOSE = ["pixi.toml", "pixi.lock"]
 # A fixed timestamp keeps the zip byte-identical between runs when nothing has
 # changed, so republishing the site does not churn.
 ZIP_TIMESTAMP = (2026, 1, 1, 0, 0, 0)
+
+
+class Env:
+    """What differs between the pixi course folder and the uv one."""
+
+    def __init__(self, name: str, template: Path, subdir: str, loose: list[str],
+                 project_dir: str, notebooks: bool, lock_hint: str,
+                 required: list[str], forbidden: list[str]):
+        self.name = name
+        self.template = template
+        self.subdir = subdir            # where under the site root it is published
+        self.loose = loose              # copied loose beside the zip for `im update`
+        self.project_dir = project_dir  # where under subdir the project zips go
+        self.notebooks = notebooks      # whether this build publishes notebooks/
+        self.lock_hint = lock_hint      # how to make the lock file when it is missing
+        self.required = required        # must be in the zip, or the build fails
+        self.forbidden = forbidden      # globs on any path part that must not be
+
+    def site(self, out_dir: Path) -> Path:
+        return out_dir / self.subdir if self.subdir else out_dir
+
+
+ENVS = {
+    "pixi": Env(
+        "pixi", TEMPLATE, "", PUBLISH_LOOSE, PROJECT_DIR, True,
+        "pixi lock --manifest-path student-folder/pixi.toml",
+        required=[], forbidden=[],
+    ),
+    # The next cohort's folder. Everything a pixi-era folder needed and a uv one
+    # must not carry is refused by name, so a file copied across from the pixi
+    # template by mistake stops the build instead of reaching a student.
+    "uv": Env(
+        "uv", REPO / "student-folder-uv", "uv", ["pyproject.toml", "uv.lock"],
+        "projects", False,
+        "uv lock --directory student-folder-uv",
+        required=["pyproject.toml", "uv.lock", "widget-check.ipynb", "diagnose.sh",
+                  "diagnose.ps1", ".im-conflicts.json", ".gitignore",
+                  ".vscode/settings.json", ".vscode/extensions.json"],
+        forbidden=["pixi*", ".pixi", ".git", ".env", ".check_*", ".pin_pixi_path.py",
+                   ".python-version", ".venv", "*.backup"],
+    ),
+}
+
+
+class BuildProblem(Exception):
+    """A course folder that must not be published as it is."""
 
 
 def excluded_file(name: str, extra: list[str] | None = None) -> bool:
@@ -202,14 +266,14 @@ def project_dirs() -> list[Path]:
     )
 
 
-def publish_projects(out_dir: Path) -> int:
-    """Write out_dir/project-files/<project>.zip, one per project, with a manifest.
+def publish_projects(out_dir: Path, project_dir: str = PROJECT_DIR) -> int:
+    """Write out_dir/<project_dir>/<project>.zip, one per project, with a manifest.
 
     The manifest is what `im get` reads to know what it may ask for,
     so a project that is not listed here is one no student can fetch.
     """
     projects = project_dirs()
-    target = out_dir / PROJECT_DIR
+    target = out_dir / project_dir
     if target.exists():
         shutil.rmtree(target)
     target.mkdir(parents=True)
@@ -295,25 +359,55 @@ def publish_notebooks(out_dir: Path) -> int:
     return len(by_stem)
 
 
-def build(out_dir: Path) -> int:
-    if not TEMPLATE.is_dir():
-        print(f"error: no template at {TEMPLATE}", file=sys.stderr)
+def build(out_dir: Path, env: Env = ENVS["pixi"]) -> int:
+    if not env.template.is_dir():
+        print(f"error: no template at {env.template}", file=sys.stderr)
         return 1
 
     # Staging happens in a temporary directory rather than inside the
     # repository: nothing to gitignore, and no half-built folder left behind to
     # confuse the next run.
     with tempfile.TemporaryDirectory(prefix="student-folder-") as staging_name:
-        return assemble(Path(staging_name), out_dir)
+        return assemble(Path(staging_name), out_dir, env)
 
 
-def assemble(staging: Path, out_dir: Path) -> int:
+def check_contents(folder: Path, env: Env) -> None:
+    """Refuse a folder missing what it must have or carrying what it must not."""
+    missing = [name for name in env.required if not (folder / name).is_file()]
+    stray = sorted(
+        path.relative_to(folder).as_posix()
+        for path in folder.rglob("*")
+        if any(fnmatch(part, pattern)
+               for part in path.relative_to(folder).parts
+               for pattern in env.forbidden)
+    )
+    problems = []
+    if missing:
+        problems.append(f"missing from the {env.name} folder: {', '.join(missing)}")
+    if stray:
+        problems.append(f"must not be in the {env.name} folder: {', '.join(stray)}")
+    if problems:
+        raise BuildProblem("; ".join(problems))
+
+
+def is_preview(folder: Path, env: Env) -> bool:
+    """Whether the uv folder still takes im-course-tools from git, not PyPI."""
+    manifest = folder / "pyproject.toml"
+    return (env.name == "uv" and manifest.is_file()
+            and "[tool.uv.sources]" in manifest.read_text(encoding="utf-8"))
+
+
+def assemble(staging: Path, out_dir: Path, env: Env = ENVS["pixi"]) -> int:
     folder = staging / FOLDER_NAME
     folder.mkdir(parents=True)
 
-    total = copy_tree(TEMPLATE, folder, prune=TEMPLATE_SKIP)
+    template = env.template
+    total = copy_tree(template, folder, prune=TEMPLATE_SKIP)
 
-    for source, destination in EXTRA_TREES:
+    # The template's own vscode/ becomes .vscode, whichever template it is.
+    extra_trees = [(template / "vscode", ".vscode")] + [
+        tree for tree in EXTRA_TREES if tree[1] != ".vscode"]
+    for source, destination in extra_trees:
         if not source.is_dir():
             print(f"warning: {source} does not exist, skipping", file=sys.stderr)
             continue
@@ -328,32 +422,44 @@ def assemble(staging: Path, out_dir: Path) -> int:
         shutil.copy2(notebook, week1 / notebook.name)
         total += 1
 
-    lock = folder / "pixi.lock"
+    lock_name = env.loose[1]
+    lock = folder / lock_name
     if not lock.exists():
         print(
-            "warning: student-folder/pixi.lock is missing, so students will each\n"
+            f"warning: {template.name}/{lock_name} is missing, so students will each\n"
             "         solve the environment themselves (slow, and they may not all\n"
             "         get the same versions). Generate it with:\n"
-            "             pixi lock --manifest-path student-folder/pixi.toml",
+            f"             {env.lock_hint}",
             file=sys.stderr,
         )
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    archive = out_dir / f"{FOLDER_NAME}.zip"
+    check_contents(folder, env)
+    if is_preview(folder, env):
+        print(
+            f"note: {template.name}/pyproject.toml takes im-course-tools from git\n"
+            "      ([tool.uv.sources]), so this uv folder is a preview for testing\n"
+            "      and must not be given to students.",
+            file=sys.stderr,
+        )
+
+    site = env.site(out_dir)
+    site.mkdir(parents=True, exist_ok=True)
+    archive = site / f"{FOLDER_NAME}.zip"
     write_zip(archive, folder, FOLDER_NAME)
 
-    for name in PUBLISH_LOOSE:
+    for name in env.loose:
         source = folder / name
         if source.exists():
-            shutil.copy2(source, out_dir / name)
+            shutil.copy2(source, site / name)
 
-    published = publish_notebooks(out_dir)
-    projects = publish_projects(out_dir)
+    projects = publish_projects(site, env.project_dir)
 
     size = archive.stat().st_size / 1024
     print(f"Built {archive} ({total} files, {size:.0f} kB)")
-    print(f"Published {published} chapter notebooks to {out_dir / NOTEBOOK_DIR}")
-    print(f"Published {projects} project zips to {out_dir / PROJECT_DIR}")
+    if env.notebooks:
+        published = publish_notebooks(out_dir)
+        print(f"Published {published} chapter notebooks to {out_dir / NOTEBOOK_DIR}")
+    print(f"Published {projects} project zips to {site / env.project_dir}")
     return 0
 
 
@@ -363,10 +469,40 @@ def main() -> int:
         "--out",
         type=Path,
         default=DEFAULT_OUT,
-        help=f"where to write the zip (default: {DEFAULT_OUT})",
+        help=f"the site root to publish into (default: {DEFAULT_OUT})",
+    )
+    parser.add_argument(
+        "--env",
+        choices=sorted(ENVS),
+        default="pixi",
+        help="which course folder to build: pixi (today's, the default) or uv "
+             "(the next cohort's, published under uv/)",
+    )
+    parser.add_argument(
+        "--soft",
+        action="store_true",
+        help="report a failed build but exit 0, so that it cannot stop the rest "
+             "of a render (post-render uses this for the uv preview)",
     )
     args = parser.parse_args()
-    return build(args.out.resolve())
+    env = ENVS[args.env]
+    try:
+        code = build(args.out.resolve(), env)
+    except BuildProblem as problem:
+        print(f"error: {problem}", file=sys.stderr)
+        code = 1
+    except Exception as error:                      # noqa: BLE001
+        # Under --soft nothing may escape, not even a bug in this script: the
+        # render this runs inside also publishes the folder students use today.
+        if not args.soft:
+            raise
+        print(f"error: {type(error).__name__}: {error}", file=sys.stderr)
+        code = 1
+    if code and args.soft:
+        print(f"warning: the {env.name} course folder was not built; carrying on "
+              "because of --soft", file=sys.stderr)
+        return 0
+    return code
 
 
 if __name__ == "__main__":
