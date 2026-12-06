@@ -391,7 +391,7 @@ def check_contents(folder: Path, env: Env) -> None:
 
 
 def is_preview(folder: Path, env: Env) -> bool:
-    """Whether the uv folder still takes im-course-tools from git, not PyPI."""
+    """Whether the uv folder still takes im-course-tools from somewhere other than PyPI."""
     manifest = folder / "pyproject.toml"
     return (env.name == "uv" and manifest.is_file()
             and "[tool.uv.sources]" in manifest.read_text(encoding="utf-8"))
@@ -436,8 +436,8 @@ def assemble(staging: Path, out_dir: Path, env: Env = ENVS["pixi"]) -> int:
     check_contents(folder, env)
     if is_preview(folder, env):
         print(
-            f"note: {template.name}/pyproject.toml takes im-course-tools from git\n"
-            "      ([tool.uv.sources]), so this uv folder is a preview for testing\n"
+            f"note: {template.name}/pyproject.toml takes im-course-tools from outside\n"
+            "      PyPI ([tool.uv.sources]), so this uv folder is a preview for testing\n"
             "      and must not be given to students.",
             file=sys.stderr,
         )

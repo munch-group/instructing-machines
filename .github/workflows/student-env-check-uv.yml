@@ -69,12 +69,14 @@ jobs:
           powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
           "UV_BIN=$HOME\.local\bin\uv.exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
-      # While im-course-tools 0.2 comes from the `uv` branch, uv.lock pins a
-      # commit of it, so move the pin to the branch's latest commit first. This
-      # step goes when [tool.uv.sources] does.
-      - name: Follow the im-course-tools branch (pre-release only)
+      # If im-course-tools 0.2 is taken straight from its `uv` branch (a git
+      # source), uv.lock pins a commit of it, so move the pin to the branch's
+      # latest commit first. A preview wheel (a url source) is tested exactly
+      # as locked, which is what testers get. This step goes when
+      # [tool.uv.sources] does.
+      - name: Follow the im-course-tools branch (git source only)
         run: |
-          if grep -q '^\[tool.uv.sources\]' "$FOLDER/pyproject.toml"; then
+          if grep -q '^im-course-tools = { git' "$FOLDER/pyproject.toml"; then
             "$UV_BIN" lock --upgrade-package im-course-tools --directory "$FOLDER"
           fi
 

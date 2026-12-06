@@ -245,13 +245,15 @@ def precondition_problems(root: Path) -> list[str]:
     manifest = root / "student-folder-uv" / "pyproject.toml"
     if manifest.is_file() and "[tool.uv.sources]" in manifest.read_text(encoding="utf-8"):
         problems.append("student-folder-uv/pyproject.toml still takes im-course-tools from "
-                        "git ([tool.uv.sources]); remove it once 0.2.0 is on PyPI and run "
+                        "outside PyPI ([tool.uv.sources]); remove it once 0.2.0 is on PyPI and run "
                         "`uv lock --refresh-package im-course-tools`")
     lock = root / "student-folder-uv" / "uv.lock"
     if not lock.is_file():
         problems.append("student-folder-uv/uv.lock is missing")
-    elif "im-course-tools?branch" in lock.read_text(encoding="utf-8"):
-        problems.append("student-folder-uv/uv.lock still pins im-course-tools to git")
+    elif any(mark in lock.read_text(encoding="utf-8")
+             for mark in ("im-course-tools?branch", "releases/download/uv-preview")):
+        problems.append("student-folder-uv/uv.lock still pins im-course-tools to a "
+                        "preview (git or a uv-preview wheel), not PyPI")
 
     try:
         with urllib.request.urlopen("https://pypi.org/pypi/im-course-tools/json",

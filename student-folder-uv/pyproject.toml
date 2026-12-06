@@ -53,11 +53,21 @@ required-environments = [
     "sys_platform == 'linux' and platform_machine == 'x86_64'",
 ]
 
-# PRE-RELEASE ONLY. im-course-tools 0.2 is not on PyPI yet, so it comes from the
-# `uv` branch of its repository. Delete this block once 0.2.0 is released, then
-# run `uv lock --refresh-package im-course-tools`. A student's fresh machine
-# has no git, so no student may get a folder with this block in it. Until then
-# the uv zip is a preview: the build script says so every time it builds it,
-# and the swap-day script refuses to run while this block is here.
+# PRE-RELEASE ONLY. im-course-tools 0.2 is not on PyPI yet, so it comes from a
+# wheel of its `uv` branch attached to a GitHub pre-release (uv-preview1). It
+# is a wheel and not the git branch because a fresh machine has no git: uv
+# needs the git program for a git source, and on a Mac asking for it pops up
+# the developer-tools installer the setup chapter says to cancel. The wheel's
+# version, 0.2.0+preview1, can never be uploaded to PyPI.
+#
+# The lock records the wheel's hash, so never replace the file on the release.
+# For a newer build of the branch, make uv-preview2 (see "im-course-tools
+# during testing" in docs/planning/uv-migration-plan.md), change the URL, and
+# run `uv lock --upgrade-package im-course-tools`.
+#
+# Delete this block once 0.2.0 is released, then run
+# `uv lock --refresh-package im-course-tools`. Until then the uv zip is a
+# preview: the build script says so every time it builds it, and the
+# swap-day script refuses to run while this block is here.
 [tool.uv.sources]
-im-course-tools = { git = "https://github.com/munch-group/im-course-tools", branch = "uv" }
+im-course-tools = { url = "https://github.com/munch-group/im-course-tools/releases/download/uv-preview1/im_course_tools-0.2.0%2Bpreview1-py3-none-any.whl" }

@@ -119,14 +119,28 @@ The uv work lands on `main`, but nothing a current student uses reads it.
   `scripts/hooks/pre-commit`) get a mode flag, `--kernelspec named|absent`,
   defaulting to `named`, so nothing changes on main until the swap flips it.
 - **im-course-tools during testing.** `student-folder-uv/pyproject.toml`
-  takes im-course-tools from the `uv` branch through `[tool.uv.sources]`.
-  `uv.lock` pins one commit, so CI runs `uv lock --upgrade-package
-  im-course-tools` before testing. While that block is there, the build calls
-  the uv zip a preview. Fresh-machine hand tests cannot use a git source
-  (fresh Windows has no git; on a Mac it triggers the Xcode CLT dialog), so
-  they use a TestPyPI pre-release or a wheel URL. After tagging 0.2.0:
-  drop the sources block, run `uv lock --refresh-package im-course-tools`, and
-  confirm CI is green.
+  takes im-course-tools through `[tool.uv.sources]` from a wheel of the `uv`
+  branch attached to a GitHub pre-release of im-course-tools, `uv-preview1`
+  (built from 05d9d78, version `0.2.0+preview1`). It was first a git source
+  on the branch, but a fresh machine cannot build that: uv needs the git
+  program for a git source (checked 2026-12-06: `Git executable not found`
+  with git off PATH), fresh Windows has none, and on a Mac `/usr/bin/git` is
+  the stub that opens the developer-tools dialog. The wheel URL builds with no
+  git, and a `+local` version can never be uploaded to PyPI by accident. The
+  tag matches neither release workflow's `v…` patterns, so creating it
+  publishes nothing.
+  To ship a newer build of the branch: in a worktree of the `uv` branch, set
+  `version = "0.2.0+previewN"` (uncommitted), `uv build --wheel`, then
+  `gh release create uv-previewN --repo munch-group/im-course-tools --target
+  <sha> --prerelease --latest=false <wheel>`, change the URL in
+  `pyproject.toml` and run `uv lock --upgrade-package im-course-tools`.
+  Never replace the wheel on an existing release: the lock records its hash.
+  A tester runs step 6 as `uvx --from <wheel URL> im retire-pixi`, because
+  `im-course-tools@latest` on PyPI is still 0.1.x. While the block is there,
+  the build calls the uv zip a preview, CI tests the folder exactly as
+  locked, and the swap script refuses to run. After tagging 0.2.0: drop the
+  sources block, run `uv lock --refresh-package im-course-tools`, confirm CI is
+  green, and delete the `uv-preview*` releases and tags.
 - **Never run `im update`, `im doctor` or `im retire-pixi` from a uv folder
   on the author's own machine without a throwaway `HOME`.** They edit the real
   VS Code user settings and extensions, exactly as they would on a student's
@@ -745,7 +759,8 @@ mention pixi (test_doctor 71, test_cli 19, test_release 9, test_editor 2).
 - The uv CI workflow is green on all four OSes, from the built zip.
 - **By hand**, on fresh Mac and Windows machines (or a fresh VS Code with
   `--user-data-dir` and `--extensions-dir`), following the chapter in its own
-  order, with a TestPyPI/wheel im-course-tools. Checks:
+  order, with the preview zip as the site publishes it (im-course-tools from
+  the `uv-preview` wheel, see "im-course-tools during testing"). Checks:
   - step 5's full-path sync works straight after the installer;
   - VS Code picks `.venv` on first open, with no "Create environment" offer;
   - the recommended extensions install, and their walkthroughs do not steer
@@ -838,6 +853,15 @@ Later on 2026-12-06:
 - `add_vscode_python_envs_setting.py` is kept as is. It configures the
   author's own VS Code for the author's pixi environments, not the student
   folder.
+- `scripts/uv_swap.py` holds the swap. Its rehearsal mode
+  (`--rehearse`) has passed in a throwaway worktree.
+- im-course-tools for testing now comes from the `uv-preview1` wheel and not
+  from git, after a build of the preview folder failed with git off PATH.
+  The same folder, rebuilt from an empty cache with no git, installs im
+  0.2.0+preview1, and `uvx --from <wheel URL> im retire-pixi` runs. No PyPI
+  release candidate was made. A PyPI rc would need the requirement widened
+  to `>=0.2.0rc1`, would stay on PyPI permanently, and `@latest` would still
+  ignore it.
 
 ## Decisions log
 
