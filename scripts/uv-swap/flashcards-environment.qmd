@@ -1,0 +1,228 @@
+<!-- Week 1 :: uv and the course environment ----------------------- -->
+
+## uv
+
+::: {.flashcard-front}
+What does uv do for you?
+:::
+::: {.flashcard-back}
+It installs Python for you along with every package the course needs, from the list in the course folder's `pyproject.toml`.
+:::
+
+## Your own Python
+
+::: {.flashcard-front}
+Where do the packages you use in this course actually live?
+:::
+::: {.flashcard-back}
+In a hidden `.venv` folder inside the course folder, which `uv sync` builds.
+
+So it cannot collide with a Python you install next year, and if it ties itself in a knot, deleting `.venv` and running `uv sync` again builds a fresh one.
+:::
+
+## Installing uv on a Mac
+
+::: {.flashcard-front}
+How do you install uv on a Mac?
+:::
+::: {.flashcard-back}
+Paste this into the Terminal and press Enter:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+:::
+
+## Installing uv on Windows
+
+::: {.flashcard-front}
+How do you install uv on Windows?
+:::
+::: {.flashcard-back}
+Paste this into PowerShell and press Enter:
+
+```txt
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+:::
+
+## The full path
+
+::: {.flashcard-front}
+Why does the setup run uv by its full path, `~/.local/bin/uv`, right after installing it?
+:::
+::: {.flashcard-back}
+A terminal reads the list of places to find programs once, when it starts, and never looks again. The terminal you installed uv from does not know where uv is, but the full path needs no looking up.
+:::
+
+## Command not found
+
+::: {.flashcard-front}
+The terminal says `command not found: im`, or that `python` is the wrong one. What is the fix?
+:::
+::: {.flashcard-back}
+Use the terminal inside VS Code (`Terminal → New Terminal`), with the course folder open. That terminal activates the course environment for you, which is what puts `im` and the course's `python` within reach.
+:::
+
+## Checking uv
+
+::: {.flashcard-front}
+How do you check that uv itself installed correctly?
+:::
+::: {.flashcard-back}
+```txt
+> uv --version
+uv 0.13.0
+```
+
+A different version number is fine.
+:::
+
+## uv sync
+
+::: {.flashcard-front}
+What does `uv sync --directory ~/instructing-machines` do?
+:::
+::: {.flashcard-back}
+It reads the course folder's `pyproject.toml` and `uv.lock` and builds the course environment in a hidden `.venv` folder inside it. `--directory` names the folder, so it works wherever your terminal happens to be.
+:::
+
+## Is it ready?
+
+::: {.flashcard-front}
+How do you find out that the course setup works?
+:::
+::: {.flashcard-back}
+Open `widget-check.ipynb` in VS Code and Run All: every widget should appear. Then run `im doctor` in VS Code's terminal: it should say that nothing looks wrong.
+:::
+
+## Getting a notebook
+
+::: {.flashcard-front}
+How do you fetch the notebook for a chapter from the terminal?
+:::
+::: {.flashcard-back}
+```txt
+> im get iteration
+```
+
+Run it without a name to see what you can ask for. If you already have a notebook of that name, yours is untouched and the fresh copy arrives beside it as `iteration-2.ipynb`.
+:::
+
+## Where the course folder goes
+
+::: {.flashcard-front}
+Where should the course folder live, and where must it not?
+:::
+::: {.flashcard-back}
+Where the setup puts it: your home folder on a Mac, `C:\instructing-machines` on Windows.
+
+Not in OneDrive or iCloud Drive: they sync files in and out from under Python and produce errors nobody can explain.
+:::
+
+## Moving the course folder
+
+::: {.flashcard-front}
+You moved the course folder, and now nothing in it runs. What is the fix?
+:::
+::: {.flashcard-back}
+The environment remembers where it was built. Delete the `.venv` folder inside the course folder, then run `uv sync` in the folder's new place.
+:::
+
+## Red text during setup
+
+::: {.flashcard-front}
+`uv sync` printed red text you do not understand. What do you do?
+:::
+::: {.flashcard-back}
+Run the diagnose script in the course folder (`diagnose.sh` on a Mac, `diagnose.ps1` on Windows) and send the report it writes to your teaching assistant.
+:::
+
+<!-- Week 1 :: VS Code -------------------------------------------- -->
+
+## The editor
+
+::: {.flashcard-front}
+Why write code in VS Code rather than in Word?
+:::
+::: {.flashcard-back}
+A text editor saves only the characters you type. Word silently saves margins, boldface, headers and the rest.
+
+With VS Code, what you type is exactly what is in the file.
+:::
+
+## Starting VS Code
+
+::: {.flashcard-front}
+In VS Code, do you open the course *folder* or a *file* inside it? Why does it matter?
+:::
+::: {.flashcard-back}
+The folder, with File → Open Folder.
+
+The course folder carries a settings file telling VS Code to use the course environment in `.venv`, and VS Code only reads it when the folder is what you opened.
+:::
+
+## The three extensions
+
+::: {.flashcard-front}
+Which three VS Code extensions does the course folder need?
+:::
+::: {.flashcard-back}
+- `ms-python.python` for Python support
+- `ms-toolsai.jupyter` for notebook support
+- `quarto.quarto` for the colored boxes in the notes
+
+VS Code offers to install them when you open the folder. Say yes.
+:::
+
+## Missing the notification
+
+::: {.flashcard-front}
+You clicked away the "install recommended extensions" notification. Now what?
+:::
+::: {.flashcard-back}
+Open the Extensions panel on the left, search for `@recommended`, and install everything it lists.
+:::
+
+## The command palette
+
+::: {.flashcard-front}
+How do you open the command palette, and what is it good for?
+:::
+::: {.flashcard-back}
+`Ctrl+Shift+P`, or `Cmd+Shift+P` on a Mac.
+
+Typing part of a command name shows the command along with whatever keyboard shortcut your copy of VS Code has given it, which is the reliable way to answer any shortcut question.
+:::
+
+## No kernel offered
+
+::: {.flashcard-front}
+VS Code will not offer the right kernel for a notebook. What do you check?
+:::
+::: {.flashcard-back}
+That you opened the folder rather than a file, that `uv sync` finished (there is a `.venv` folder), and that the Python and Jupyter extensions are installed.
+
+Then run `Developer: Reload Window` from the command palette.
+:::
+
+## The right kernel
+
+::: {.flashcard-front}
+Which kernel should a course notebook be running, and how do you choose it?
+:::
+::: {.flashcard-back}
+The course environment, `.venv`. Click the kernel name at the top right of the notebook, choose "Python Environments...", and then the starred `.venv`.
+
+VS Code remembers the choice for the other notebooks in the folder.
+:::
+
+## A blank widget
+
+::: {.flashcard-front}
+A widget shows as blank space, or as raw text. What has gone wrong?
+:::
+::: {.flashcard-back}
+Usually the notebook is running on the wrong Python. Click the kernel name at the top right and choose the starred `.venv`. If that is already chosen, run `widget-check.ipynb`, which finds out which part is at fault.
+:::
+

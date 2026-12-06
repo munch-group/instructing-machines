@@ -1,0 +1,148 @@
+on:
+  push:
+    branches:
+      - main
+
+name: Render and Publish
+
+# you need these permissions to publish to GitHub pages
+permissions: 
+    contents: write
+    pages: write
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    # One profile for the whole job. Quarto merges docs/_quarto.yml with
+    # docs/_quarto-<profile>.yml, and the chapter list may sit in either; the
+    # scripts below find whichever holds it, from the same QUARTO_PROFILE Quarto
+    # reads (scripts/quarto_profile.py). So the badge check, the notebook clean,
+    # the render and the publish cannot disagree about which book is built.
+    env:
+      QUARTO_PROFILE: default
+      # The passphrase pagecrypt.py locks the TA book with, read from the
+      # environment by scripts/pagecrypt.py so that it is not committed to a
+      # public repository. Set it once with
+      #     gh secret set PAGECRYPT_PASSPHRASE
+      # If the secret is missing the render fails at the post-render step
+      # rather than publishing the TA pages unlocked, which is the point.
+      PAGECRYPT_PASSPHRASE: ${{ secrets.PAGECRYPT_PASSPHRASE }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Build the course environment
+        # Build the book with the same environment the students install, so
+        # a chapter that renders here is a chapter that runs on their laptop:
+        # student-folder/pyproject.toml and its uv.lock, exactly as locked.
+        # Its .venv goes first on PATH for the steps below, so Quarto's
+        # jupyter engine executes notebooks with the course Python rather
+        # than with whatever python the runner happens to ship.
+        run: |
+          uv sync --locked --directory student-folder
+          echo "$GITHUB_WORKSPACE/student-folder/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Check the course environment
+        # A wrong or half-installed environment otherwise shows up much later
+        # as a confusing ImportError in the middle of a chapter.
+        run: |
+          which python
+          python -c "import sys, steps_widget, puzzle_widget, codelens_widget, turtle_widget, sandbox_widget, iplot_widget, im_pytest, pandas, seaborn; print('Everything is installed. Python', sys.version.split()[0])"
+          jupyter --version
+
+      - name: The python3 kernel is the course environment's
+        # The uv course registers no kernel of its own and no notebook names
+        # one, so docs/python/course-tools.ipynb, the one notebook Quarto
+        # executes at render time, runs on the default python3 kernelspec.
+        # That has to be ipykernel's own, inside student-folder/.venv, or the
+        # widget demo renders from some other Python.
+        run: |
+          jupyter kernelspec list
+          python scripts/check_env_kernel.py --kernel python3
+
+      - name: Fetch the frozen pixi course files
+        # Students on a pixi-era folder still run an `im` that reads the old
+        # paths. scripts/restore_pixi_final.py, run from post-render, copies
+        # these into the book on every render. See that script.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download pixi-final --dir docs/_pixi-final
+
+      # - uses: r-lib/actions/setup-r@v2
+      # - uses: r-lib/actions/setup-r-dependencies@v2
+      #   with:
+      #     packages: |
+      #       any::downloadthis
+      #     # extra-packages: |
+      #     #   any::downloadthis
+
+      - name: Check the AI role ladder
+        # The course licenses the assistant in five escalating roles, and no
+        # exercise may license a role before the chapter that teaches it.
+        # This walks the profile's chapter list in render order and fails on
+        # that arrives too early, so the ladder cannot silently bend again.
+        run: python3 scripts/check-badge-order.py --census
+
+      - name: Check notebook kernel metadata
+        # Every notebook here is also a download, and a downloaded notebook is
+        # opened in a VS Code that has never seen it. With nothing remembered
+        # and no environment selected yet, `metadata.kernelspec` is the only
+        # thing VS Code has to go on — and nbconvert rewrites it with the name
+        # of whichever machine last executed the notebook. In the uv course no
+        # notebook may name a kernel at all, so that VS Code runs it on the
+        # folder's .venv. This fails the publish if any of them names one.
+        run: python3 scripts/check_notebook_kernels.py
+
+      - name: Execute and verify every notebook
+        # Quarto never executes at render time (execute: enabled: false in
+        # docs/_quarto.yml) — the website and the download are meant to show
+        # the same unexecuted notebook a student opens, not one with the
+        # answer already sitting in an output cell. This is therefore the
+        # only place a broken cell gets caught before publish. It also
+        # re-strips output/widget-state metadata, so a contributor who forgot
+        # to run scripts/clean_notebooks.py locally doesn't publish a diff
+        # with baked-in answers — though the fix belongs in their commit, not
+        # in this CI run, since nothing here gets committed back.
+        run: python3 scripts/clean_notebooks.py
+
+      - name: Install rsvg-convert
+        # The book's figures include SVGs (docs/ai/images/fig-*.svg), and the
+        # PDF book embeds them by rasterizing through rsvg-convert. TinyTeX
+        # manages TeX packages, not general system binaries, so it does not
+        # provide this; without it the PDF build fails with "Could not
+        # convert a SVG to a PDF for output" during `quarto publish` below,
+        # which renders every format the active profile declares, not just HTML.
+        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          # To install LaTeX to build PDF book
+          tinytex: true
+          # uncomment below and fill to pin a version
+          # version: SPECIFIC-QUARTO-VERSION-HERE
+
+      - name: Render Quarto Project - default profile
+        uses: quarto-dev/quarto-actions/render@v2
+        with:
+          path: docs
+          to: html
+
+      - name: Publish to GitHub Pages
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+          path: docs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # this secret is always available for github actions
+
+    permissions:
+      contents: write        
+#     pages: write

@@ -141,7 +141,9 @@ function Write-Report {
     }
     try {
         $sac = Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy" -ErrorAction Stop
-        "Smart App Control: $($sac.VerifiedAndReputablePolicyState) (0 off, 1 on, 2 evaluation)"
+        $state = $sac.VerifiedAndReputablePolicyState
+        if ($null -eq $state) { $state = "not set" }
+        "Smart App Control: $state (0 off, 1 on, 2 evaluation)"
     } catch {
         "Smart App Control: (not present)"
     }
