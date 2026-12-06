@@ -145,14 +145,18 @@ def course_folders():
     found = []
 
     def is_course(path):
-        manifest = path / "pixi.toml"
-        try:
-            if not manifest.is_file():
-                return False
-            text = manifest.read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            return False
-        return 'name = "instructing-machines"' in text
+        # pyproject.toml for the uv course folder, pixi.toml for the pixi one.
+        for name in ("pyproject.toml", "pixi.toml"):
+            manifest = path / name
+            try:
+                if not manifest.is_file():
+                    continue
+                text = manifest.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if 'name = "instructing-machines"' in text:
+                return True
+        return False
 
     for parent in [Path.cwd(), *Path.cwd().parents]:
         if is_course(parent) and parent not in found:
@@ -198,9 +202,23 @@ def course_folders():
 
 
 def environment_prefix(folder):
-    """The Python environment pixi built inside a course folder, if it is there."""
-    prefix = folder / ".pixi" / "envs" / "default"
-    return prefix if prefix.is_dir() else None
+    """The Python environment inside a course folder, if it is there: .venv for
+    the uv course folder, .pixi/envs/default for the pixi one."""
+    for prefix in (folder / ".venv", folder / ".pixi" / "envs" / "default"):
+        if prefix.is_dir():
+            return prefix
+    return None
+
+
+def uses_uv(folder):
+    """Whether a course folder is the uv kind, which decides the repair advice."""
+    return (folder / "pyproject.toml").is_file() and not (folder / "pixi.toml").is_file()
+
+
+def rebuild_advice(folder):
+    if uses_uv(folder):
+        return "Run `uv sync` there (or `im update`)"
+    return "Run `pixi install` and then `pixi run check` there"
 
 
 def anywidget_version(prefix):
@@ -362,7 +380,8 @@ def main():
     folders = course_folders()
     if not folders:
         say("No course folder found. Run this script from inside the course")
-        say("folder -- the one with pixi.toml in it -- and try again.")
+        say("folder -- the one with pyproject.toml (or pixi.toml) in it -- and")
+        say("try again.")
         say()
         say("Nothing else below can be checked without it.")
         write_report()
@@ -466,7 +485,7 @@ def main():
     say("This is what the fix makes VS Code use instead of downloading.")
     say()
     if prefix is None:
-        say(f"  No environment in {working}. Run `pixi install` there.")
+        say(f"  No environment in {working}. {rebuild_advice(working)}.")
         verdicts["local_copy"] = False
     else:
         local = prefix / "share" / "jupyter" / "nbextensions" / "anywidget" / "index.js"
@@ -619,7 +638,7 @@ def main():
     if verdicts.get("local_copy") is False:
         conclusions.append(
             "The copy in the environment is missing, so the fix has nothing to "
-            "fall back on. Run `pixi install` and then `pixi run check`.")
+            f"fall back on. {rebuild_advice(working)}.")
 
     for index, text in enumerate(conclusions, start=1):
         say()

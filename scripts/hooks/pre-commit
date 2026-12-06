@@ -34,6 +34,10 @@ clean_notebooks.py before the render — so a chapter committed with output only
 means the repository disagrees with the website, and a "predict, then run"
 exercise arrives with the answer already sitting under it.
 
+Which rule it applies, the course kernel named (pixi) or no kernel at all (uv),
+is check_notebook_kernels.py's: set IM_KERNELSPEC=absent to commit by the uv
+rule before the swap makes it the default.
+
 What it does not do is execute anything. ``pixi run clean-notebooks`` runs all
 43 chapters through a kernel and takes over two minutes; that is the gate that
 catches a broken cell, and it stays a thing you run before pushing, not
@@ -176,8 +180,10 @@ def kernel_only(staged: list[str], tree: Path) -> int:
     print("is not on this python, so the hook cannot repair them here:", file=sys.stderr)
     for name, problems in drifted:
         print(f"  {name}: {'; '.join(problems)}", file=sys.stderr)
+    from check_notebook_kernels import kernelspec_mode
+    flag = " --kernelspec absent" if kernelspec_mode() == "absent" else ""
     print("Fix them in the project environment, then commit again:", file=sys.stderr)
-    print("    pixi run python3 scripts/check_notebook_kernels.py --fix", file=sys.stderr)
+    print(f"    pixi run python3 scripts/check_notebook_kernels.py{flag} --fix", file=sys.stderr)
     return 1
 
 

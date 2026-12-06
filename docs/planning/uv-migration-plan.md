@@ -820,6 +820,25 @@ mention pixi (test_doctor 71, test_cli 19, test_release 9, test_editor 2).
   `pixi-final` release (all swap-day), plus the ports listed under "Also
   port".
 
+Later on 2026-12-06:
+
+- The kernelspec rule is one switch in `check_notebook_kernels.py`
+  (`DEFAULT_KERNELSPEC_MODE`, `named` until the swap). `--kernelspec
+  named|absent` on it and on `clean_notebooks.py`, or `IM_KERNELSPEC` for the
+  pre-commit hook, overrides it. In `absent` mode all 39 published notebooks
+  are flagged today. Stripping them is part of the swap commit.
+- `check_env_kernel.py --kernel python3` checks the uv folder's kernel. It
+  handles the bare `python` in ipykernel's argv, and the fact that a venv's
+  python is a symlink. The uv CI runs it.
+- `vscode_kernel_smoketest.sh --uv` tests the uv folder in a throwaway VS
+  Code profile. With `--no-quarto` it starts VS Code with every folder holding
+  a `quarto` program taken off PATH, which is how decision 6 can be tested on
+  the author's machine.
+- `widget_doctor.py` recognizes both kinds of course folder.
+- `add_vscode_python_envs_setting.py` is kept as is. It configures the
+  author's own VS Code for the author's pixi environments, not the student
+  folder.
+
 ## Decisions log
 
 - 2026-12-06, revision 6: the book repo's long-lived `uv` branch is replaced

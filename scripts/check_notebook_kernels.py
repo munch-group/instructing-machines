@@ -41,6 +41,11 @@ the running interpreter's patch version into every notebook it executes, so it
 drifts the moment the environment is rebuilt, and it is one more hint VS Code
 can weigh against a perfectly good environment.
 
+All of the above is the pixi course. The uv course registers no kernel and
+runs every notebook on the folder's .venv, so there the rule is the opposite:
+no published notebook may name a kernel at all. ``--kernelspec absent`` (or
+``IM_KERNELSPEC=absent``) switches to that rule; see KERNELSPEC_MODES below.
+
 Run it read-only, which is what CI does::
 
     python3 scripts/check_notebook_kernels.py
@@ -65,6 +70,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -84,6 +90,33 @@ CANONICAL_KERNELSPEC = {
     "language": "python",
     "name": "instructing-machines",
 }
+
+# Which of the two rules is in force. "named" is the pixi course's: every
+# published notebook names CANONICAL_KERNELSPEC. "absent" is the uv course's:
+# no published notebook names a kernel at all, because the uv folder registers
+# no kernel of its own and VS Code is meant to run every notebook on the
+# folder's .venv, which it picks from the folder's settings rather than from
+# the file. A notebook naming "instructing-machines" there would point VS Code
+# at a kernel no uv student has. VS Code writes a kernelspec back into a
+# notebook on every save, so "absent" is checked and stripped, not just
+# assumed.
+#
+# On swap day the default flips to "absent" (see "Swap-day checklist" in
+# docs/planning/uv-migration-plan.md). Until then the uv rule can be tried with
+# `--kernelspec absent`, or IM_KERNELSPEC=absent for the scripts that import
+# this module (clean_notebooks.py and the pre-commit hook).
+KERNELSPEC_MODES = ("named", "absent")
+DEFAULT_KERNELSPEC_MODE = "named"
+
+
+def kernelspec_mode() -> str:
+    """The rule in force: IM_KERNELSPEC if set, else the default."""
+    mode = os.environ.get("IM_KERNELSPEC", DEFAULT_KERNELSPEC_MODE)
+    if mode not in KERNELSPEC_MODES:
+        raise SystemExit(f"IM_KERNELSPEC must be one of {', '.join(KERNELSPEC_MODES)}, "
+                         f"not {mode!r}")
+    return mode
+
 
 # Dropped from language_info wherever it appears. nbconvert stamps the running
 # interpreter's version on every execute, so this drifts on its own every time
@@ -148,7 +181,11 @@ def drift(notebook: dict) -> list[str]:
     metadata = notebook.get("metadata", {})
 
     kernelspec = metadata.get("kernelspec")
-    if kernelspec != CANONICAL_KERNELSPEC:
+    if kernelspec_mode() == "absent":
+        if kernelspec is not None:
+            name = kernelspec.get("display_name", "?") if isinstance(kernelspec, dict) else "?"
+            problems.append(f'names a kernel ("{name}"), and the uv course names none')
+    elif kernelspec != CANONICAL_KERNELSPEC:
         if kernelspec is None:
             problems.append("no kernelspec at all")
         else:
@@ -173,7 +210,10 @@ def normalize(notebook) -> bool:
     changed = False
     metadata = notebook.setdefault("metadata", {})
 
-    if metadata.get("kernelspec") != CANONICAL_KERNELSPEC:
+    if kernelspec_mode() == "absent":
+        if metadata.pop("kernelspec", None) is not None:
+            changed = True
+    elif metadata.get("kernelspec") != CANONICAL_KERNELSPEC:
         metadata["kernelspec"] = dict(CANONICAL_KERNELSPEC)
         changed = True
 
@@ -197,11 +237,28 @@ def fix(path: Path) -> bool:
     return True
 
 
+def add_kernelspec_option(parser: argparse.ArgumentParser) -> None:
+    """`--kernelspec named|absent`, shared with clean_notebooks.py."""
+    parser.add_argument("--kernelspec", choices=KERNELSPEC_MODES, default=None,
+                        help="which rule to enforce: named (the pixi course, the "
+                             "default until the swap) or absent (the uv course); "
+                             "overrides IM_KERNELSPEC")
+
+
+def apply_kernelspec_option(args: argparse.Namespace) -> None:
+    """Make --kernelspec the rule for this process and anything it starts."""
+    if args.kernelspec:
+        os.environ["IM_KERNELSPEC"] = args.kernelspec
+    kernelspec_mode()           # fail early on a bad IM_KERNELSPEC
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fix", action="store_true",
                         help="rewrite the drifted notebooks instead of reporting them")
+    add_kernelspec_option(parser)
     args = parser.parse_args()
+    apply_kernelspec_option(args)
 
     paths = published_notebooks()
     if not paths:
@@ -221,18 +278,26 @@ def main() -> int:
         else:
             print(f"{relative}: {'; '.join(problems)}", file=sys.stderr)
 
+    absent = kernelspec_mode() == "absent"
     if not drifted:
-        print(f"{len(paths)} notebook(s) checked, all naming the course kernel.")
+        rule = "naming no kernel" if absent else "naming the course kernel"
+        print(f"{len(paths)} notebook(s) checked, all {rule}.")
         return 0
 
     if args.fix:
         print(f"\n{drifted} of {len(paths)} notebook(s) normalized.")
         return 0
 
-    print(f"\n{drifted} of {len(paths)} notebook(s) do not name the course kernel,\n"
-          "so VS Code will not suggest it when a student opens them. Fix with:\n"
-          "    python3 scripts/check_notebook_kernels.py --fix",
-          file=sys.stderr)
+    if absent:
+        print(f"\n{drifted} of {len(paths)} notebook(s) name a kernel, which in the uv\n"
+              "course points VS Code away from the folder's .venv. Fix with:\n"
+              "    python3 scripts/check_notebook_kernels.py --kernelspec absent --fix",
+              file=sys.stderr)
+    else:
+        print(f"\n{drifted} of {len(paths)} notebook(s) do not name the course kernel,\n"
+              "so VS Code will not suggest it when a student opens them. Fix with:\n"
+              "    python3 scripts/check_notebook_kernels.py --fix",
+              file=sys.stderr)
     return 1
 
 

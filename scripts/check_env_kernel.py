@@ -26,12 +26,24 @@ Three things can go wrong, and all three have:
   relocatable: the kernelspec stores an absolute path, so moving the folder
   leaves a kernel that VS Code still lists and that dies the moment it starts.
 
+The uv course folder registers no kernel of its own: notebooks run on
+ipykernel's ``python3`` kernelspec inside the folder's ``.venv``. Check that
+one with::
+
+    uv run --directory student-folder-uv python scripts/check_env_kernel.py --kernel python3
+
+Its ``argv`` starts with a bare ``python``, which jupyter replaces with its own
+interpreter at launch, so the interpreter checked is this one. In a uv venv
+that is a symlink into uv's store of Pythons, so "inside this environment" is
+judged by the folder the link sits in, not by where it points.
+
 Exit status is 0 when the kernel is present, inside this environment, and
 runnable, and 1 with an explanation otherwise.
 """
 
 from __future__ import annotations
 
+import argparse
 import subprocess
 import sys
 import sysconfig
@@ -50,7 +62,31 @@ def fail(message: str, *details: str) -> int:
     return 1
 
 
+# What jupyter_client replaces with its own interpreter when a kernelspec's
+# argv starts with it (KernelManager.format_kernel_cmd).
+BARE_PYTHONS = {"python", f"python{sys.version_info[0]}",
+                f"python{sys.version_info[0]}.{sys.version_info[1]}"}
+
+
+def inside(path: Path, prefix: Path) -> bool:
+    """Whether an interpreter belongs to the environment at prefix.
+
+    Judged by the folder it sits in, resolved, rather than by the file itself
+    resolved: a venv's python is a symlink to the base interpreter, and
+    following it would always land outside the venv.
+    """
+    return path.parent.resolve().is_relative_to(prefix)
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--kernel", default=KERNEL_NAME,
+                        help=f"the kernelspec to check (default {KERNEL_NAME!r}, "
+                             "the pixi course's; the uv course's is 'python3')")
+    args = parser.parse_args()
+    kernel = args.kernel
+    uv = kernel != KERNEL_NAME
+
     prefix = Path(sys.prefix).resolve()
     print(f"environment: {prefix}")
     print(f"python:      {sys.version.split()[0]}")
@@ -61,19 +97,24 @@ def main() -> int:
         return fail("jupyter_client is not importable in this environment", str(error))
 
     specs = KernelSpecManager().get_all_specs()
-    if KERNEL_NAME not in specs:
+    if kernel not in specs:
+        how = (["ipykernel installs it; rebuild the environment with `uv sync`"]
+               if uv else
+               ["register it by running, in the course folder:",
+                "    pixi run kernel        (or `pixi run check`, which does it too)"])
         return fail(
-            f"the environment exposes no kernelspec named {KERNEL_NAME!r}",
+            f"the environment exposes no kernelspec named {kernel!r}",
             f"it has: {', '.join(sorted(specs)) or '(nothing)'}",
-            "register it by running, in the course folder:",
-            "    pixi run kernel        (or `pixi run check`, which does it too)",
+            *how,
             "it should land in",
-            f"{prefix / 'share' / 'jupyter' / 'kernels' / KERNEL_NAME}",
+            f"{prefix / 'share' / 'jupyter' / 'kernels' / kernel}",
         )
 
-    spec = specs[KERNEL_NAME]["spec"]
-    resource_dir = Path(specs[KERNEL_NAME]["resource_dir"]).resolve()
+    spec = specs[kernel]["spec"]
+    resource_dir = Path(specs[kernel]["resource_dir"]).resolve()
     interpreter = Path(spec["argv"][0])
+    if spec["argv"][0] in BARE_PYTHONS:
+        interpreter = Path(sys.executable)
     print(f"kernelspec:  {resource_dir}")
     print(f"argv[0]:     {interpreter}")
 
@@ -90,19 +131,22 @@ def main() -> int:
     # The symptom of a folder moved after `pixi install`: VS Code still lists
     # the kernel, and it dies on start.
     if not interpreter.exists():
+        again = (["a venv is not relocatable: if this folder was moved or renamed,",
+                  "delete .venv and run `uv sync` again"] if uv else
+                 ["a pixi environment is not relocatable — if this folder was moved",
+                  "or renamed after `pixi install`, run `pixi install` again"])
         return fail(
             "the kernelspec points at an interpreter that does not exist",
             f"{interpreter}",
-            "a pixi environment is not relocatable — if this folder was moved",
-            "or renamed after `pixi install`, run `pixi install` again",
+            *again,
         )
 
     # Same trap, one step subtler: the path exists but belongs to a different
     # environment that happens to sit where this one used to.
-    if not interpreter.resolve().is_relative_to(prefix):
+    if not inside(interpreter, prefix):
         return fail(
             "the kernelspec points outside this environment",
-            f"{interpreter.resolve()} is not under {prefix}",
+            f"{interpreter.parent.resolve()} is not under {prefix}",
         )
 
     # Everything above is a file on disk saying the kernel should work. This is
@@ -119,7 +163,7 @@ def main() -> int:
         )
 
     print(f"platform:    {sysconfig.get_platform()}")
-    print(f"\nOK: {KERNEL_NAME!r} is registered in this environment and starts.")
+    print(f"\nOK: {kernel!r} is registered in this environment and starts.")
     return 0
 
 

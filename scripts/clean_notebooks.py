@@ -73,6 +73,7 @@ import nbformat
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from quarto_profile import quarto_config  # noqa: E402
 from check_notebook_kernels import normalize as normalize_kernel  # noqa: E402
+from check_notebook_kernels import add_kernelspec_option, apply_kernelspec_option  # noqa: E402
 
 CHAPTER = re.compile(r"^\s*-\s+(?!part:)([\w./-]+\.ipynb)(?:\s+#.*)?\s*$")
 
@@ -175,7 +176,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=DEFAULT_WORKERS,
                         help=f"notebooks to execute concurrently (default {DEFAULT_WORKERS})")
+    add_kernelspec_option(parser)
     args = parser.parse_args()
+    # Set in the environment before the workers start, so each of them
+    # normalizes by the same rule.
+    apply_kernelspec_option(args)
 
     docs = Path(__file__).resolve().parent.parent / "docs"
     quarto_yml = quarto_config(docs)

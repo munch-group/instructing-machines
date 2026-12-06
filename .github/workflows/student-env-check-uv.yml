@@ -17,6 +17,7 @@ on:
     paths:
       - "student-folder-uv/**"
       - "scripts/build_student_folder.py"
+      - "scripts/check_env_kernel.py"
       - ".github/workflows/student-env-check-uv.yml"
 
 jobs:
@@ -83,6 +84,13 @@ jobs:
           "$UV_BIN" sync --locked --directory "$FOLDER"
           test -d "$FOLDER/.venv"
           grep -q 'prompt = instructing-machines' "$FOLDER/.venv/pyvenv.cfg"
+
+      # What a notebook runs on: ipykernel's python3 kernelspec inside .venv,
+      # resolving to this environment's own interpreter, and able to start.
+      - name: The environment's python3 kernel is this .venv's
+        run: |
+          cd "$FOLDER"
+          "$UV_BIN" run --no-sync python "$GITHUB_WORKSPACE/scripts/check_env_kernel.py" --kernel python3
 
       # Step 7: the day-one notebook. Headless there is no front end to draw a
       # widget, so this proves the kernel is this folder's .venv (cell 1 raises
