@@ -514,11 +514,17 @@ wheels = [
 
 [[package]]
 name = "im-course-tools"
-version = "0.2.0"
-source = { git = "https://github.com/munch-group/im-course-tools?branch=uv#05d9d7854fc9b3f78e775d859d8909435bb69f15" }
+version = "0.2.0+preview1"
+source = { url = "https://github.com/munch-group/im-course-tools/releases/download/uv-preview1/im_course_tools-0.2.0%2Bpreview1-py3-none-any.whl" }
 dependencies = [
     { name = "click" },
 ]
+wheels = [
+    { url = "https://github.com/munch-group/im-course-tools/releases/download/uv-preview1/im_course_tools-0.2.0%2Bpreview1-py3-none-any.whl", hash = "sha256:37314cec4f0440a90e6e22be9bcb89bd23422e5655c34f9b8121da4097a34c12" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "click", specifier = ">=8" }]
 
 [[package]]
 name = "im-pytest"
@@ -578,7 +584,7 @@ requires-dist = [
     { name = "biopython", specifier = ">=1.88,<2" },
     { name = "codelens-widget", specifier = ">=0.1.43,<0.2" },
     { name = "cryptography", specifier = ">=50.0.0,<51" },
-    { name = "im-course-tools", git = "https://github.com/munch-group/im-course-tools?branch=uv" },
+    { name = "im-course-tools", url = "https://github.com/munch-group/im-course-tools/releases/download/uv-preview1/im_course_tools-0.2.0%2Bpreview1-py3-none-any.whl" },
     { name = "im-pytest", specifier = ">=0.1.36,<0.2" },
     { name = "iplot-widget", specifier = ">=0.1.24,<0.2" },
     { name = "ipykernel", specifier = ">=7.3.0,<8" },
