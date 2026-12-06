@@ -155,6 +155,27 @@ EDITS = [
 
     Edit(".github/workflows/student-env-check-uv.yml",
          '      - "student-folder-uv/**"', '      - "student-folder/**"'),
+    Edit(".github/workflows/student-env-check-uv.yml",
+         "# It publishes nothing. The pixi workflow, student-env-check.yml, goes on\n"
+         "# testing the folder students use today until the swap retires it.\n",
+         "# It publishes nothing.\n"),
+    Edit("scripts/build_student_folder.py",
+         "That is the pixi course folder, which students use today. With `--env uv` it\n"
+         "builds the uv course folder for the next cohort instead, from\n"
+         "student-folder-uv/, under a uv/ folder of its own, so that nothing an existing\n"
+         "pixi folder or a 0.1.x `im` reads is touched:\n",
+         "That was the pixi course folder, until the swap to uv. Now the build is the uv\n"
+         "course folder, from student-folder/, under a uv/ folder of its own, and the\n"
+         "frozen pixi files are put back at the paths above by restore_pixi_final.py, for\n"
+         "folders from before the swap:\n"),
+    Edit("scripts/build_student_folder.py",
+         "The chapter notebooks are the same for both and are published once, by the\n"
+         "pixi build, at notebooks/, which is where im-course-tools 0.2 also reads them.\n"
+         "`--soft` reports a failed uv build without failing, which is how post-render\n"
+         "runs it: until the swap, the uv folder is a preview, and a problem in it must\n"
+         "never stop the pixi site from being published.\n",
+         "The chapter notebooks are published at notebooks/, where every `im` reads them.\n"
+         "`--soft` reports a failed build without failing the render.\n"),
 
 ]
 
