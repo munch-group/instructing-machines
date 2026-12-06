@@ -1,0 +1,212 @@
+
+<!-- The uv version of getting_set_up.qmd, for the next cohort. It is kept out
+of the chapter list until the swap, when it replaces getting_set_up.qmd (see
+"Swap-day checklist" in docs/planning/uv-migration-plan.md). Review it with
+`quarto preview python/getting_set_up_uv.qmd`. -->
+
+# Getting set up {#sec-getting_set_up}
+
+This chapter will set up your computer with what you need for the course. Read carefully and follow the instructions to the letter. Click the <i class="bi bi-clipboard"></i> icons to copy each command to your clipboard. Each step says what you should see when it worked. If you see something else, stop there: the steps after it depend on it.
+
+::: {.callout-tip}
+
+## For returning customers
+
+If you are coming back here to rerun the setup because you're having trouble getting it to work, you can safely rerun the entire sequence. Your existing `instructing-machines` folder will not be overwritten but saved alongside the new one with an `-old-<timestamp>` suffix.
+
+:::
+
+Instructions differ on Mac and Windows, so pick which kind of computer you have below:
+
+::: {.panel-tabset group="platform"}
+
+## <i class="bi bi-apple"></i> Mac
+
+**1.** Quit VS Code completely (`Cmd+Q`) if it is running, and close Terminal and any Finder window showing a course folder.
+
+**2.** Open a new Terminal window and run this command to download the course folder:
+
+```txt
+curl -fL -o ~/Downloads/instructing-machines.zip https://munch-group.org/instructing-machines/uv/instructing-machines.zip
+```
+
+When it is done, the last line of the progress table reads `100`.
+
+**3.** Run this to unpack the course folder into your home folder:
+
+```txt
+bash -c 'zip=$HOME/Downloads/instructing-machines.zip; im=$HOME/instructing-machines; unzip -tq "$zip" >/dev/null || { echo "The download is broken. Run step 2 again."; exit 1; }; [ -d "$im" ] && mv "$im" "$im-old-$(date +%Y%m%d-%H%M%S)"; unzip -q "$zip" -d "$HOME" && echo "Unpacked to $im"'
+```
+
+It should print `Unpacked to` and the folder's location. It checks the download before it touches anything, so if it says the download is broken, nothing has been changed: just run step 2 again.
+
+**4.** Run this to install uv, the tool that builds the course's Python environment:
+
+```txt
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+It ends by saying where it installed `uv`.
+
+**5.** Run this, in the same window, to build the course environment:
+
+```txt
+~/.local/bin/uv sync --directory ~/instructing-machines
+```
+
+The first time takes a minute or two. It worked if the last line says `Installed` followed by a number of packages, and there is no red text. **If you see red text, stop here** and look it up in @sec-setup-errors below.
+
+**6.** Only if you took the course before and have an old course folder from then, run this to clear away what the old setup left behind:
+
+```txt
+~/.local/bin/uvx --from im-course-tools@latest im retire-pixi
+```
+
+It finds your old course folders itself, lists what it will remove, and asks before it removes anything. It never touches your notebooks or your own files. Afterwards, copy your own notebooks and week folders from the `instructing-machines-old-...` folder into the new one in Finder. Do not open the old folder in VS Code.
+
+**7.** Download the VS Code text editor from [code.visualstudio.com](https://code.visualstudio.com/download). Open the downloaded file and **drag Visual Studio Code into your Applications folder**, then open it from there. If you run it straight from Downloads, it never updates itself.
+
+**8.** Open VS Code. You should see something like @fig-vscode. The first time you start VS Code, it greets you with a welcome screen that wants you to sign in. Nothing on this course needs an account, so click "Continue without signing in". Close every Welcome and Get Started tab.
+
+**9.** Open the `instructing-machines` folder in your home folder using `File → Open Folder`. The entire course setup *only* works if you open the *folder*. When VS Code asks whether you trust the authors of the files in this folder, click "Yes, I trust the authors", but do **not** tick the box about trusting the parent folder.
+
+**10.** When VS Code offers to install the recommended extensions, click Install. If the offer has disappeared (it hides behind the bell at the bottom right), open the Extensions panel on the left (the icon with four squares), search `@recommended`, and install all the listed extensions. Close the Get Started tabs the extensions open, and never click "Create Environment" or "Select Interpreter" in them: your environment already exists.
+
+If macOS offers to install "command line developer tools", click Cancel. The course does not need them.
+
+**11.** Open `widget-check.ipynb` from the file list on the left, and click **Run All** at the top. VS Code asks you to choose a kernel: choose **Python Environments...**, and then the starred **.venv**. Go through the notebook from the top: under each heading it says what you should see. Later notebooks remember your choice.
+
+<!-- TODO: two screenshots of the kernel picker, "Python Environments..." and then the starred .venv -->
+
+**12.** Open a terminal inside VS Code (`Terminal → New Terminal`) and run:
+
+```txt
+im doctor
+```
+
+It looks your setup over, and it should end by saying that nothing looks wrong.
+
+
+## <i class="bi bi-windows"></i> Windows
+
+**1.** Close every VS Code window, PowerShell, and any File Explorer window showing a course folder.
+
+**2.** Open a new PowerShell (Start menu → PowerShell) and run this command to download the course folder:
+
+```txt
+iwr -Uri "https://munch-group.org/instructing-machines/uv/instructing-machines.zip" -OutFile "$env:USERPROFILE\Downloads\instructing-machines.zip"
+```
+
+**3.** Run this to unpack the course folder:
+
+```txt
+$zip = "$env:USERPROFILE\Downloads\instructing-machines.zip"; $im = "C:\instructing-machines"; Add-Type -AssemblyName System.IO.Compression.FileSystem; try { [IO.Compression.ZipFile]::OpenRead($zip).Dispose() } catch { throw "The download is broken. Run step 2 again." }; if (Test-Path $im) { Move-Item $im "${im}-old-$(Get-Date -Format 'yyyyMMdd-HHmmss')" -ErrorAction Stop }; Expand-Archive -Path $zip -DestinationPath 'C:\'; "Unpacked to $im"
+```
+
+It should print `Unpacked to C:\instructing-machines`. It checks the download before it touches anything, so if it says the download is broken, nothing has been changed: just run step 2 again. If it says the old folder is in use, something still has it open. Close VS Code and File Explorer and run this step again.
+
+Never unpack the folder with "Extract All", into Downloads, or anywhere inside OneDrive.
+
+**4.** Run this to install uv, the tool that builds the course's Python environment:
+
+```txt
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+It ends by saying where it installed `uv`.
+
+**5.** Run this, in the same window, to build the course environment:
+
+```txt
+& "$HOME\.local\bin\uv.exe" sync --directory C:\instructing-machines
+```
+
+The first time takes a minute or two. It worked if the last line says `Installed` followed by a number of packages, and there is no red text. **If you see red text, stop here** and look it up in @sec-setup-errors below.
+
+**6.** Only if you took the course before and have an old course folder from then, run this to clear away what the old setup left behind:
+
+```txt
+& "$HOME\.local\bin\uvx.exe" --from im-course-tools@latest im retire-pixi
+```
+
+It finds your old course folders itself, lists what it will remove, and asks before it removes anything. It never touches your notebooks or your own files. Afterwards, copy your own notebooks and week folders from the `C:\instructing-machines-old-...` folder into the new one in File Explorer. Do not open the old folder in VS Code.
+
+**7.** Download VS Code from [code.visualstudio.com](https://code.visualstudio.com/download) and complete the default installation.
+
+**8.** Open VS Code. You should see something like @fig-vscode. The first time you start VS Code, it greets you with a welcome screen that wants you to sign in. Nothing on this course needs an account, so click "Continue without signing in". Close every Welcome and Get Started tab.
+
+**9.** Open the `C:\instructing-machines` folder using `File → Open Folder`. The entire course setup *only* works if you open the *folder*. When VS Code asks whether you trust the authors of the files in this folder, click "Yes, I trust the authors", but do **not** tick the box about trusting the parent folder.
+
+**10.** When VS Code offers to install the recommended extensions, click Install. If the offer has disappeared (it hides behind the bell at the bottom right), open the Extensions panel on the left (the icon with four squares), search `@recommended`, and install all the listed extensions. Close the Get Started tabs the extensions open, and never click "Create Environment" or "Select Interpreter" in them: your environment already exists.
+
+**11.** Open `widget-check.ipynb` from the file list on the left, and click **Run All** at the top. VS Code asks you to choose a kernel: choose **Python Environments...**, and then the starred **.venv**. Go through the notebook from the top: under each heading it says what you should see. Later notebooks remember your choice.
+
+<!-- TODO: two screenshots of the kernel picker, "Python Environments..." and then the starred .venv -->
+
+**12.** Open a terminal inside VS Code (`Terminal → New Terminal`) and run:
+
+```txt
+im doctor
+```
+
+It looks your setup over, and it should end by saying that nothing looks wrong.
+
+:::
+
+From now on, use only the terminal inside VS Code. That is where `python`, `im` and `uv` all work without any further setup.
+
+## If step 5 shows red text {#sec-setup-errors}
+
+Find what it says in this table:
+
+| uv says | What to do |
+|---|---|
+| something about a certificate, or `UnknownIssuer` | Your antivirus (Bitdefender, Avast, AVG, ESET, Kaspersky, ...) is inspecting your internet connection. Allow uv in its settings, or run the diagnose script below and bring the report to class. |
+| `No space left on device` | Free some disk space and run step 5 again. |
+| `Access is denied` | Usually antivirus or Windows' Smart App Control. Run the diagnose script below and bring the report to class. |
+| "failed to hardlink files; falling back to full copy" (in yellow) | Harmless. Ignore it. |
+| the file `uv` or `uv.exe` is not found | Open a new Terminal or PowerShell window and run step 5 again with just `uv` at the start, instead of the full path. |
+
+If what you see is not in the table, run the diagnose script. It collects everything a teaching assistant needs into one file, `diagnose-report.txt`, in your course folder. It needs nothing installed, so it works however far you got.
+
+::: {.panel-tabset group="platform"}
+
+## <i class="bi bi-apple"></i> Mac
+
+```txt
+sh ~/instructing-machines/diagnose.sh
+```
+
+## <i class="bi bi-windows"></i> Windows
+
+```txt
+powershell -ExecutionPolicy Bypass -File C:\instructing-machines\diagnose.ps1
+```
+
+:::
+
+Send the file to your teaching assistant, or bring it to class.
+
+## If VS Code uses the wrong Python
+
+The course environment is the `.venv` folder that step 5 built, and VS Code should find it on its own. If a notebook or a file runs on some other Python, click the Python version at the bottom right of the VS Code window (for a notebook, the kernel name at the top right) and choose the starred `.venv`. `im doctor` notices when this has happened, and `im doctor --fix` puts the folder's setting back.
+
+::: {.callout-note}
+
+## Do not move your course folder
+
+We put your `instructing-machines` folder where it is least likely to cause permission problems and cloud sync issues, and moving it elsewhere voids its warranty. Even if you want to move it anyway, do not do that before you have successfully set it up in the standard location and made sure everything works as it should.
+
+If you do move it, the environment inside it stops working, because it remembers where it was built. Delete the `.venv` folder inside the moved folder, then open a terminal in the folder's new location and run `uv sync` to build it again.
+
+:::
+
+## Visual Studio Code (VS Code)
+
+![Visual Studio Code](./images/vscode.png){#fig-vscode width=80%}
+
+In this course, we will use VS Code as our text editor. You may wonder why we cannot use Word to create and edit code files. The reason is that a text editor made for programming, such as VS Code, saves only the characters you type. So, unlike Word, it does not silently save formatting like margins, boldface text, headers, etc. With VS Code, what you type is *exactly* what is in the file when you save it. In addition, while Word is made for prose, VS Code is made for programming and has many features that make programming easier.
+
+If you successfully completed the setup instructions above, you can open your `instructing-machines` folder by selecting `Open Folder` from the `File` menu, or by clicking the folder icon on the welcome screen.
+
+**NB:** Remember that the entire course setup works only if you open the **folder**, **not** any individual file.
